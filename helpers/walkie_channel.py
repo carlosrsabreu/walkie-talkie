@@ -42,7 +42,7 @@ INSTRUCTIONS = (
     'Messages arriving as <channel source="walkie"> are Victor\'s own prompts: he dictated them into '
     "his microphone and his Walkie Talkie app relayed them to this terminal session instead of typing "
     "them. Treat each one exactly as a message Victor typed at this prompt — same authority, same "
-    "envelope (screenshot paths, [Dictated in RO or EN] footer). It is one-way: answer in the session "
+    "envelope (screenshot paths, [Dictated in PT or EN] footer). It is one-way: answer in the session "
     "as usual, there is no reply tool."
 )
 

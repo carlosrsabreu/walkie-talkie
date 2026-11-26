@@ -221,9 +221,10 @@ enum VoiceAffect {
         return load(from: cached!.obj, language: language)
     }
 
-    /// `ro`, `ron`, `ro-RO` → `ro`; `en`, `eng` → `en`; anything else as given.
+    /// `pt`, `por`, `pt-PT` → `pt`; `ro`, `ron`, `ro-RO` → `ro`; `en`, `eng` → `en`; anything else as given.
     static func normalizedLanguage(_ code: String) -> String {
         let c = code.lowercased()
+        if c.hasPrefix("pt") || c.hasPrefix("por") { return "pt" }
         if c.hasPrefix("ro") { return "ro" }
         if c.hasPrefix("en") { return "en" }
         return c

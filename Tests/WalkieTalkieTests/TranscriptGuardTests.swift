@@ -13,7 +13,7 @@ final class TranscriptGuardTests: XCTestCase {
     }
 
     private func local(_ text: String) -> DictationResult {
-        DictationResult(text: text, language: "ro", audio: nil, duration: 5, engine: "whisper-local",
+        DictationResult(text: text, language: "pt", audio: nil, duration: 5, engine: "whisper-local",
                         warning: nil, delivery: .route, via: "local-forced", markersInAudio: true, engineLabel: "")
     }
 
@@ -31,7 +31,7 @@ final class TranscriptGuardTests: XCTestCase {
     }
 
     func testAnotherLanguageInLatinLettersIsSeen() {
-        isWhole("Dá uma dá pra tirar critério desse")
+        isWhole("Trebuie să arăt asta pe ecran și să demonstrez în șapte cazuri.")
         isWhole("to czekaj, najpierw jak ja kliknę raz. Po strzałce to kliknąłem sobie Enter?")
         isWhole("Dak diktée dakuma, ngou daay Enter?")
         isWhole("È scatta bocca castello come evidente. Selected text 1")
@@ -41,53 +41,54 @@ final class TranscriptGuardTests: XCTestCase {
         for text in ["JDBC connection pool starvation",
                      "Stop asking me to test myself. Do test yourselves using Codex.",
                      "test, test, test, test",
-                     "Fac un commit pe branch-ul de test și dau push.",
-                     "Ce mașină am?",
-                     "Calculează aria cu π și raza dată.",
-                     "Pune α și β în formula de pe tablă.",
+                     "Faço um commit no branch de teste e dou push.",
+                     "Que carro é que eu tenho?",
+                     "Calcula a área com π e o raio dado.",
+                     "Põe α e β na fórmula do quadro.",
+                     "Estás a ver o ficheiro no ecrã?",
                      "Screenshot 1"] {
             XCTAssertNil(TranscriptGuard.judge(text), text)
         }
     }
 
     func testARunInsideGoodWordsIsLocated() {
-        let text = "Unde ești, frate? ما هذا الميكروفون"
-        guard case .foreignRun(let a, let b, _) = TranscriptGuard.judge(text + " " + String(repeating: "cuvânt bun ", count: 40)) else {
+        let text = "Onde estás, pá? ما هذا الميكروفون"
+        guard case .foreignRun(let a, let b, _) = TranscriptGuard.judge(text + " " + String(repeating: "palavra boa ", count: 40)) else {
             return XCTFail("not a run")
         }
-        XCTAssertEqual(a, 18)
+        XCTAssertEqual(a, 16)
         XCTAssertEqual(b, text.count)
     }
 
     func testTheLocalTailReplacesAForeignTail() {
-        let head = String(repeating: "Trebuie să arăt asta pe ecran. ", count: 4)
-        let s = held(head + "Și demonstrează în șapte din șapte cazuri Ε κοπυλόις πορνίτς.", duration: 30)
+        let head = String(repeating: "Tenho de mostrar isto no ecrã. ", count: 4)
+        let s = held(head + "E demonstra em sete de sete casos Ε κοπυλόις πορνίτς.", duration: 30)
         let r = TranscriptGuard.resolve(s, retry: local(
-            head + "Și demonstrează șapte din șapte cazuri pe copilot pornit.Sci."))
+            head + "E demonstra sete de sete casos com copilot ligado.Sci."))
         XCTAssertEqual(r.outcome, "spliced")
-        XCTAssertTrue(r.sentence.text.hasSuffix("în șapte din șapte cazuri pe copilot pornit. Sci."), r.sentence.text)
+        XCTAssertTrue(r.sentence.text.hasSuffix("em sete de sete casos com copilot ligado. Sci."), r.sentence.text)
         XCTAssertEqual(r.sentence.via, "wispr-history")
     }
 
     func testAMidSentenceRunKeepsTheWordsAfterIt() {
-        let tail = String(repeating: "Studiază puțin cum ar trebui să arate pe cer. ", count: 3)
-        let r = TranscriptGuard.resolve(held("Ai studiat少し fizica fulgerelor, da? " + tail, duration: 16),
-                                        retry: local("Ai studiat pe fizică fulgerilor, da? " + tail))
+        let tail = String(repeating: "Estuda um pouco como é que deve ficar no céu. ", count: 3)
+        let r = TranscriptGuard.resolve(held("Já estudaste少し física dos relâmpagos, sim? " + tail, duration: 16),
+                                        retry: local("Já estudaste a fisica dos relampagos, sim? " + tail))
         XCTAssertEqual(r.outcome, "spliced")
-        XCTAssertTrue(r.sentence.text.hasPrefix("Ai studiat pe fizica fulgerelor"), r.sentence.text)
+        XCTAssertTrue(r.sentence.text.hasPrefix("Já estudaste a física dos relâmpagos"), r.sentence.text)
     }
 
     func testAFewOrphanWordsAfterTheRunGoWithIt() {
-        let head = String(repeating: "Pe bara dinspre viewpoint se vede schimbarea. ", count: 4)
-        let r = TranscriptGuard.resolve(held(head + "Mi-ai colorat tot „Το territorio corriere loro”.", duration: 30),
-                                        retry: local(head + "Mi-ai colorat tot teritoriul cortierilor."))
+        let head = String(repeating: "Na barra do lado do viewpoint vê-se a mudança. ", count: 4)
+        let r = TranscriptGuard.resolve(held(head + "Pintaste-me todo o „Το territorio corriere loro”.", duration: 30),
+                                        retry: local(head + "Pintaste-me todo o mapa dos estafetas."))
         XCTAssertEqual(r.outcome, "spliced")
-        XCTAssertTrue(r.sentence.text.hasSuffix("colorat tot teritoriul cortierilor."), r.sentence.text)
+        XCTAssertTrue(r.sentence.text.hasSuffix("todo o mapa dos estafetas."), r.sentence.text)
     }
 
     /// 2026-09-27, 33 s: the local model said `Thank you. Thank you.` and nothing else.
     func testAHallucinationNeverReplacesThirtySecondsOfSpeech() {
-        let good = String(repeating: "Traduce contentul în engleză și ține scurt tot textul. ", count: 5)
+        let good = String(repeating: "Traduz o conteúdo para inglês e mantém o texto curto. ", count: 5)
         let r = TranscriptGuard.resolve(held(good + "Βασανιζόταν το ποιμεν", duration: 33.7),
                                         retry: local("Thank you. Thank you."))
         XCTAssertEqual(r.outcome, "cut")
@@ -96,9 +97,9 @@ final class TranscriptGuardTests: XCTestCase {
 
     func testAWholeForeignTakeTakesTheLocalWords() {
         let r = TranscriptGuard.resolve(held("Dak diktée dakuma, ngou daay Enter?", duration: 7),
-                                        retry: local("Dacă dictezi acuma, nu dai Enter?"))
+                                        retry: local("Se ditares agora, não carregas no Enter?"))
         XCTAssertEqual(r.outcome, "replaced")
-        XCTAssertEqual(r.sentence.text, "Dacă dictezi acuma, nu dai Enter?")
+        XCTAssertEqual(r.sentence.text, "Se ditares agora, não carregas no Enter?")
         XCTAssertEqual(r.sentence.via, TranscriptGuard.via)
     }
 
@@ -113,8 +114,8 @@ final class TranscriptGuardTests: XCTestCase {
     }
 
     func testScribesAnswerIsMarkedAsItsOwn() {
-        var scribe = local("Dacă dictezi acuma, nu dai Enter?")
-        scribe = DictationResult(text: scribe.text, language: "ron", audio: nil, duration: 7, engine: "elevenlabs",
+        var scribe = local("Se ditares agora, não carregas no Enter?")
+        scribe = DictationResult(text: scribe.text, language: "por", audio: nil, duration: 7, engine: "elevenlabs",
                                  warning: nil, delivery: .route, via: TranscriptGuard.scribeVia, markersInAudio: true, engineLabel: "")
         let r = TranscriptGuard.resolve(held("Dak diktée dakuma, ngou daay Enter?", duration: 7), retry: scribe)
         XCTAssertEqual(r.sentence.via, TranscriptGuard.scribeVia)
@@ -139,18 +140,18 @@ final class TranscriptGuardTests: XCTestCase {
 
     /// A prompt carries `unformatted`, a plain sentence `text`: each is mended.
     func testBothFieldsAreMended() {
-        let head = String(repeating: "Cum am dat drumul și a luat imaginea revine. ", count: 4)
-        let r = TranscriptGuard.resolve(held(head + "Gata, merge bine.", unformatted: head + "revine animația Камикадзе.", duration: 30),
-                                        retry: local(head + "revine animația Kamicadă."))
-        XCTAssertEqual(r.sentence.text, head + "Gata, merge bine.")
-        XCTAssertTrue(r.sentence.unformatted?.hasSuffix("revine animația Kamicadă.") == true, r.sentence.unformatted ?? "")
+        let head = String(repeating: "Quando o deixei correr e apanhou a imagem, ela volta. ", count: 4)
+        let r = TranscriptGuard.resolve(held(head + "Pronto, funciona bem.", unformatted: head + "volta a animação Камикадзе.", duration: 30),
+                                        retry: local(head + "volta a animação Kamikaze."))
+        XCTAssertEqual(r.sentence.text, head + "Pronto, funciona bem.")
+        XCTAssertTrue(r.sentence.unformatted?.hasSuffix("volta a animação Kamikaze.") == true, r.sentence.unformatted ?? "")
     }
 
     /// `ShotMarker.place` rebuilds a timed sentence from its words: no splice.
     func testTimedWordsAreNeverSpliced() {
-        let good = String(repeating: "Trebuie să arăt asta pe ecran. ", count: 4)
+        let good = String(repeating: "Tenho de mostrar isto no ecrã. ", count: 4)
         let timed = [TimedWord(text: "x", start: 0, end: 1, isSpacing: false)]
-        let r = TranscriptGuard.resolve(held(good + "кончено", duration: 12, words: timed), retry: local(good + "gata"))
+        let r = TranscriptGuard.resolve(held(good + "кончено", duration: 12, words: timed), retry: local(good + "pronto"))
         XCTAssertEqual(r.outcome, "replaced")
     }
 

@@ -84,7 +84,7 @@ final class DictationEditor {
         never keep X, never negate Y.
         - Write in the language of <dictation> — never translate it, even when the context or earlier \
         sentences are in another language. \
-        - Keep the speaker's words, language (Romanian or English, mixed is fine), tone and meaning. \
+        - Keep the speaker's words, language (European Portuguese from Portugal or English, mixed is fine; never Brazilian Portuguese spelling or vocabulary), tone and meaning. \
         Do not answer, summarise, translate, shorten, add or explain anything.
         - Punctuate and capitalise so the text continues <before_caret> naturally: lowercase start when it \
         continues a sentence, a capital when <before_caret> is empty or ends a sentence; no final period in a \
@@ -398,6 +398,7 @@ final class DictationEditor {
     static func languageName(_ code: String?) -> String? {
         switch code?.lowercased().prefix(2) {
         case "en": return "English"
+        case "pt": return "European Portuguese (Portugal)"
         case "ro": return "Romanian"
         default: return nil
         }

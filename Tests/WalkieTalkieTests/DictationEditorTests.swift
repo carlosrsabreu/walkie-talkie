@@ -100,7 +100,8 @@ final class DictationEditorTests: XCTestCase {
 
     func testTheRecognisersLanguageIsSaidBeforeTheDictation() {
         XCTAssertEqual(DictationEditor.message("hi", nil, language: "en"), "<language>English</language>\n<dictation>hi</dictation>")
-        XCTAssertEqual(DictationEditor.message("hi", nil, language: "pt"), "<dictation>hi</dictation>")
+        XCTAssertEqual(DictationEditor.message("hi", nil, language: "pt"), "<language>European Portuguese (Portugal)</language>\n<dictation>hi</dictation>")
+        XCTAssertEqual(DictationEditor.message("hi", nil, language: "fr"), "<dictation>hi</dictation>")
     }
 
     func testATranslationIsNotHisSentence() {

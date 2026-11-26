@@ -265,7 +265,7 @@ class Decoder:
         finally:
             sys.stdin, sys.stdout = stdin, stdout
         self.wh = wh
-        self.base = (wh.VOCABULARY, wh.VOCABULARY_RO)
+        self.base = (wh.VOCABULARY, wh.VOCABULARY_PT)
         self.cache = {}
         os.makedirs(OUT, exist_ok=True)
         if os.path.exists(CACHE):
@@ -290,7 +290,7 @@ class Decoder:
         samples = wh.mx.array(x[i:j]).astype(wh.mx.float32) / 32768.0
         if prompt:
             wh.VOCABULARY = self.base[0] + " " + prompt
-            wh.VOCABULARY_RO = self.base[1] + " " + prompt
+            wh.VOCABULARY_PT = self.base[1] + " " + prompt
         try:
             t0 = time.monotonic()
             orig = wh.mlx_whisper.transcribe
@@ -311,7 +311,7 @@ class Decoder:
                 res["text"] = "".join(g.get("text") or "" for g in segs)
             dt = time.monotonic() - t0
         finally:
-            wh.VOCABULARY, wh.VOCABULARY_RO = self.base
+            wh.VOCABULARY, wh.VOCABULARY_PT = self.base
         r = {"key": key, "text": (res.get("text") or "").strip(), "lang": res.get("language"),
              "decode_s": round(dt, 3), "audio_s": round((j - i) / SR, 3),
              "retried": bool(res.get("retried")), "cut": res.get("cut") or 0}

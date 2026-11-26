@@ -226,18 +226,18 @@ def label_lag(heard, clip_seconds, now=None) -> float | None:
 #: labels — and a label in a language he does not speak is the worst kind there is:
 #: fluent, plausible, the right length, and words he never said. Seven in the first
 #: 640 (2026-09-20).
-SPOKEN = {"ro", "en", "ron", "eng", "ro-ro", "en-us", "en-gb"}
+SPOKEN = {"pt", "en", "por", "eng", "pt-pt", "en-us", "en-gb"}
 
-#: The letters Romanian adds to the Latin alphabet, and nothing else. A diacritic
+#: The letters European Portuguese adds to the Latin alphabet, and nothing else. A diacritic
 #: outside this set is a language that is not his — `č`, `á`, `è`, `я` — and this is
 #: the only signal left for the third of rows where Wispr detects nothing at all.
-ROMANIAN_LETTERS = set("ăâîșțĂÂÎȘȚşţŞŢ")
+HOME_LETTERS = set("áàâãçéêíóôõúÁÀÂÃÇÉÊÍÓÔÕÚ")
 
 
 def foreign_letters(text) -> set:
-    """Non-ASCII letters in `text` that Romanian does not use."""
+    """Non-ASCII letters in `text` that European Portuguese does not use."""
     return {c for c in text if c.isalpha() and ord(c) > 127
-            and c not in ROMANIAN_LETTERS}
+            and c not in HOME_LETTERS}
 
 
 def not_his_language(heard) -> str:

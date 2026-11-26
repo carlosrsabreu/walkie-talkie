@@ -12,7 +12,7 @@ Protocol, one JSON object per line each way:
 
     →  {"wav": "/path/to/file.wav", "words": true}      (`words` optional)
     →  {"pcm": "/path/to/window.pcm", "segments": true}  (live captions, below)
-    ←  {"ok": true, "text": "…", "language": "ro", "avg_logprob": -0.21,
+    ←  {"ok": true, "text": "…", "language": "pt", "avg_logprob": -0.21,
         "compression_ratio": 1.4, "no_speech_prob": 0.0, "decode_s": 0.83,
         "words": [{"text": " există", "start": 1.54, "end": 2.56}, …],
         "memory": {"active_mb": 1543.3, "cache_mb": 512.2, "peak_mb": 2365.8,
@@ -65,7 +65,7 @@ MODEL = os.environ.get("RELAY_WHISPER_MODEL", "mlx-community/whisper-large-v3-tu
 # **0% in every bucket**, and it is free — `transcribe(language=None)` already
 # runs this exact encoder pass internally, so pinning only relocates it (paired
 # cost: -22ms).
-LANGUAGES = tuple(os.environ.get("RELAY_WHISPER_LANGUAGES", "ro,en").split(","))
+LANGUAGES = tuple(os.environ.get("RELAY_WHISPER_LANGUAGES", "pt,en").split(","))
 
 # **The words he says that a general model has never heard him say.**
 #
@@ -139,13 +139,16 @@ VOCABULARY = os.environ.get("RELAY_WHISPER_VOCABULARY", (
 #
 # `commit` sits at 0.41 under every prompt tried — it is heard as `me`, and no
 # amount of decoder context has moved it. Left documented rather than solved.
-VOCABULARY_RO = os.environ.get("RELAY_WHISPER_VOCABULARY_RO", (
-    "să, și, în, întâi, îți, îmi, această, când, făcut, ștergem, trebuie, "
-    "aș, două, când, până, mâine, așa, început, terminăm, încearcă, "
-    "schimbă, vezi, adaugă, românește, Claude Code, CLAUDE.md, Copilot, MCP, "
-    "subagent, subagenți, skill, hook, prompt, commit, push, backend, "
-    "frontend, IntelliJ, petclinic, Walkie Talkie, Wispr Flow, agentic, "
-    "sesiune, dictare, agent."
+# **European Portuguese (Portugal), not Brazilian** (2026-11-26): Whisper has one
+# `pt` and leans Brazilian, so this prompt's spellings are Portugal's — `facto`,
+# `ecrã`, `ficheiro`, `utilizador`, `estás a fazer` — next to the technical terms.
+VOCABULARY_PT = os.environ.get("RELAY_WHISPER_VOCABULARY_PT", (
+    "não, então, também, já, até, é, está, estás a fazer, vou fazer, "
+    "ficheiro, ecrã, utilizador, facto, equipa, telemóvel, sessão, "
+    "ação, função, versão, configuração, português, Claude Code, CLAUDE.md, "
+    "Copilot, MCP, subagent, skill, hook, prompt, commit, push, pull request, "
+    "branch, backend, frontend, IntelliJ, Walkie Talkie, Wispr Flow, agentic, "
+    "agente, ditado."
 ))
 
 
@@ -487,7 +490,7 @@ def transcribe(path, words=WORDS, samples=None, language=None):
                 temperature=0.0,  # the ladder runs inside `Whisper.decode` — `_install_ladder`
             )
 
-        res = decode(VOCABULARY_RO if lang == "ro" else VOCABULARY)
+        res = decode(VOCABULARY_PT if lang == "pt" else VOCABULARY)
     first_window_only(res, words, samples)
     res["duration"] = len(samples) / A.SAMPLE_RATE
     res["_samples"] = samples

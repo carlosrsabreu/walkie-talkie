@@ -24,13 +24,13 @@ import Foundation
 /// it has the new text.
 enum AgentRules {
     /// Raise with any change to `text`.
-    static let version = 3
+    static let version = 4
 
     /// **The oldest rules a given envelope can lean on** (2026-11-13): v3 only
-    /// added what `📸n✂️` areas and `🎦` films mean, so a prompt with neither is
-    /// read the same by a v2 agent — the sessions already running keep the
-    /// short form after an upgrade instead of falling back for every sentence.
-    static func needed(areasOrFilms: Bool) -> Int { areasOrFilms ? 3 : 2 }
+    /// added what `📸n✂️` areas and `🎦` films mean. v4 (2026-11-26) switched the
+    /// spoken language from Romanian to European Portuguese, which every prompt
+    /// relies on, so every envelope now needs v4.
+    static func needed(areasOrFilms: Bool) -> Int { 4 }
 
     static var beginMarker: String { "<!-- walkie-talkie rules v\(version) -->" }
     static let beginPrefix = "<!-- walkie-talkie rules v"
@@ -39,8 +39,8 @@ enum AgentRules {
     static let text = """
     ## Walkie Talkie dictation (walkie-talkie rules v\(version))
 
-    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in RO or EN \
-    by …]`) was dictated by Victor through Walkie Talkie: speech recognised in Romanian or English, \
+    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in PT or EN \
+    by …]`) was dictated by Victor through Walkie Talkie: speech recognised in European Portuguese (Portugal) or English, \
     so expect misheard words. The bracketed rows under the words are metadata.
 
     - **He asked you a question** → besides answering, also run \
@@ -48,7 +48,7 @@ enum AgentRules {
     picture says it better). Only to answer him — never to ask him something, never to report \
     work done.
     - **You are 100% sure a term he said came out misheard** (a name, a tool, a technical \
-    word — not a Romanian ending) → also run \
+    word — not a Portuguese ending) → also run \
     `walkie-dict add "<right spelling>" --heard "<as transcribed>"`. Silently, no need to tell him.
 
     What the rows under the words mean:

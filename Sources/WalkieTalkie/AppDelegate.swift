@@ -11229,7 +11229,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// `~/.local/bin`) writes `vocabulary.txt` and Wispr's `Dictionary` table and
     /// keeps them in sync. On every dictation, not only on a `?`: the agent is the
     /// only reader who can tell a misheard term from his words.
-    static let dictionaryHint = "[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a Romanian ending), also run: walkie-dict add \"<right spelling>\" --heard \"<as transcribed>\". Silently, no need to tell me.]"
+    static let dictionaryHint = "[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a Portuguese ending), also run: walkie-dict add \"<right spelling>\" --heard \"<as transcribed>\". Silently, no need to tell me.]"
 
     /// **`[Transcribed in RO or EN by <engine>]`** (2026-10-12, Victor: *"let's
     /// call it transcribed in RO or EN, and then you place the name of the engine
@@ -11260,9 +11260,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return icons.isEmpty ? "[dictated]" : "[dictated \(icons.map(String.init).joined(separator: " · "))]"
         }
         guard let glyph = m.mic.first, !glyph.isLetter, !glyph.isNumber, !glyph.isWhitespace else {
-            return "[Transcribed in RO or EN by \(engine)]"
+            return "[Transcribed in PT or EN by \(engine)]"
         }
-        return "[Transcribed in RO or EN by \(engine) · \(glyph)]"
+        return "[Transcribed in PT or EN by \(engine) · \(glyph)]"
     }
 
     /// **What a Replace Wispr dictation actually pastes: the words, and only

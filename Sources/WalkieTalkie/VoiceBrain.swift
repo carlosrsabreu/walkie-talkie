@@ -48,7 +48,7 @@ final class VoiceBrain {
         ~/.walkie-talkie/voice-instructions.md (create it if missing; rewrite a line that changes, \
         never add a duplicate; delete one he withdraws). The assistant receives that file within \
         seconds and at every start. His words reach you verbatim, so a "you" about how answers \
-        sound in these voice conversations ("you should answer shorter", "speak Romanian to me") \
+        sound in these voice conversations ("you should answer shorter", "speak Portuguese to me") \
         means the assistant — the file, never your memory — and you follow the file's lines in what \
         you write here too. Everything else worth keeping goes to your own memory as usual.
         """

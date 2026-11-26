@@ -101,7 +101,7 @@ enum TranscriptGuard {
         return nil
     }
 
-    /// **`nil` is a transcript in Romanian and/or English.**
+    /// **`nil` is a transcript in Portuguese and/or English.**
     static func judge(_ text: String) -> Verdict? {
         let bare = withoutMarkers(text)
         let letters = bare.unicodeScalars.filter { $0.properties.isAlphabetic }
@@ -116,7 +116,7 @@ enum TranscriptGuard {
         guard words.count >= minWords, Set(words).count >= minDistinctWords else { return nil }
         let share = roEnShare(bare)
         guard share < roEnFloor else { return nil }
-        return .wholeTake(String(format: "Romanian + English read as %.0f %%", share * 100))
+        return .wholeTake(String(format: "Portuguese + English read as %.0f %%", share * 100))
     }
 
     private static func longestForeignRun(_ text: String) -> Int {
@@ -145,7 +145,7 @@ enum TranscriptGuard {
         let r = NLLanguageRecognizer()
         r.processString(text)
         let h = r.languageHypotheses(withMaximum: 6)
-        return (h[.romanian] ?? 0) + (h[.english] ?? 0)
+        return (h[.portuguese] ?? 0) + (h[.english] ?? 0)
     }
 
     /// First to last foreign letter, widened to whole words, in `Character`s.
@@ -383,7 +383,7 @@ enum TranscriptGuard {
     static let unfixed = "⚠️ These words may be wrong — a second listen could not do better"
     /// **Scribe's language here, and nowhere else** — see the type's comment; the
     /// ordinary batch stays unpinned for his English terms.
-    static let scribeLanguage = "ro"
+    static let scribeLanguage = "pt"
 
     /// **How long Scribe has before the local model answers instead**: a few
     /// seconds, *his patience* (2026-09-28), plus what a long upload needs. The 51

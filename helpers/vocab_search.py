@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search for the `initial_prompt` vocabulary that helps the local recogniser most.
 
-This is the harness behind `VOCABULARY_RO` in `whisper_helper.py`. Re-run it
+This is the harness behind `VOCABULARY_PT` in `whisper_helper.py`. Re-run it
 before changing either prompt; the dev set overstated that change by 4x, and
 only the held-out sets caught it.
 
@@ -204,7 +204,7 @@ def run(conds_path, which):
         path = os.path.join(CORPUS, r["wav"])
         kw = dict(path_or_hf_repo=c.get("model", TURBO), verbose=False,
                   condition_on_previous_text=False,
-                  language=r["language"] if r["language"] in ("ro", "en") else None)
+                  language=r["language"] if r["language"] in ("pt", "en") else None)
         if c.get("prompt"):
             kw["initial_prompt"] = c["prompt"]
         try:

@@ -26,7 +26,7 @@ for t in takes:
         lang = wh.pick_language(s)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             res = wh.mlx_whisper.transcribe(s, path_or_hf_repo=wh.MODEL, language=lang,
-                initial_prompt=wh.VOCABULARY_RO if lang == "ro" else wh.VOCABULARY, verbose=False,
+                initial_prompt=wh.VOCABULARY_PT if lang == "pt" else wh.VOCABULARY, verbose=False,
                 condition_on_previous_text=False, word_timestamps=True, temperature=0.0)
         stats["chunks"] += 1
         later = [g for g in res["segments"] if g.get("seek", 0) != 0]

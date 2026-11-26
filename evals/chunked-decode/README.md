@@ -79,7 +79,7 @@ mid-thought (`…deci trebuie ca | acel overlay…`); a 0.9 s pause is between t
   0.5 s tick. The meter is `VoicedMeter`'s arithmetic, as in `evals/voiced-seconds.py`. The tail
   is dropped under 0.3 s voiced once a chunk exists. Texts are joined with one space.
 - **Context variant:** the helper's `transcribe` takes no prompt argument, so the script swaps the
-  module's `VOCABULARY` / `VOCABULARY_RO` for the call: vocabulary, then the previous chunk's
+  module's `VOCABULARY` / `VOCABULARY_PT` for the call: vocabulary, then the previous chunk's
   last sentence (≤ 30 words; two sentences if the last one is under 4 words). The
   previous-sentence part sits at the tail end of the prompt, where Whisper weighs it most.
 - **The wait.** The helper is simulated as serial. A chunk is handed over when its cut is

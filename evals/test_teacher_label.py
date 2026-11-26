@@ -192,15 +192,15 @@ class Language(unittest.TestCase):
         def __init__(self, asr, language=""):
             self.asr, self.language = asr, language
 
-    def test_romanian_is_kept(self):
-        h = self.Heard("Și mecheria este să simți că faci progres", "ro")
+    def test_portuguese_is_kept(self):
+        h = self.Heard("E o truque é sentir que estás a progredir", "pt")
         self.assertEqual(tl.not_his_language(h), "")
 
     def test_english_is_kept(self):
         self.assertEqual(tl.not_his_language(self.Heard("Run everything.", "en")), "")
 
-    def test_romanian_diacritics_are_not_foreign_letters(self):
-        h = self.Heard("Înțeleg că ăsta-i șirul, țin minte", "")
+    def test_portuguese_diacritics_are_not_foreign_letters(self):
+        h = self.Heard("Percebo que é a sequência, não me esqueço, está à vista", "")
         self.assertEqual(tl.not_his_language(h), "")
 
     def test_wisprs_own_detection_is_believed(self):
@@ -211,8 +211,8 @@ class Language(unittest.TestCase):
         """Two rows in three carry no language at all — this is all that is left."""
         h = self.Heard("Ну, вечер, че вечер", "")
         self.assertTrue(tl.not_his_language(h))
-        self.assertTrue(tl.not_his_language(self.Heard("Aqui testa, hã", "")))
-        self.assertTrue(tl.not_his_language(self.Heard("Zéro la SOTA AI", "")))
+        self.assertTrue(tl.not_his_language(self.Heard("Înțeleg că ăsta-i șirul", "")))
+        self.assertTrue(tl.not_his_language(self.Heard("Größe la SOTA AI", "")))
 
     def test_an_empty_language_is_not_a_reason_to_drop(self):
         """\"Wispr did not say\" is not \"Wispr said Slovak\"."""

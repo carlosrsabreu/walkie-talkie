@@ -44,7 +44,7 @@ for i, row in enumerate(rows):
     wav = os.path.expanduser("~/.walkie-talkie/voice-corpus/" + row["wav"])
     if not os.path.exists(wav): continue
     samples = g["A"].load_audio(wav); lang = g["pick_language"](samples)
-    prompt = g["VOCABULARY_RO"] if lang == "ro" else g["VOCABULARY"]
+    prompt = g["VOCABULARY_PT"] if lang == "pt" else g["VOCABULARY"]
     ref = g["tokens"](row["text"])
     temps.clear(); t0 = time.monotonic(); a = shipped(samples, lang, prompt); ta = time.monotonic() - t0
     fired = any(t > 0 for t in temps)

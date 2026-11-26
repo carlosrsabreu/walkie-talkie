@@ -43,7 +43,7 @@ final class QuickAsk {
         contain recognition mistakes: answer what he most likely meant. Be brief: \
         what was asked in one short sentence, plus at most one closely related fact \
         worth knowing; plain text, no markdown, no lists unless asked. \
-        Answer in the language of the question (Romanian or English). \
+        Answer in the language of the question (European Portuguese from Portugal, or English). \
         The question may carry what was on his screen: pictures labelled 📸n, \
         selected text and picked elements in brackets, and file paths you cannot \
         open — use them to understand what he is asking about. When earlier turns \

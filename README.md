@@ -58,7 +58,7 @@ https://github.com/user-attachments/assets/0c92b580-6b19-4906-86f9-3ec6c715b043
 ## Why
 
 - 👀 **Your eyes stay on the work**: a browser, an IDE, the projector. The terminal can sit behind other windows.
-- 🎙️ **You speak instead of typing**, in Romanian, English or both mixed.
+- 🎙️ **You speak instead of typing**, in European Portuguese (Portugal), English or both mixed.
 - 📸 **Context comes along**: screenshots and highlighted text.
 - ⏱️ **You can still cancel**: every prompt waits a few seconds before it is sent.
 - 🛡️ **It never types at a shell prompt**, only into a running agent.

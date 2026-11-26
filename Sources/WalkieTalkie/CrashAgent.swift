@@ -63,7 +63,7 @@ enum CrashAgent {
         then read ~/.walkie-talkie/relay.log around the report's timestamp (and ~/.walkie-talkie/hangs/ if there is a sample from then). \
         Find the cause, fix it in this repo if it is clear, build and restart through ./relay-restart.sh --build (never by hand), \
         and commit and push. If the cause is not clear, say what you ruled out and what the log shows. \
-        Write the findings in Romanian; the app is running again, so do not hurry a restart that the gate refuses.
+        Write the findings in European Portuguese (Portugal); the app is running again, so do not hurry a restart that the gate refuses.
         """
         switch SpawnTerminal.launchClaude(prompt: prompt, directory: repo) {
         case .opened(let tty): Log.info("💥 debug session open on \(tty)")
