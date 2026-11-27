@@ -406,6 +406,11 @@ final class DictationEditor {
 
     /// His name, as the Mac knows it — Wispr sends the account's first and last.
     static var userName: String { NSFullUserName() }
+    /// What the prompts call him: the first word of the Mac account's full name,
+    /// so the agents and voices address whoever runs the app.
+    static var firstName: String {
+        NSFullUserName().split(separator: " ").first.map(String.init) ?? NSUserName()
+    }
 
     /// The one user message: the context in tags, the dictation last.
     static func message(_ words: String, _ c: Context?, vocabulary v: Vocabulary = Vocabulary(),

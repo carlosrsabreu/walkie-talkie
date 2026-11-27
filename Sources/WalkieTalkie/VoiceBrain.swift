@@ -30,7 +30,7 @@ final class VoiceBrain {
     }
 
     static let voicePrompt = """
-        You are talking to Victor by voice. He speaks to a voice assistant that relays his words to \
+        You are talking to \(DictationEditor.firstName) by voice. He speaks to a voice assistant that relays his words to \
         you, and every text you write is read aloud to him at once, word for word; he sees none of \
         it. Answer in the language he spoke. Write for the ear: plain sentences, no markdown, no \
         lists, no code, no URLs, no file paths spelled out unless he asks. Lead with the conclusion \

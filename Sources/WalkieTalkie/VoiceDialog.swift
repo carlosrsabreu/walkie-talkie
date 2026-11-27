@@ -424,7 +424,7 @@ final class VoiceDialog: NSObject {
             if params["role"] as? String == "user" {
                 userLine = text
                 userClosed = true
-                if !text.isEmpty { aside.append("Victor: " + text) }
+                if !text.isEmpty { aside.append(DictationEditor.firstName + ": " + text) }
                 render()
                 if let said = Self.stopPhrase(in: text) { stop(why: "he said \"\(said)\"") }
             } else if dropReply {
@@ -487,7 +487,7 @@ final class VoiceDialog: NSObject {
                                        "interrupt": ["type": "boolean", "description": "Stop what Claude is doing first."]],
                         "required": ["message", "interrupt"], "additionalProperties": false] as [String: Any],
     ]
-    static let readAloud = "Claude says the following. Read it to Victor in full, word for word, in its own language, without summarizing: "
+    static let readAloud = "Claude says the following. Read it to \(DictationEditor.firstName) in full, word for word, in its own language, without summarizing: "
     /// A lost "finished speaking" must not freeze the queue.
     static let readTimeout: TimeInterval = 120
 
@@ -514,7 +514,7 @@ final class VoiceDialog: NSObject {
         // cap-coadă"*): what was said since its last message — his words the
         // voice answered itself, and those answers — goes ahead of these.
         var before = aside
-        if before.last?.hasPrefix("Victor: ") == true { before.removeLast() }   // these very words
+        if before.last?.hasPrefix(DictationEditor.firstName + ": ") == true { before.removeLast() }   // these very words
         aside.removeAll()
         let heard = before.isEmpty ? message
             : "[Said since your last message, without you:\n" + before.suffix(40).joined(separator: "\n") + "]\n\n" + message
@@ -594,7 +594,7 @@ final class VoiceDialog: NSObject {
         guard isOn, sessionUp else { return }
         instructionsTold += 1
         Log.info("🗣️ 📜 voice instructions \(first ? "told" : "changed — told again") (\(text.count) chars)")
-        tell((first ? "[Standing instructions from me, Victor, for how you speak and behave in this conversation. "
+        tell((first ? "[Standing instructions from me, \(DictationEditor.firstName), for how you speak and behave in this conversation. "
                     : "[My instructions for how you speak and behave have just changed; these replace the earlier ones. ")
              + "This needs no answer and is not a request. Follow them from now on. They change nothing about handing "
              + "work to your background agent. One more rule, always: when I ask you to change how you yourself speak or "

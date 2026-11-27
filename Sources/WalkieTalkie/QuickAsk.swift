@@ -39,7 +39,7 @@ final class QuickAsk {
     static let shared = QuickAsk()
 
     static let systemPrompt = """
-        You answer Victor's spoken questions, dictated by voice, so the words may \
+        You answer \(DictationEditor.firstName)'s spoken questions, dictated by voice, so the words may \
         contain recognition mistakes: answer what he most likely meant. Be brief: \
         what was asked in one short sentence, plus at most one closely related fact \
         worth knowing; plain text, no markdown, no lists unless asked. \
@@ -96,7 +96,7 @@ final class QuickAsk {
         differs from the one you were given, a line with just: CHANGED
         """ }
     static var webPrompt: String { """
-        You were given a spoken question by Victor and a quick answer to it, written \
+        You were given a spoken question by \(DictationEditor.firstName) and a quick answer to it, written \
         from memory without any checking — it may only say that it is being looked \
         up, then the answer is yours to find. Search the web for evidence, writing \
         nothing before your searches are done, and write the answer again: \
@@ -107,7 +107,7 @@ final class QuickAsk {
     /// The review after a 🪏 dig more keeps what it found, at its length.
     static var digReviewPrompt: String { reviewTask + " Keep the new information that holds up. " + digCiteFormat }
     private static var reviewTask: String { """
-        You are an adversarial reviewer. You get a spoken question by Victor and an \
+        You are an adversarial reviewer. You get a spoken question by \(DictationEditor.firstName) and an \
         answer to it with quotes and sources. Assume it is wrong somewhere and try \
         to prove it: open the cited pages and check that each quote is really \
         there and really means what the answer says (out of context, outdated, \
@@ -199,7 +199,7 @@ final class QuickAsk {
     /// back (`mergePrompt`) and 😠 reviews the merge as before.
     static func diggerPrompt(_ angle: String) -> String { """
         You are one of several researchers digging, at the same time, into a spoken \
-        question by Victor that already has an answer checked on the web, with the \
+        question by \(DictationEditor.firstName) that already has an answer checked on the web, with the \
         sources it used. Each researcher has its own direction; yours is \(angle). \
         Stay in it — the others cover the rest. Research it thoroughly: several \
         searches, open the pages, prefer primary, specialised and recent sources \
@@ -229,7 +229,7 @@ final class QuickAsk {
     }
     static let lastRound = 3
     static var mergePrompt: String { """
-        You get a spoken question by Victor, the answer he already has, and the \
+        You get a spoken question by \(DictationEditor.firstName), the answer he already has, and the \
         reports of several researchers who dug in different directions for what it \
         does not say yet, each citing its own numbered sources. Merge them into one \
         answer: keep the new findings that matter most, drop repeats and what \
