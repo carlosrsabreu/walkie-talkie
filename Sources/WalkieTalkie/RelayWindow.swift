@@ -1988,7 +1988,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // visibly off-centre around its own icon.
         // A resting logo stands *in place of* the walkie (`layoutTitleRow`), so it
         // takes the icon column — wider than the column if the logo is.
-        let titleWidth = ceil(titleLabel.frame.width)
+        let titleWidth: CGFloat = ceil(titleLabel.frame.width)
             + (boundLabel != nil || spawnIcon != nil
                ? max(glyphColumn, restingLogo.map { logoWidth($0) } ?? 0)
                  + (spawnFlightLogo.map { logoWidth($0) + recordDotGap } ?? 0)
@@ -2431,13 +2431,13 @@ private let heardLabel = NSTextField(labelWithString: "")
             // the transcript. It is now measured rather than guessed — the rows
             // below are all fixed-height — so a long dictation gets every pixel
             // that is actually free instead of 80 fewer.
-            let below = (promptWarning != nil ? 16 + rowGap : 0)
+            let below: CGFloat = (promptWarning != nil ? 16 + rowGap : 0)
                 + (stripShots.isEmpty ? 0 : Self.shotThumbHeight + rowGap)
                 + (footerLines > 0 ? footerHeight + rowGap : 0)
                 + (context.map { $0.size.height + rowGap } ?? 0)
                 + cancelButton.frame.height + rowGap
                 + (hintText != nil ? 22 + rowGap : 0)
-            let maxHeight = ((panel.screen ?? NSScreen.main)?.visibleFrame.height ?? 800)
+            let maxHeight: CGFloat = ((panel.screen ?? NSScreen.main)?.visibleFrame.height ?? 800)
                 - margin * 2 - pad * 2 - below
             // While he is in the field the field owns its text: writing
             // `sentPrompt` back over it on the next layout pass would undo his

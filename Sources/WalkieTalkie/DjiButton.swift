@@ -86,9 +86,9 @@ enum DjiButton {
                 return
             }
             // Arms the notification, and counts what is plugged in already.
-            var present = 0
-            while case let service = IOIteratorNext(iterator), service != 0 { IOObjectRelease(service); present += 1 }
-            if present > 0 { apply(why: "at launch") }
+            var attached = 0
+            while case let service = IOIteratorNext(iterator), service != 0 { IOObjectRelease(service); attached += 1 }
+            if attached > 0 { apply(why: "at launch") }
             else { Log.info("🎙️ DJI button — no receiver on USB now; Link becomes F20 when one arrives") }
         }
     }
