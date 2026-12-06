@@ -29,7 +29,7 @@ import QuartzCore
 /// where a ring only ever said *something is different about this one*.
 ///
 /// Since 2026-09-10 the ring itself is a **picture** — `assets/caret-halo.png`,
-/// the electric blue-and-magenta ring Victor picked — resampled so its band sits
+/// the electric blue-and-magenta ring Carlos picked — resampled so its band sits
 /// exactly where the drawn one's did and faded by exactly the same rules. Every
 /// texture that came before it is still here, behind `WT_HALO_DESIGN`, and the
 /// geometry, the envelope and the swell below are unchanged: only what fills the
@@ -153,7 +153,7 @@ final class CaretHalo {
     /// **The halo's cross-section**, as `(distance from the pointer ÷ core,
     /// alpha)`. One colour, and symmetric about the core.
     ///
-    /// It was neither for an hour. It was read off the reference picture Victor
+    /// It was neither for an hour. It was read off the reference picture Carlos
     /// sent — a near-white inner rim, a gold body, an amber tail, and a long
     /// outer falloff against a short inner one — and he took all of that back
     /// the same evening: *"să nu fie multi-color. doar galben, gradient similar
@@ -161,7 +161,7 @@ final class CaretHalo {
     ///
     /// **The picture was of a picture, and this is a signal.** In that image the
     /// hues are what make it read as *light* — a photograph of a glow, looked at
-    /// on its own. This is drawn over Victor's actual work at a fraction of an
+    /// on its own. This is drawn over Carlos's actual work at a fraction of an
     /// opacity, and there a second and third hue do not survive being that faint:
     /// they read as a smudge with a colour cast, and on a dark editor the white
     /// rim came out grey. One colour at one falloff is the same shape with
@@ -198,7 +198,7 @@ final class CaretHalo {
     /// where rounding them to a matched pair would be preferring tidiness to
     /// what he actually asked for.
     /// **Full opacity across the central fifth of the ring's thickness, and a
-    /// straight line to nothing at both rims.** Victor's spec, and it is exact:
+    /// straight line to nothing at both rims.** Carlos's spec, and it is exact:
     /// *"a linear, progressive fade out from the center 20% of thickness of the
     /// ring which is full opacity (before overall fadeout at animation time)"*.
     ///
@@ -239,7 +239,7 @@ final class CaretHalo {
     /// Public because the yellow capture receipt has to stop exactly here
     /// (`CaptureEffect.playTapRipple`). The two are drawn at the same point,
     /// one handing off to the other — the bubble marks the spot, the ring comes
-    /// out of it (`grow()`) — and Victor's rule for the pair is that they never
+    /// out of it (`grow()`) — and Carlos's rule for the pair is that they never
     /// share a pixel: *"bula galbenă nu trebuie niciodată să se suprapună pe
     /// sub sau peste cercul de fulgere"*. Derived rather than copied, so the
     /// disc follows any future change to `core` or `spread` on its own.
@@ -460,7 +460,7 @@ final class CaretHalo {
     var samples: (() -> [Float]?)?
 
     /// **macOS's own adjustment of the microphone gain, divided back out** —
-    /// Victor's idea, and it is the right instrument where two of mine were
+    /// Carlos's idea, and it is the right instrument where two of mine were
     /// not (*"să citim auto ajustarea aceea, să o luăm în seamă"*).
     ///
     /// A MilkDrop preset is written against a signal at music level. What
@@ -1025,7 +1025,7 @@ final class CaretHalo {
     /// **Is the ring on screen** — `private(set)` since 2026-09-13 so
     /// `GET /test/state` can answer `ringUp` without a screenshot. On 2026-09-13
     /// the ring stood for twelve seconds over a dictation that had already been
-    /// pasted into Word, and the only witness was Victor watching it.
+    /// pasted into Word, and the only witness was Carlos watching it.
     private(set) var live = false
     /// A collapse in flight, and which one. The generation is what a `show`
     /// arriving mid-collapse invalidates: the panel is reused between
@@ -2994,7 +2994,7 @@ final class CaretHalo {
     func windowsReport() -> [String: Any] {
         // **`styles` is which dress each destination is wearing**, which until
         // 2026-09-21 could be read nowhere but off a menu he had to open by
-        // hand — and a wrong one there was found by Victor dictating into a new
+        // hand — and a wrong one there was found by Carlos dictating into a new
         // terminal and seeing the wrong effect, twice. `destination` is the one
         // this ring is drawn for right now.
         ["ring": ["visible": panel?.isVisible ?? false, "alpha": Double(panel?.alphaValue ?? 0),
@@ -3017,7 +3017,7 @@ final class CaretHalo {
     /// window at `.maximumWindow + 3` that films the display magnified, and this
     /// panel is `sharingType = .none` — left out of the film and under the glass,
     /// so the ❓ (and Sparks, Mosaic) were nowhere. Above the glass it is drawn
-    /// unmagnified over the zoomed picture, the way it looks unzoomed — Victor
+    /// unmagnified over the zoomed picture, the way it looks unzoomed — Carlos
     /// Effects' rule for the same glass. A dress that rides the pointer stays
     /// under it: the zoom draws the cursor elsewhere than the real pointer, and
     /// a ring round the real one would circle nothing.

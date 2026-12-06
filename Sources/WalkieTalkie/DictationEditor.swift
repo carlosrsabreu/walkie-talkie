@@ -37,7 +37,7 @@ import ApplicationServices
 final class DictationEditor {
     static let shared = DictationEditor()
 
-    /// Victor's switch, in the Engine menu. On unless he turns it off;
+    /// Carlos's switch, in the Engine menu. On unless he turns it off;
     /// `WT_EDITOR=0|1` wins for a test.
     static var enabled: Bool {
         get {
@@ -399,7 +399,6 @@ final class DictationEditor {
         switch code?.lowercased().prefix(2) {
         case "en": return "English"
         case "pt": return "European Portuguese (Portugal)"
-        case "ro": return "Romanian"
         default: return nil
         }
     }
@@ -423,7 +422,7 @@ final class DictationEditor {
         }
         // **The recogniser's language, said outright** (2026-10-22 benchmark): with it
         // Haiku translated 2 of 200 sentences instead of 9 — a long session full of
-        // Romanian pulled English dictations into Romanian.
+        // Portuguese pulled English dictations into Portuguese.
         let lang = languageName(language).map { "<language>\($0)</language>\n" } ?? ""
         guard let c else { return head + lang + "<dictation>\(words)</dictation>" }
         var m = head + "<app>\(c.app)\(c.window.map { $0 == c.app ? "" : " (\($0))" } ?? "")</app>\n"
@@ -456,7 +455,7 @@ final class DictationEditor {
         // by a 0.45 floor). A much shorter edit must be ≥ 90 % his own words.
         if !shortWords, ratio < 0.45, keptShare(of: e, from: words, vocabulary: vocabulary) < 0.9 { return false }
         // **Mostly his own words** (2026-10-22 benchmark): Haiku translated 5 of 200
-        // English sentences into Romanian, keeping 0–25 % of the words; Wispr's own
+        // English sentences into Portuguese, keeping 0–25 % of the words; Wispr's own
         // most drastic edit of the same 200 kept 60 %. An edit with ≥ 3 words that
         // keeps under half of them is not his sentence.
         return keptShare(of: e, from: words, vocabulary: vocabulary) >= 0.5 || bare(e).count < 3
@@ -490,7 +489,7 @@ final class DictationEditor {
     static func keptShare(of edited: String, from words: String, vocabulary: Vocabulary = Vocabulary()) -> Double {
         let said = Set(bare(words)), out = bare(edited)
         let known = Set((vocabulary.terms + vocabulary.replacements.map(\.written)).flatMap(bare))
-        // No near spellings: Romanian cognates sit at distance 1–2 of the English
+        // No near spellings: Portuguese cognates sit at distance 1–2 of the English
         // (problem/problema, final/finala) and let 5 of 12 technical translations pass
         // (Fable review 2026-10-22); a corrected name is in `known` anyway.
         let his = out.filter { said.contains($0) || known.contains($0) }

@@ -603,7 +603,7 @@ enum DecodeRate {
 
     // MARK: - On disk
 
-    /// **Kept across launches.** The window is fifty dictations and Victor
+    /// **Kept across launches.** The window is fifty dictations and Carlos
     /// restarts this app several times a day, so an in-memory window would spend
     /// most of its life below `minimumSamples` and the learning would never
     /// take.

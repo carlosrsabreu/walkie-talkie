@@ -90,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let pasteHint = PasteHint()
 
     /// Keeps every dictation's **recording** beside the model's reading of it,
-    /// so a recogniser can be measured on Victor's own voice later. It changes
+    /// so a recogniser can be measured on Carlos's own voice later. It changes
     /// nothing about what the agent receives — see `VoiceCorpus`.
     private let corpus = VoiceCorpus()
 
@@ -108,7 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// **The relay's own microphone, transcribed in the cloud** (2026-09-18) —
     /// see `ElevenLabsSource`. Not lazy and costing nothing until it is picked:
     /// it holds a `MicRecorder` at rest and a string, and `prepare()` is a file
-    /// read. It is never the default — the only engine that puts Victor's voice
+    /// read. It is never the default — the only engine that puts Carlos's voice
     /// on a wire has to be chosen by hand.
     private let elevenSource = ElevenLabsSource()
 
@@ -125,7 +125,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// What the finished recording left behind, waiting for the sentence it
     /// belongs to. Cleared with the rest of the pending state, so a film never
     /// rides a dictation it was not made during.
-    /// **Every recording made during this sentence**, oldest first — Victor
+    /// **Every recording made during this sentence**, oldest first — Carlos
     /// asked for the row to read `6.1s (31📸), 2.1s (10📸)`, which is a sentence
     /// carrying two. One film per sentence was the first shape and it was mine,
     /// not his: the argument was that a second recording would have to replace
@@ -169,7 +169,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// evening) — set by the `wisprSource` wiring, cleared by the wired engine's.
     /// Behind the firewall a 🔽 → sentence raises `listening` like any other, so
     /// `foreignMic` (which needs `!listening`) can no longer tell it from a ⌘⌃D one
-    /// and the ring wore the bound terminal's Tunnel over a Wispr dictation Victor
+    /// and the ring wore the bound terminal's Tunnel over a Wispr dictation Carlos
     /// had given Mosaic. **True only for a sentence Wispr's own chord opened**
     /// (`relayStarted == false`): with Wispr picked as the Engine a relay
     /// gesture lands on the same wiring, and it wears its destination's dress.
@@ -811,7 +811,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// he has usually switched away.
     private var localRecordingApp: String?
 
-    /// The terminal dictations are typed into, when Victor has pointed the relay
+    /// The terminal dictations are typed into, when Carlos has pointed the relay
     /// at one. Unbound, everything below behaves exactly as it did before this
     /// existed — the outbox is still written, and the skill's watcher still
     /// reads it.
@@ -877,7 +877,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// they have always had — a line of their own under the words. → `ShotMarker`
     typealias SelectionRecord = (at: TimeInterval, text: String, source: String?, marker: Int?)
 
-    /// The screen Victor was looking at when he started talking, captured
+    /// The screen Carlos was looking at when he started talking, captured
     /// automatically. Offered as context ("look if you need to"), unlike the
     /// deliberate ⌃⌥P shots which are things he wants seen.
     private var pendingScreen: String?
@@ -1123,7 +1123,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// such gate now**: pause used to bail out of the same four and is gone.
     ///
     /// Why this became necessary: the relay was started per session and lived
-    /// only as long as Victor was dictating at an agent, so "running" and "aimed
+    /// only as long as Carlos was dictating at an agent, so "running" and "aimed
     /// at something" were the same fact. Since 2026-08-26 it is a login item and
     /// sits there all day — and every one of those behaviours was being applied
     /// to every sentence he spoke into a browser, a chat or a commit message,
@@ -1162,7 +1162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// no terminal, no screenshots, no prompt panel. The back
     /// button is handed back to LinearMouse, which types Return with it.
     ///
-    /// It is named after the app it replaces. Victor dictates into chats, commit
+    /// It is named after the app it replaces. Carlos dictates into chats, commit
     /// messages and forms all day through Wispr Flow, and this app already has
     /// the two expensive halves of that — a warm local Whisper and a mouse button
     /// — pointed at agents only.
@@ -1310,7 +1310,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         overlay.flash(BoundPromptGate.nothingBound, duration: 3)
     }
 
-    /// **When the last bind Victor actually pressed for landed**, and the grace
+    /// **When the last bind Carlos actually pressed for landed**, and the grace
     /// it buys the sentence that follows it.
     ///
     /// Pointing the relay at a terminal is a statement about where the next
@@ -3027,7 +3027,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // `{"style": …}` draws it for this run, `{"style": …, "for": "bound"}`
         // writes that destination's preference, `{"for": "spawn"}` alone wears
         // that destination's dress. A harness looking at effects has no
-        // business leaving Victor's three picks rearranged behind it.
+        // business leaving Carlos's three picks rearranged behind it.
         picker.onTestHalo = { [weak self] body in
             guard let self = self else { return ["error": "gone"] }
             if let opts = body["opts"] as? [String: Any],
@@ -3259,7 +3259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // gesture. It skips everything `bindFrontmostTerminal` does *because*
         // somebody pressed something: no toggle (a caller putting a binding back
         // must not find it there and let it go), no bind flight and no flash (an
-        // app that has just replaced itself is not announcing a gesture Victor
+        // app that has just replaced itself is not announcing a gesture Carlos
         // made), and no `wakePointer` — he is not necessarily at the machine.
         //
         // **And not deliberate** (2026-09-26, the test plan's §3.5: TD5, TD6). It
@@ -3712,7 +3712,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // the microphone never requested (no dictation), Screen Recording never
         // requested (black shots) — and nothing on screen said so until the
         // first gesture failed. The three system dialogs are modal and queue up,
-        // so one pass here puts the app in all three lists while Victor is
+        // so one pass here puts the app in all three lists while Carlos is
         // looking at it. Each is a no-op once granted; a refusal is only ever
         // reported, never re-asked (macOS asks once). Skipped under the photo
         // run, which is a second, unsigned process that must not be listed.
@@ -4022,7 +4022,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // **The model comes up here, at launch, not on the first gesture.**
         // Loading it lazily meant the first dictation of the day paid ten
         // seconds for the weights, and paid them in the worst place available:
-        // between Victor deciding to talk and the microphone opening. The relay
+        // between Carlos deciding to talk and the microphone opening. The relay
         // is a login item that is up before he is, so the same ten seconds cost
         // nothing at all when they are spent here — by the time the first ⌘⌃B
         // happens the helper has been warm for minutes.
@@ -4055,7 +4055,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             OverlayStates.shoot(overlay: overlay, into: dir)
         }
         // The `CaptureEffect` tryout — see `CaptureEffects.swift`. Fires once,
-        // on the whole app's normal running state, so Victor can watch all
+        // on the whole app's normal running state, so Carlos can watch all
         // six live without anything else being disturbed. WALKIE_EFFECT_ONLY
         // / _REPS / _SPEED narrow that to "replay #1, 3 times, 1.5x slower".
         if ProcessInfo.processInfo.environment["WALKIE_EFFECT_DEMO"] == "1" {
@@ -4217,7 +4217,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hotkeys.backUsesOwnEngine = true
         // **Wispr Flow is wired whichever engine is picked** (2026-09-22): the
         // firewall in `HotkeyTap` drops its paste for every sentence, including
-        // one Victor starts with Wispr's own chord while the engine is
+        // one Carlos starts with Wispr's own chord while the engine is
         // ElevenLabs, so its words have to come through here or nowhere. The
         // same five handlers, and the same routing — **the motivating case is
         // app1 in front with the relay bound to terminal 2: Wispr must not
@@ -4321,7 +4321,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // **The shutter runs on `DispatchQueue.global()`, not the main thread**
         // (`HotkeyTap.onScreenshot`), so `reserveMarker` may not read `source` —
         // `setEngine` reassigns it from the main thread and that is a race on a
-        // gesture Victor presses mid-sentence. What the marker needs of a source
+        // gesture Carlos presses mid-sentence. What the marker needs of a source
         // is two facts that only change when the source does, so they are
         // published here, under the lock the shutter already takes.
         stateLock.lock()
@@ -4341,7 +4341,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// **The ring is up on the keystroke, before the microphone.**
     ///
     /// The CoreAudio edge is the truth about the microphone and it is not the
-    /// first observable thing about the dictation: between Victor's finger and a
+    /// first observable thing about the dictation: between Carlos's finger and a
     /// recorder in another process sit Electron waking, an overlay window and a
     /// device open. Victor sees that gap (2026-09-12: *the ring still comes up
     /// late*), so the ring goes up on the gesture and the source takes it back
@@ -4378,7 +4378,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// lives here, because the two sources reach this moment differently: the
     /// local one arrives inside its own `start()`, Wispr Flow's arrives when
     /// CoreAudio says its input is running, which may be a second later and may
-    /// be a dictation Victor started with his own keyboard chord and this app
+    /// be a dictation Carlos started with his own keyboard chord and this app
     /// never asked for. A sentence the relay did not start is still a sentence
     /// it must dress, book and route — that is what *Wispr Flow everywhere*
     /// means.
@@ -4825,7 +4825,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // an older model — and the tempting fallback is to let `resolve` have a
         // go at the text. It must not: with the spoken marker retired there is
         // no phrase in that audio to find, so every match `resolve` could make
-        // would be words Victor really said, rewritten into a reference to a
+        // would be words Carlos really said, rewritten into a reference to a
         // picture. That is the precise failure the spoken marker was retired
         // for, arriving by the back door. The frames keep the rows under the
         // sentence, which is the fallback that has always been there.
@@ -5294,7 +5294,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         scribeKey != nil || (r.engine != "whisper-local" && whisperSource.isReady)
     }
 
-    /// **The second listen: Scribe pinned to `ro`, then the local model**
+    /// **The second listen: Scribe pinned to `pt`, then the local model**
     /// (`TranscriptGuard`). Scribe has `scribeBudget`, and an answer `accepts`
     /// refuses counts as none. Nil means nobody did better — for the local model's
     /// own words, Scribe is the only one who can say so.
@@ -5401,7 +5401,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !forced {
             lastFailure = (why, engineId, Date())
             // **A hard failure, not a timeout** — Q14 stays automatic (2026-09-29:
-            // noted in the journal for Victor to object to).
+            // noted in the journal for Carlos to object to).
             noteEngineAnswered(failed: true)
         }
         let failed = source.name
@@ -5502,7 +5502,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - ⌘⌃X: the local model, now (2026-09-28)
 
-    /// **Whether ⌘⌃X has a take to hand the local model, and why not.** Victor,
+    /// **Whether ⌘⌃X has a take to hand the local model, and why not.** Carlos,
     /// 2026-09-28: *"To compensate as a backup for slow transcriptions, I want a
     /// local fallback that I can access during the dictation, at any point,
     /// through a key combination displayed in the tooltip … Sometimes even
@@ -6356,7 +6356,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// Between the two is the transcription — another app's round trip for Wispr
     /// Flow, the model's for the local one — and it is exactly the stretch in
-    /// which Victor is waiting and the beacon used to be already dark.
+    /// which Carlos is waiting and the beacon used to be already dark.
     ///
     /// - Parameter atCaret: what the ring was saying about the destination when
     ///   the microphone closed, kept so the chevrons do not disarm underneath the
@@ -6902,7 +6902,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // The guard above is the relay asking itself; this one asks the other
         // application. They are different questions exactly when the Engine is
         // **not** Wispr: 🔽 → posts Wispr's chord raw in every engine, and a
-        // dictation Victor starts with Wispr's own keyboard chord is invisible
+        // dictation Carlos starts with Wispr's own keyboard chord is invisible
         // here too — so with the local model or ElevenLabs wired up, nothing
         // above knows Wispr is already listening, and ⌘⌃D would open a second
         // microphone on the same voice. Victor, 2026-09-18: *"E absurd să
@@ -7238,7 +7238,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return !listening
     }
 
-    /// **Ten minutes, and the sentence ends wherever it was going** — Victor,
+    /// **Ten minutes, and the sentence ends wherever it was going** — Carlos,
     /// 2026-09-20: *"Uneori se întâmplă să rămână pornit microfonul în dictare.
     /// Vreau să implementăm un hard stop la zece minute … la minutul zece,
     /// efectiv se întrerupe dictarea și se termină. Orice ar fi fost, legată,
@@ -7247,7 +7247,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The failure it closes is a microphone nobody is talking into: a gesture
     /// that opened a dictation he walked away from, a Wispr window that never
     /// sent its terminal row, a recogniser that died with its input running.
-    /// Until now the only thing that ended those was Victor noticing, and what
+    /// Until now the only thing that ended those was Carlos noticing, and what
     /// he noticed by was the ring — which is to say, minutes later.
     ///
     /// **It stops, it does not cancel.** *"Injectează la cursor sau trimite la
@@ -7582,7 +7582,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var pickWaiting: [Message] = []
 
     /// **A rebind picked from a list — `Rebind to…`, or the spawn menu's open
-    /// terminals — and the window it names brought forward, focused** (Victor,
+    /// terminals — and the window it names brought forward, focused** (Carlos,
     /// 2026-09-23: *"acel terminal … trebuie să-mi vină din nou în față, focusat,
     /// ca să văd dacă am trimis cui trebuie"*).
     ///
@@ -8467,8 +8467,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// settling into the session. Wispr Flow needs nothing — it is running or it
     /// is not, and this app does not launch it on his behalf.
     ///
-    /// **The load only.** Arming the microphone here was wrong: a bind is Victor
-    /// pointing the relay at a terminal, not Victor starting to talk, and the two
+    /// **The load only.** Arming the microphone here was wrong: a bind is Carlos
+    /// pointing the relay at a terminal, not Carlos starting to talk, and the two
     /// can be minutes apart.
     private func prepareSourceForBind() {
         (source as? LocalWhisperSource)?.bringUpModel()
@@ -8667,7 +8667,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Register the app as a login item, once, quietly.
     ///
-    /// **The relay has to be up before Victor starts talking**, and since ⌘⌃B
+    /// **The relay has to be up before Carlos starts talking**, and since ⌘⌃B
     /// moved into this app there is nothing else left to launch it: the key that
     /// starts a session is served by the very process that has to be running to
     /// hear it. A login item is the whole of what that requires — the app is an
@@ -8678,7 +8678,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// `SMAppService` rather than a LaunchAgent plist: it registers the bundle
     /// that is running, so a copy moved or renamed cannot leave a stale plist
-    /// pointing at a path with nothing behind it — and Victor can turn it off in
+    /// pointing at a path with nothing behind it — and Carlos can turn it off in
     /// System Settings → General → Login Items, which is where he would look.
     /// Already-registered is not an error, and a failure is logged rather than
     /// shown: an app that cannot register is still an app that runs.
@@ -8721,7 +8721,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// `kill -USR1 <pid>` writes what is on screen right now to
     /// `<home>/snapshot.png` — the documentation screenshot the window itself
     /// refuses to appear in, and the only way to review a layout change without
-    /// standing behind Victor.
+    /// standing behind Carlos.
     ///
     /// A `DispatchSourceSignal` on the main queue rather than a C handler: drawing
     /// a view has to happen on the main thread, and almost nothing is legal inside
@@ -9021,7 +9021,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// rather than dropped; only the timer is different, and it is cancelled here.
     /// **🔽 ↑ — start the recording, or stop the one running** (2026-09-18).
     ///
-    /// **The gate is *a dictation is open*, and nothing more.** Victor,
+    /// **The gate is *a dictation is open*, and nothing more.** Carlos,
     /// 2026-09-18: *"poți să faci video oricând dictarea e pornită. Da, legată,
     /// nelegată, cu folder nou, nu contează."* So it is deliberately **not**
     /// a question about the binding: a film made during a caret prompt or a new
@@ -9201,7 +9201,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The two gestures the relay **borrows from other software**, handed over and
     /// handed back together.
     ///
-    /// Mouse 4 is Victor's Return key (LinearMouse types one with it) and ⌘-click
+    /// Mouse 4 is Carlos's Return key (LinearMouse types one with it) and ⌘-click
     /// is how a link opens in a new tab; the relay takes both **only while there is
     /// a dictation for them to add to**. Outside that window — at rest, the whole
     /// time nothing is bound — they must
@@ -9217,7 +9217,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// For that one sentence the back button is its stop rather than Return, and
     /// the arm that says so has to come down at the end *however* the end
     /// arrives — Wispr's own silence timeout, a ⌃Escape, the relay's stop, or
-    /// Victor's keyboard chord. A flag that only ever goes up would survive into
+    /// Carlos's keyboard chord. A flag that only ever goes up would survive into
     /// the next Wispr dictation he started some other way and take that one's
     /// back button too.
     ///
@@ -9426,7 +9426,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // right: there is a terminal now, and the chip is naming it. The ring
         // itself stays, because the microphone is still open.
         //
-        // The ring used to be gated on `pasteMode` outright, and Victor gave
+        // The ring used to be gated on `pasteMode` outright, and Carlos gave
         // that reading up knowingly when he made it the beacon: *"asta va
         // implica și că va trebui să arăți … haloul de fulgi de zăpadă și când
         // dictezi cu țintă. Însă, da?"*. What the caret dictation lost is given
@@ -9450,7 +9450,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // moment it is up instead of arriving full size. `.afterFlash` is the
         // only case that waits, and the only case that has something to wait
         // for: nothing announces a dictation that takes no picture.
-        // **The ring is *microphone open*, and nothing else** (Victor,
+        // **The ring is *microphone open*, and nothing else** (Carlos,
         // 2026-09-13). It used to stand through the settle as well, on the
         // 2026-09-12 argument that the dictation is not over until the words
         // land. That argument is still true and it is the *chip's* to make: the
@@ -9476,7 +9476,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // when Wispr became the *source* and `listening` looked as though it
         // covered everything. It does not: `listening` is the relay's own
         // sentence, so with the Engine on the local model or on ElevenLabs — and
-        // on any dictation Victor opens himself — the microphone was open with
+        // on any dictation Carlos opens himself — the microphone was open with
         // nothing round the pointer to say so. `wisprHearing` is the witness
         // that works in every engine (`WisprState.listening`, wired at launch),
         // which is why it is the one read here and
@@ -9706,7 +9706,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// not**, since 2026-09-01.
     ///
     /// The chord is made while pointing at the terminal, and the ordinary reason
-    /// to make it twice is that Victor is not sure the first one landed — so the
+    /// to make it twice is that Carlos is not sure the first one landed — so the
     /// answer he wants there is the flight again, not a session let go. Letting go
     /// already has two routes of its own that say nothing else: the right-held
     /// chord and the menu's Disconnect. A toggle is worth having on a key that has
@@ -9801,7 +9801,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             //
             // It is still where the shell guard's absence is reported, now that
             // the chip no longer distinguishes ⌨️ from 🎯: binding is the moment
-            // that fact can still change what Victor does about it, and a warning
+            // that fact can still change what Carlos does about it, and a warning
             // is not a label — it survives the shortening.
             // **Only the warning survives.** The flash used to read
             // `walkie: started in <folder>`, and the chip beside the cursor
@@ -9809,7 +9809,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // one fact said twice, in two places, one of which then sat over his
             // work for three seconds. The missing shell guard has nowhere else
             // to be said, and it is the one thing here that can still change what
-            // Victor does about it, so it flashes on its own.
+            // Carlos does about it, so it flashes on its own.
             let unguarded = bound.isGuarded ? nil : "⚠️ no shell guard"
 
             // **The rectangle hands over to the chip.** It flies from the window
@@ -9831,7 +9831,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // moment for one: a dictation is coming, and the ten seconds overlap
             // him settling into the session.
             // **The load only.** Arming the microphone here was wrong: a bind is
-            // Victor pointing the relay at a terminal, not Victor starting to
+            // Carlos pointing the relay at a terminal, not Carlos starting to
             // talk, and the two can be minutes apart. The wheel remains the only
             // thing that opens it — and if he holds it while this load is still
             // running, `startLocalRecording` remembers the gesture and it fires
@@ -9906,7 +9906,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// **The window closing is the same question as the window being renamed**,
     /// which is why it rides the same tick: both ask whether the line on the
     /// chip is still true. Until this, only a *delivery* could find out — so a
-    /// terminal Victor closed left a chip naming a dead session, the wheel and
+    /// terminal Carlos closed left a chip naming a dead session, the wheel and
     /// the shutter borrowed for it, and a microphone on the status line, until
     /// he spoke a whole sentence at it and was told afterwards.
     ///
@@ -9990,7 +9990,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // the spawn chord followed by the left-plus-wheel chord opened a new
         // session anyway and left the terminal he had just pointed at empty.
         //
-        // The chord is Victor answering the same question with a destination
+        // The chord is Carlos answering the same question with a destination
         // that exists. Taking the spawn back here rather than at delivery keeps
         // the chip honest too: it stops saying `✨ workspace` the moment it
         // stops being true.
@@ -10006,7 +10006,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // sec de vorbit, fără să apăs niciun buton, tooltipul a arătat că s-a
         // reconectat la unul dintre terminale"*.
         //
-        // A poll is not Victor answering anything. The rule is about the gesture,
+        // A poll is not Carlos answering anything. The rule is about the gesture,
         // so it is gated on the gesture.
         if spawnPending, listening, deliberate {
             Log.info("✨ spawn dropped — bound mid-sentence, the words go to \(target.label)")
@@ -10173,7 +10173,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             "wrapMode": wisprSource.wrapMode.rawValue,
             "wrapWhy": wisprSource.wrapReason,
             // Whether *this* dictation is the relay's to take — a dictation
-            // Victor started with his own chord is Wispr's and is only drawn.
+            // Carlos started with his own chord is Wispr's and is only drawn.
             "relayStarted": wisprSource.relayStarted,
             // **Is the back button this dictation's stop?** (2026-09-17) Armed
             // by 🔽 → and nothing else, and the only way an assertion can see
@@ -10188,7 +10188,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // The Scratchpad wrap's precondition: a held chord writes no note
             // while this is true (measured 2026-09-13).
             // Where the parked window is, whether Wispr kept it there, and —
-            // the one Victor actually asked about — whether it has ever had the
+            // the one Carlos actually asked about — whether it has ever had the
             // keyboard while he was typing.
             "scratchpad": WisprScratchpad.describe(),
             // Whose keyboard the relay is holding, and how many keys it has
@@ -10371,7 +10371,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// the wheel is inert (*Unbound is inert*). Reported 2026-09-01: *"nu s-a
     /// autolegat de acel terminal … a rămas idle"*.
     ///
-    /// Always, not only when unbound — Victor's call. A spawn is him saying the
+    /// Always, not only when unbound — Carlos's call. A spawn is him saying the
     /// session he wants does not exist yet, which is the same sentence as "the
     /// one I am pointed at is not it" — the thing the right chord says by
     /// letting the binding go. Two spawns in a row still
@@ -10573,7 +10573,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     // types, and the chip the dialog collapses back into must be
                     // somewhere he can see it land.
                     self.overlay.wakePointer()
-                    // **The outline leaves the dialog, not the chip** (Victor,
+                    // **The outline leaves the dialog, not the chip** (Carlos,
                     // 2026-09-07). The panel he read the prompt on is still on
                     // screen — it was held for exactly this moment — so the
                     // flight is the same sentence the send flight says, with the
@@ -10631,7 +10631,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         // A spawn that never showed a panel has only the chip to
                         // be born under — the same window growing out of the
                         // pointer instead of out of the dialog, which is where
-                        // Victor first put it before he corrected himself.
+                        // Carlos first put it before he corrected himself.
                         let chip = self.overlay.chipFrame
                         let anchor = chip.isEmpty
                             ? CGRect(origin: NSEvent.mouseLocation, size: .zero) : chip
@@ -11070,7 +11070,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// **Silent on success.** A dictation that landed announces itself in the
     /// terminal it landed in, which is a whole window of evidence; a flash
-    /// saying the same thing would be a panel thrown across Victor's work to
+    /// saying the same thing would be a panel thrown across Carlos's work to
     /// repeat what the target already shows. Every other outcome is a message
     /// that goes nowhere unless this says so.
     private func report(_ outcome: TerminalBinding.Outcome, kept: Bool = false) {
@@ -11131,16 +11131,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// into `risparerile ei`; an agent that knows the input came through a
     /// microphone sounds that out, one that does not has no reason to try.
     ///
-    /// **`RO or EN`, fixed, rather than the language the recogniser detected.**
+    /// **`PT or EN`, fixed, rather than the language the recogniser detected.**
     /// It did carry the detected code for one commit, and the reason it no
     /// longer does is that the code is not reliable enough to assert: a sentence
-    /// of Victor's plain Romanian came back labelled `en` in the very recording
+    /// of Carlos's plain Portuguese came back labelled `en` in the very recording
     /// used to test it. A clause naming the wrong language is worse than one naming
     /// neither — it points the phonetics of a mis-heard word in a direction it
     /// was never said in. Both, always, is true on every dictation and is still
     /// the useful half: *which* two languages to sound a word out in. He asked
     /// for exactly this, twice, and the second time after being shown the
-    /// mislabel: *"RO or EN"*.
+    /// mislabel: *"PT or EN"*.
     ///
     /// **Everything else went, also on his instruction** — *"skip the rest of
     /// details - are obvious"*. The clause used to spell out what to do about a
@@ -11181,10 +11181,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// discounts them, and the clause was spending a line of every envelope to
     /// say so twice.
     /// **`[Dictated in RO or EN]`, and nothing else** (2026-09-19). It was
-    /// `[this text dictated and transcribed in RO or EN by Scribe (scribe_v2)]`.
+    /// `[this text dictated and transcribed in PT or EN by Scribe (scribe_v2)]`.
     ///
     /// Victor: *"In textul emis sunt footere. Simplifica primul la `[Dictated in
-    /// RO or EN]`. Altfel ma costa rau."* This clause rides on **every single
+    /// PT or EN]`. Altfel ma costa rau."* This clause rides on **every single
     /// dictation**, so its length is not a matter of taste — it is a per-sentence
     /// tax on every agent this relay talks to, paid for ever.
     ///
@@ -11232,7 +11232,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static let dictionaryHint = "[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a Portuguese ending), also run: walkie-dict add \"<right spelling>\" --heard \"<as transcribed>\". Silently, no need to tell me.]"
 
     /// **`[Transcribed in RO or EN by <engine>]`** (2026-10-12, Victor: *"let's
-    /// call it transcribed in RO or EN, and then you place the name of the engine
+    /// call it transcribed in PT or EN, and then you place the name of the engine
     /// that transcribed it"*). Reverses the 2026-09-19 cut above (`questionHint` sits between): the clause now
     /// rides as hidden context (the `walkie-inbox` mod's `splitTyped`), so it no
     /// longer costs him a line of every transcript, and the engine is named the
@@ -11250,7 +11250,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// **`[dictated 💻 · 🎤]` to an agent that holds `AgentRules`** (2026-11-12,
     /// Victor: *"se mai poate scurta ceva?"*): the engine's icon and the
-    /// microphone's, nothing else — *in RO or EN* and what the row means are in
+    /// microphone's, nothing else — *in PT or EN* and what the row means are in
     /// the rules, and no agent ever acted on the model's name.
     private static func dictatedHint(_ m: Message, short: Bool = false) -> String {
         let engine = engineName(via: m.via, engineLabel: m.engine)
@@ -11284,7 +11284,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// | `[look at: …]`, `[pointed at: …]` | ✓ | ✓ — identical wording |
     /// | `[selected: …]` | ✓ | ✓ — identical wording, since 2026-09-09 |
     /// | the context frame, `[Focused window: …]` | ✓ | — none is taken |
-    /// | `[Dictated in RO or EN]` | ✓ | — |
+    /// | `[Dictated in PT or EN]` | ✓ | — |
     ///
     /// **Why the language hint goes and the paths stay.** Both are addressed to a
     /// reader, and the difference is who is certain to be one. A frame's path and
@@ -11430,7 +11430,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                                        inlined: inlined))
         // **The same footer the terminal gets, from the same function.** A caret
         // envelope differs in exactly one thing and it is not the wording: there
-        // is no context frame, because this mode never takes one (Victor,
+        // is no context frame, because this mode never takes one (Carlos,
         // 2026-09-19: *"if I'm dictating at caret, we still don't do an initial
         // screenshot"*), so `screen` is nil and the numbering starts at 📸1.
         let envelope = Message(kind: "dictation", text: words, selection: nil,
@@ -11978,7 +11978,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // desktop into a context window nobody asked to spend.
         parts.append(contentsOf: artifactsClause(m, short: rulesKnown))
         if !rulesKnown, let clause = filmClause(m.films) { parts.append(clause) }
-        // **The words, a blank line, then one clause per line** (Victor,
+        // **The words, a blank line, then one clause per line** (Carlos,
         // 2026-09-07: *"vreau să-i dai două linii goale … după mesajul dictat, și
         // textele ajutătoare să fie fiecare începând pe rând nou"*).
         //
@@ -11996,7 +11996,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // its own line breaks cannot fragment the sentence; the structure below
         // is the app's, not the recogniser's.
         //
-        // Why it is worth it: this envelope is read by Victor as often as by an
+        // Why it is worth it: this envelope is read by Carlos as often as by an
         // agent — `⌘⇧P` pastes exactly this, and the Prompt Log shows it — and
         // five bracketed clauses run together on one line is the shape he has to
         // parse a sentence out of. The shell guard is unaffected: it looks at
@@ -12163,7 +12163,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// was, how long the recording ran, which frame was automatic — against
     /// 10/11 and 11/11 for the envelope this replaces, in **half** the
     /// characters (925 against 1810).
-    /// **The automatic frame's token, in front of the words** — `±` in Victor's
+    /// **The automatic frame's token, in front of the words** — `±` in Carlos's
     /// sketch, because it is the one attachment he did not press for and the one
     /// that is simply absent at the caret.
     ///
@@ -12432,7 +12432,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///   one window and talks about another; which one it was is the half a
     ///   quoted string cannot carry.
     /// - **Quoted, and clamped where it always was** (`clampForTerminal`, 400).
-    ///   A selection can be an entire file, and this line is read by Victor as
+    ///   A selection can be an entire file, and this line is read by Carlos as
     ///   often as by an agent; the whole text is in the outbox either way.
     /// - Parameter inlined: the selection markers `deliver` found in the words
     ///   and replaced with the highlight itself. Those rows are dropped from
@@ -12482,7 +12482,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// is a prompt somebody has to be able to read back, and a selection can be
     /// an entire file.
     /// **The application out of a window reading.** `WindowContext.describe()`
-    /// answers `Google Chrome — Notes on latency budgets`; Victor's token wants
+    /// answers `Google Chrome — Notes on latency budgets`; Carlos's token wants
     /// only the first half (*"from app <application-name>"*), because the page
     /// he had open is already in the words he is dictating and the app is the
     /// part that says *where this text came from*.
@@ -12549,7 +12549,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///   A selection made by dragging grows under the cursor — `Hel`,
     ///   `Hello wor`, `Hello world` — and a poll that filed the first thing it
     ///   saw would put a fragment in the message and the whole line beside it.
-    ///   Victor's rule, and his words for what three unchanged reads mean:
+    ///   Carlos's rule, and his words for what three unchanged reads mean:
     ///   *"3 selecții identice = m-am oprit"*. At a 1s tick that is two seconds
     ///   of a hand that has stopped moving, which is a much stronger statement
     ///   than one second and costs nothing that matters — the sentence is still
@@ -13837,7 +13837,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// words were going to.
     ///
     /// So the click waits, and says so once. No ceiling: a sentence ends when
-    /// Victor ends it, and the panel holding the prompt is him reading it.
+    /// Carlos ends it, and the panel holding the prompt is him reading it.
     private func restartWhenTheSentenceIsDelivered(announced: Bool) {
         guard sentenceInFlight else { return restartNow() }
         if !announced {
@@ -14091,7 +14091,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// Which is exactly why it consults the replacement marker first. Restarting
     /// the relay kills the old one, and reporting *that* as "user closed the
-    /// overlay" would tell the agent to stop watching at the very moment Victor
+    /// overlay" would tell the agent to stop watching at the very moment Carlos
     /// asked for a fresh session — the one failure mode worth writing code to
     /// avoid, since it is silent and he would only notice by talking into a void.
     func applicationWillTerminate(_ notification: Notification) {
@@ -14744,7 +14744,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// **⌘⇧P — the last dictation, again, wherever the caret is.**
     ///
-    /// Dictating is how Victor writes, and the agent is not the only place his
+    /// Dictating is how Carlos writes, and the agent is not the only place his
     /// words belong: the same sentence is often wanted in a commit message, a
     /// chat or a form a minute later. Saying it twice is worse than saying it
     /// once — the second take is never the same sentence, and it costs another
@@ -14779,7 +14779,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// `pasteLastDictation`, its first caller.
     ///
     /// The clipboard is deliberately **not** restored, unlike the blind paste in
-    /// `TerminalBinding`: there the relay borrows it behind Victor's back, here
+    /// `TerminalBinding`: there the relay borrows it behind Carlos's back, here
     /// he asked for the words, and keeping them is what makes a paste that landed
     /// somewhere unhelpful recoverable with one ⌘V of his own.
     ///
@@ -14966,7 +14966,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return
             }
             DispatchQueue.main.async {
-                // **A plain outline, from the panel onto the terminal** (Victor,
+                // **A plain outline, from the panel onto the terminal** (Carlos,
                 // 2026-09-23, reversing the same morning's picture: *"shouldn't
                 // be an image. It should just be a plain border because taking
                 // screenshots of the screen is not robust"*). The picture needed

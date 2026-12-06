@@ -26,7 +26,7 @@ import AppKit
 /// longer "puts it back" (that `open` was a reopen event — a Dock-tile restart).
 enum OverlayStates {
 
-    /// One photograph: what it is, when Victor sees it, and what the picture is
+    /// One photograph: what it is, when Carlos sees it, and what the picture is
     /// of. `apply` leaves the overlay in exactly that state — every state is set
     /// up from scratch after `reset`, so nothing here depends on what came before.
     struct Shot {
@@ -320,7 +320,7 @@ enum OverlayStates {
             },
 
             Shot(slug: "listening-overrun", group: "Dictating", title: "Eight minutes — the wash starts creeping",
-                 when: "From the eighth minute of a single dictation. Nothing Victor has ever said reaches it by talking.",
+                 when: "From the eighth minute of a single dictation. Nothing Carlos has ever said reaches it by talking.",
                  note: "**A microphone left open is the one failure the row could not report.** `Listening...` says exactly the same thing at ten minutes as at ten seconds, and `(8m)` is a number he has to read and then compare against a ceiling he has to remember. So the row itself changes: a brick wash creeps across it left to right over the whole of the eighth minute — the same direction the bar fills in, so the two readings never fight — and reaching the far end is the one-minute warning. **Behind the text, never in it**: the ink on this row is spoken for (the letters are the ramp, the tag is `HQ`, the grey is *not yet*), and a background is the only channel left that overwrites no meaning already there. Victor, 2026-09-20: *\"de la opt minute să înceapă progresiv … un fel de background pe subtext … cărămiziu, ceva care să se întindă pe tot textul timp de un minut, încet\"*. Shown here about halfway across.",
                  shape: "chip", alpha: 0.80) { o in
                 o.setBound(label: "petclinic", folder: "petclinic@main", title: "✳ petclinic — Fix the tax rounding", icon: terminal)
@@ -343,7 +343,7 @@ enum OverlayStates {
 
             Shot(slug: "listening-cold", group: "Dictating", title: "The first words — too little speech to trust",
                  when: "From the instant the microphone opens until about a second of actual speech has arrived.",
-                 note: "**`Listening...` is a progress bar, and it is empty here.** It fills one character at a time as speech arrives and is full when the last dot lights — a *count*, not a brightness, because a fade over an unknown backdrop gives him nothing to judge \"is it done yet?\" against. What it forecasts: the local model picks a language off a 30-second window before it decodes a word, and with a second of speech in that window the pick is a guess — and a wrong guess is not a wrong word, it is a whole sentence of Turkish made out of Romanian. Counted by re-decoding 803 of his own clips, **by voiced seconds**: 42% under one voiced second come back in a language Victor does not speak, 15% between one and two, and 1% past two. (The language pin has since taken that mode to zero — the bar still forecasts everything else that is worse when there is less to hear.)",
+                 note: "**`Listening...` is a progress bar, and it is empty here.** It fills one character at a time as speech arrives and is full when the last dot lights — a *count*, not a brightness, because a fade over an unknown backdrop gives him nothing to judge \"is it done yet?\" against. What it forecasts: the local model picks a language off a 30-second window before it decodes a word, and with a second of speech in that window the pick is a guess — and a wrong guess is not a wrong word, it is a whole sentence of Turkish made out of Portuguese. Counted by re-decoding 803 of his own clips, **by voiced seconds**: 42% under one voiced second come back in a language Carlos does not speak, 15% between one and two, and 1% past two. (The language pin has since taken that mode to zero — the bar still forecasts everything else that is worse when there is less to hear.)",
                  shape: "chip", alpha: 0.80) { o in
                 o.setBound(label: "petclinic", folder: "petclinic@main", title: "✳ petclinic — Fix the tax rounding", icon: terminal)
                 o.setListening(true)
@@ -353,7 +353,7 @@ enum OverlayStates {
 
             Shot(slug: "listening-warming", group: "Dictating", title: "Halfway — six characters lit",
                  when: "About a second and a half of speech in. Speech, not seconds: if he stops to think, the bar stops with him.",
-                 note: "**It counts `MicRecorder.voicedSeconds`, not the clock**, and that correction is Victor's: *\"uneori eu pur și simplu tac — dacă tac pe microfon și nu vine semnal, nu știu cât de valoroasă e întârzierea asta\"*. The corpus is emphatic — the median dictation is only **38% voiced**, so a wall-clock bar would fill while he was thinking and tell him the one thing it exists not to. Full at **three voiced seconds**: the first bucket where both failure modes are at their floor, about fifteen words at his measured 5.1 words per voiced second, and within a hair of where he put the boundary by feel.",
+                 note: "**It counts `MicRecorder.voicedSeconds`, not the clock**, and that correction is Carlos's: *\"uneori eu pur și simplu tac — dacă tac pe microfon și nu vine semnal, nu știu cât de valoroasă e întârzierea asta\"*. The corpus is emphatic — the median dictation is only **38% voiced**, so a wall-clock bar would fill while he was thinking and tell him the one thing it exists not to. Full at **three voiced seconds**: the first bucket where both failure modes are at their floor, about fifteen words at his measured 5.1 words per voiced second, and within a hair of where he put the boundary by feel.",
                  shape: "chip", alpha: 0.80) { o in
                 o.setBound(label: "petclinic", folder: "petclinic@main", title: "✳ petclinic — Fix the tax rounding", icon: terminal)
                 o.setListening(true)
@@ -436,7 +436,7 @@ enum OverlayStates {
 
             Shot(slug: "transcribing", group: "Dictating", title: "Waiting on the model",
                  when: "Between the gesture that ends the sentence and the panel that shows what it heard.",
-                 note: "The one row left in which Victor is waiting on the app — `preparing`, the model coming up, was the other, and it stopped existing once the weights started loading at launch instead of at the first gesture. It used to be a flash, which put it at the foot of a panel while the thing it replaced sat at the top. The seconds it used to count down came off on 2026-09-08 — the filling word says the same estimate, and a number ticking toward zero is a deadline to watch.",
+                 note: "The one row left in which Carlos is waiting on the app — `preparing`, the model coming up, was the other, and it stopped existing once the weights started loading at launch instead of at the first gesture. It used to be a flash, which put it at the foot of a panel while the thing it replaced sat at the top. The seconds it used to count down came off on 2026-09-08 — the filling word says the same estimate, and a number ticking toward zero is a deadline to watch.",
                  shape: "chip", alpha: 0.80) { o in
                 o.setBound(label: "petclinic", folder: "petclinic@main", title: "✳ petclinic — Fix the tax rounding", icon: terminal)
                 o.setTranscribing(true)
@@ -1068,7 +1068,7 @@ enum OverlayStates {
     }
 
     /// Stand-in frames for the strip. Drawn rather than borrowed from a real
-    /// dictation: the shots that ride with a prompt are pictures of Victor's
+    /// dictation: the shots that ride with a prompt are pictures of Carlos's
     /// screen, and a documentation page is the last place they belong.
     /// A cut-out of a mock frame, beside it as `screenshot-N.png` — the
     /// rectangle in the frame's pixels, top-left origin, like a real area.

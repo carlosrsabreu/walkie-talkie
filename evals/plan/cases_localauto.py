@@ -324,7 +324,7 @@ def ta6():
              "inserted; the row finished at ~20 s → Wispr's words delivered (witness has them, no local words); "
              "📊 outcome=engine wasted=true budgetExpired set")
 def ta7():
-    """The case Victor described: Wispr slow, the local words ready and offered, his choice. Desk: a
+    """The case Carlos described: Wispr slow, the local words ready and offered, his choice. Desk: a
     relay Wispr sentence (direct gesture), its fake row adopted, the clip on the Loopback, the stop,
     the row left `processing` for ~20 s, then finished with words of its own."""
     db = cw.desk()

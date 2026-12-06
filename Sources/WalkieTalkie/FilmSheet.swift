@@ -17,7 +17,7 @@ import UniformTypeIdentifiers
 /// | | what it is | who reads it |
 /// |---|---|---|
 /// | the sheet | every frame, thumbnailed, one PNG | the agent, immediately, at a glance |
-/// | the frames | full resolution, one JPEG each | the agent when it needs to read the screen, and Victor |
+/// | the frames | full resolution, one JPEG each | the agent when it needs to read the screen, and Carlos |
 ///
 /// **The sheet is deliberately cheap.** A 10 s recording at 5 fps is 50 cells;
 /// at `cellWidth` they cost about as many tokens as one ordinary screenshot,

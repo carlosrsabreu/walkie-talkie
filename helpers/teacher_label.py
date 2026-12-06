@@ -28,12 +28,12 @@ at 3 a.m. carries on from where it stopped.
 ## The three things it refuses to do
 
 1. **Type into the wrong window.** Wispr pastes into whatever has focus, so a
-   batch is an hour of Victor's own speech typed into whatever was open. It
+   batch is an hour of Carlos's own speech typed into whatever was open. It
    checks the front app against an allow-list and stops.
 2. **Take the keyboard without saying so.** It synthesises Wispr's push-to-talk
    chord thousands of times, so it raises the 🔒 hands-off locks for the whole
    run and drops them on the way out, including on Ctrl-C. Locks on screen mean
-   *Victor does not touch anything* — and the only way he learns that is the
+   *Carlos does not touch anything* — and the only way he learns that is the
    locks, because he is not reading this terminal.
 3. **Hammer somebody's service.** A pause between samples, and a run that gives
    up after enough consecutive failures rather than spending the night pressing
@@ -90,7 +90,7 @@ SAFE_SINKS = {"TextEdit", "Notes", "Stickies", "Wispr Flow", "Finder"}
 #
 # **Randomised, and that is the point.** A fixed 2.0 s gap held for six hours is
 # a metronome, and a metronome is the one thing no human dictating into this
-# account could ever produce. This is Victor's own paid account and the audio is
+# account could ever produce. This is Carlos's own paid account and the audio is
 # his own voice, but a service that looks for automation looks for regularity
 # first, so the batch does not offer any: every gap is drawn fresh, and every
 # twenty-odd samples it takes a pause of a different order, the way somebody who
@@ -127,7 +127,7 @@ def extra_sources(device_hint=None):
     **A microphone among them is the whole corpus contaminated and nothing saying so.**
     Wispr transcribes what the device carries, so with the built-in mic live alongside
     Pass-Thru the label is what Wispr made of *our clip plus the room* — and the room
-    is another session's speakers, Victor on the phone, or a colleague in the doorway.
+    is another session's speakers, Carlos on the phone, or a colleague in the doorway.
     The WAV in the corpus stays clean, which is what makes it invisible: the audio and
     its label simply stop describing each other, and no downstream check can tell.
 
@@ -158,7 +158,7 @@ def extra_sources(device_hint=None):
 #: Where this run announces itself, so `corpus_harvest.py` does not harvest our own
 #: playback back into the corpus as though it were a new dictation. It happened:
 #: 1239 rows, 118 minutes, 1056 of them word-for-word a label this rig had just
-#: written — the corpus eating its own tail. Victor spotted it from the outside
+#: written — the corpus eating its own tail. Carlos spotted it from the outside
 #: (*"Eu nu am vorbit nimic de ieri în microfon"*) before any query did.
 #:
 #: The window is `wispr_loopback`'s since 2026-11-25 (found by the Fable review):
@@ -221,7 +221,7 @@ def label_lag(heard, clip_seconds, now=None) -> float | None:
     return (now - started).total_seconds() - (clip_seconds or 0)
 
 
-#: The only two languages Victor speaks. Wispr detects a language per dictation and
+#: The only two languages Carlos speaks. Wispr detects a language per dictation and
 #: is often right about it — `cs`, `uk`, `ru`, `pt`, `fr` all turned up in one night's
 #: labels — and a label in a language he does not speak is the worst kind there is:
 #: fluent, plausible, the right length, and words he never said. Seven in the first
@@ -251,7 +251,7 @@ def not_his_language(heard) -> str:
         return f"Wispr heard {heard.language}"
     strange = foreign_letters(heard.asr)
     if strange:
-        return "letters Romanian does not use: " + "".join(sorted(strange))
+        return "letters Portuguese does not use: " + "".join(sorted(strange))
     return ""
 
 
@@ -376,7 +376,7 @@ class HandsOff:
 
         Idempotent, because the batch now raises and drops them several times a
         night: they mean *an agent is driving this Mac right now*, and a set left
-        standing over a batch that has suspended itself for Victor says the one
+        standing over a batch that has suspended itself for Carlos says the one
         thing that is not true.
         """
         if self.up:
@@ -460,7 +460,7 @@ def wake_the_sink() -> str | None:
 
 
 class Gate:
-    """Suspends the batch while Victor is using his Mac.
+    """Suspends the batch while Carlos is using his Mac.
 
     **The rule, in one line:** a clip is only ever started on a Mac that has been
     quiet for `quiet` seconds, and a clip already playing is abandoned the moment

@@ -60,7 +60,7 @@ LABEL_COLUMN = {"teacher": "teacher_text", "final": "final_text",
 #: lives here rather than in the labeller: the poison is not where it is written, it
 #: is where the training set is made.
 #:
-#: `subscribe` is anchored on purpose. Victor talks about subscriptions — "subscripția
+#: `subscribe` is anchored on purpose. Carlos talks about subscriptions — "subscripția
 #: personală de Claude Code" — and a bare match would throw away real sentences.
 CANNED = re.compile(
     r"abona\w*\s+la\s+canal"

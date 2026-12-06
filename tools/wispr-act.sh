@@ -11,7 +11,7 @@
 #
 # Why a library and not a copy in each script: the restore is a `trap` in the
 # **caller's** shell, and it is the one thing here that must survive the process
-# being killed. Leaving Victor's Mac recording from a Loopback device makes his
+# being killed. Leaving Carlos's Mac recording from a Loopback device makes his
 # next real dictation silence with nothing on screen to say why — so there is
 # one implementation of it and both scripts get the same one.
 
@@ -27,7 +27,7 @@ wispr_act_say() { printf '%s\n' "$*"; }
 # ── Preflight ───────────────────────────────────────────────────────────────
 # Exits **2** for a Mac that is set up wrong and **3** for a relay build that is
 # simply older than the harness. They are different answers: one is fixed, the
-# other is waited out, and a caller that cannot tell them apart tells Victor to
+# other is waited out, and a caller that cannot tell them apart tells Carlos to
 # change a setting that is already right.
 #
 #   wispr_act_preflight <routes-csv> [extra preflight flags…]
@@ -106,7 +106,7 @@ wispr_act_stand_down() {
 # **And check that it took.** The device the run displaced can be gone by the
 # time the run ends — measured 2026-09-13: it was a Bluetooth headset, `Vic
 # Bose`, which disconnected mid-run; the restore was posted, went nowhere, and
-# left Victor's Mac recording from a Loopback device with nothing on screen to
+# left Carlos's Mac recording from a Loopback device with nothing on screen to
 # say so. That is the single worst thing this script can leave behind, so it
 # verifies and falls back to the built-in microphone.
 WISPR_ACT_FALLBACK_INPUT="MacBook Pro Microphone"
@@ -140,7 +140,7 @@ wispr_act_restore_input() {
 #
 # Since 2026-09-13 it normally is not. `🎓 TO Wispr` is a Loopback device whose
 # sources are the physical MacBook Pro Microphone *and* Pass-Thru, and **Wispr's
-# microphone is pinned to it**: Victor's own dictation goes mic → device → Wispr
+# microphone is pinned to it**: Carlos's own dictation goes mic → device → Wispr
 # unchanged, and the rig plays WAVs into the same device. Nothing has to be
 # steered, so nothing is — the switch existed only to point *Auto-detect* at a
 # device, and Auto-detect turned out to mean the built-in microphone anyway.
@@ -178,7 +178,7 @@ wispr_act_switch_input() {
 
 # ── The locks ───────────────────────────────────────────────────────────────
 # Mandatory, not a nicety. The act posts real keystroke chords, opens and closes
-# windows and steals focus; **locks on screen are the only way Victor learns the
+# windows and steals focus; **locks on screen are the only way Carlos learns the
 # machine is busy**, because he is not reading this terminal. `hands-off run`
 # releases on exit, on Ctrl-C and on a crash.
 #   wispr_act_run "what I am doing" -- command…

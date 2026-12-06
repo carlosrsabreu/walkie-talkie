@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "out"
 WINDOW = "Google Chrome — Notes on latency budgets"
-HINT = "[this text dictated and transcribed in RO or EN by Wispr Flow]"
+HINT = "[this text dictated and transcribed in PT or EN by Wispr Flow]"
 WORDS = "Rewrite this sentence to be shorter and plainer, keep the meaning."
 
 # `ScreenCapture.handoverWidth` and the two sentences `shotsClause` appends.

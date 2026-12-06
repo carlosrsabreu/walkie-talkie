@@ -241,14 +241,14 @@ final class VoiceAffectTests: XCTestCase {
     func testTheFileIsLayeredAndReadPerLanguage() {
         let obj: [String: Any] = [
             "thresholds": ["longPause": 1.3, "requiredSignals": 3],
-            "ro": ["gaps": ["p97": 3.05], "rate": ["p10": 1.6, "p50": 2.4], "thresholds": ["boundaryPause": 3.4]],
+            "pt": ["gaps": ["p97": 3.05], "rate": ["p10": 1.6, "p50": 2.4], "thresholds": ["boundaryPause": 3.4]],
             "en": ["rate": ["p50": 2.8]],
         ]
-        let ro = VoiceAffect.load(from: obj, language: "ron")
+        let ro = VoiceAffect.load(from: obj, language: "por")
         XCTAssertEqual(ro.longPause, 3.05)       // a p97 over the floor is taken as-is
         XCTAssertEqual(ro.boundaryPause, 3.4)
         XCTAssertEqual(ro.requiredSignals, 3)
-        XCTAssertEqual(ro.source, "file + ro.gaps.p97 + ro.thresholds")
+        XCTAssertEqual(ro.source, "file + pt.gaps.p97 + pt.thresholds")
         let en = VoiceAffect.load(from: obj, language: "en")
         XCTAssertEqual(en.longPause, 1.3)        // no gaps block → the hand override
         XCTAssertEqual(VoiceAffect.load(from: [:], language: nil), VoiceAffect.Thresholds())
@@ -260,12 +260,12 @@ final class VoiceAffectTests: XCTestCase {
         XCTAssertEqual(defaults.longPause, 2.5)
         XCTAssertEqual(defaults.boundaryPause, 3.0)
         XCTAssertEqual(defaults.requiredSignals, 2)
-        let obj: [String: Any] = ["ro": ["gaps": ["p97": 1.04], "rate": ["p50": 2.2]],
+        let obj: [String: Any] = ["pt": ["gaps": ["p97": 1.04], "rate": ["p50": 2.2]],
                                   "en": ["gaps": ["p97": 0.54]]]
-        let ro = VoiceAffect.load(from: obj, language: "ro")
+        let ro = VoiceAffect.load(from: obj, language: "pt")
         XCTAssertEqual(ro.longPause, 2.5)
         XCTAssertEqual(ro.requiredSignals, 2)
-        XCTAssertEqual(ro.source, "ro.gaps.p97 (floored)")
+        XCTAssertEqual(ro.source, "pt.gaps.p97 (floored)")
         XCTAssertEqual(VoiceAffect.load(from: obj, language: "en").longPause, 2.5)
         // A 2 s gap is not a `[?]` for him; 2.6 s is.
         let short = scribe([("pentru", 0.2, 0.5), ("clienți", 2.5, 2.8)])

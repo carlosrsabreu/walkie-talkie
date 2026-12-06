@@ -3,7 +3,7 @@ import Foundation
 /// **What the transcript loses: where he hesitated, and whether the whole
 /// sentence was hesitant** (2026-09-27).
 ///
-/// Victor's rules (spec: `~/workspace/voice-distill/docs/voice-affect.md`,
+/// Carlos's rules (spec: `~/workspace/voice-distill/docs/voice-affect.md`,
 /// *Design propus*, decided 2026-09-26 — *"de acord"*):
 ///
 /// - **exactly two global tags**, 🤷‍♂️ (hesitant) and 😡 (tense), and
@@ -71,7 +71,7 @@ enum VoiceAffect {
         /// A gap between two words this long gets a `[?]`. **2.5 s**: his RO
         /// `gaps.p97` is 1.04 s, but that is pooled over gaps ~90 % of which are 0;
         /// the *longest pause per clip* has p50 1.10 s and p90 5.8 s RO (EN 0.44 /
-        /// 3.88) — a one-second pause is in nearly every Romanian dictation.
+        /// 3.88) — a one-second pause is in nearly every Portuguese dictation.
         var longPause: TimeInterval = 2.5
         /// The least a `<lang>.gaps.p97` from the file may set `longPause` to —
         /// the file's p97 (1.04 RO / 0.54 EN) would otherwise mark every breath.
@@ -221,11 +221,10 @@ enum VoiceAffect {
         return load(from: cached!.obj, language: language)
     }
 
-    /// `pt`, `por`, `pt-PT` → `pt`; `ro`, `ron`, `ro-RO` → `ro`; `en`, `eng` → `en`; anything else as given.
+    /// `pt`, `por`, `pt-PT` → `pt`; `en`, `eng` → `en`; anything else as given.
     static func normalizedLanguage(_ code: String) -> String {
         let c = code.lowercased()
         if c.hasPrefix("pt") || c.hasPrefix("por") { return "pt" }
-        if c.hasPrefix("ro") { return "ro" }
         if c.hasPrefix("en") { return "en" }
         return c
     }
@@ -238,7 +237,7 @@ enum VoiceAffect {
     /// `îî`, `mmm`, `hm`, `ăhm`, `um`, `uh`, `er`/`erm`, `eh`, `aa`, `ee`.
     /// Deliberately **not** `deci`, `adică`, `like`, `so`, `you know` — those are
     /// words, the transcript keeps them and the model reads them. Single `a` and
-    /// `e` are Romanian words; only a doubled one is a filler.
+    /// `e` are Portuguese words; only a doubled one is a filler.
     static let fillerPattern = #"^(ă+|â+|î+|ă+h?m+|mm+|hm+|uh+|uhm+|um+|er+m?|eh+|aa+|ee+)$"#
     private static let fillerRegex = try! NSRegularExpression(pattern: fillerPattern)
 

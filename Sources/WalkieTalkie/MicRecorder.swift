@@ -462,7 +462,7 @@ final class MicRecorder {
     /// **The fall takes three seconds, and it used to take a quarter of one.**
     /// It was 35% of the remaining gap per buffer — a tail chosen so that "the
     /// fade at the end of a sentence reads as him having stopped", which is the
-    /// right length for a *readout* and the wrong one for a *beacon*. Victor
+    /// right length for a *readout* and the wrong one for a *beacon*. Carlos
     /// reported the consequence on 2026-09-09: *"I find myself speaking a lot to
     /// keep it open"* — the light went out between his sentences, so the thing
     /// that is supposed to say *I am still hearing you* was answering a question
@@ -722,7 +722,7 @@ final class MicRecorder {
         // the answer is the device's, and reading it first would describe the
         // one we are about to leave.
         guard let device = InputDevice.select(on: input) else {
-            return "the only microphone left is one Victor never records through (WH-1000XM3)"
+            return "the only microphone left is one Carlos never records through (WH-1000XM3)"
         }
         // **`inputFormat`, not `outputFormat` — and this is what a tap is checked
         // against.** They are two different questions and they disagree the
@@ -731,7 +731,7 @@ final class MicRecorder {
         // *not* refresh when `kAudioOutputUnitProperty_CurrentDevice` is set
         // under it, while `inputFormat(forBus: 0)` is the hardware talking.
         //
-        // Measured on Victor's desk with the DJI receiver plugged in: after
+        // Measured on Carlos's desk with the DJI receiver plugged in: after
         // selecting it, `outputFormat` still said **1ch 44100** (the built-in
         // microphone it had come from) and `inputFormat` said **2ch 48000** (the
         // receiver). `installTap` compares the format it is given against the

@@ -189,7 +189,7 @@ class Timings:
         """Wispr finished → the relay had put the words somewhere.
 
         The number that matters since the split: the ring is already down by
-        then, so this is the relay's own tail and not time Victor spends looking
+        then, so this is the relay's own tail and not time Carlos spends looking
         at lightning.
         """
         if self.done_ms is None or self.landed_ms is None:
@@ -543,7 +543,7 @@ def timing_table(t: Timings) -> str:
 def fixture_for(scenario: str, wav: str | None = None, transcript: str | None = None) -> dict:
     """The clip this scenario dictates. `--wav` / `--transcript` override.
 
-    The WAVs are **Victor's own voice and stay out of the repo** — this file
+    The WAVs are **Carlos's own voice and stay out of the repo** — this file
     holds absolute paths into `~/.walkie-talkie/voice-corpus/` and the transcript
     beside them, nothing more.
     """
@@ -680,7 +680,7 @@ def stand_down(relay: Relay) -> bool:
     The chord is a *toggle*, and every path between the two halves of one — a
     timeout, a Ctrl-C, an exception in the playback, a kill — leaves Wispr
     recording with nobody coming back for it. Measured 2026-09-13: a row of
-    **495 seconds** with an empty `app`, which read at first like Victor
+    **495 seconds** with an empty `app`, which read at first like Carlos
     dictating for eight minutes and was this rig's own chord left open.
 
     `POST /test/cancel` and not a second chord: a chord Wispr *missed* the first
@@ -688,7 +688,7 @@ def stand_down(relay: Relay) -> bool:
     longer fuse. Cancel is idempotent — it is the ✕, and the ✕ on nothing is
     nothing.
 
-    Gated on the state, so it can never take away a dictation Victor started in
+    Gated on the state, so it can never take away a dictation Carlos started in
     the moment the rig was finishing.
     """
     if relay.dry_run:
@@ -842,7 +842,7 @@ def pasteboard_snapshot():
 
     Deliberately **not** `pbpaste`: the general pasteboard on this Mac was
     holding a TIFF and a PNG when this was written, and a text-only snapshot
-    would have handed Victor back a string where his screenshot used to be.
+    would have handed Carlos back a string where his screenshot used to be.
     """
     try:
         from AppKit import NSPasteboard
@@ -886,7 +886,7 @@ def transcribe(wav: str, device: str | None = None, port: int | None = None,
                dry_run: bool = False, no_sink: bool = False) -> dict:
     """**Feed Wispr an arbitrary WAV and hand back what it transcribed.**
 
-    The one primitive the whole harness is built on, and the one Victor's
+    The one primitive the whole harness is built on, and the one Carlos's
     teacher-labelling batch wants: `helpers/teacher_label.py`'s `rig.dictate()`
     synthesises Wispr's push-to-talk chord itself and then reads `flow.sqlite`.
     This needs no Accessibility grant of its own and reads no transcript out of
@@ -896,7 +896,7 @@ def transcribe(wav: str, device: str | None = None, port: int | None = None,
     **The chord is `POST /test/wispr-handsfree`, deliberately not a relay
     gesture.** A gesture would make the relay *start* a dictation and route the
     words at a destination; this is Wispr's own raw chord, so the relay treats
-    it as a dictation Victor began by hand — it draws the ring and watches, and
+    it as a dictation Carlos began by hand — it draws the ring and watches, and
     nothing is delivered anywhere. `listening` is reported back so a caller can
     see which of the two it got.
 
@@ -906,7 +906,7 @@ def transcribe(wav: str, device: str | None = None, port: int | None = None,
     output went when there was nothing of ours in front** — onto the pasteboard
     and through a ⌘V, or by a route that touches neither. The pasteboard is
     snapshotted with every flavour and put back if anything wrote to it.
-    **The relay is bound to Victor's terminal**, so in this mode a ⌘V the tap
+    **The relay is bound to Carlos's terminal**, so in this mode a ⌘V the tap
     swallows is routed *there*: use it deliberately, not by default.
 
     Returns a dict; `ok` is False with a `reason` when there is no transcript,
@@ -1123,7 +1123,7 @@ class FocusWatch:
 
     *Focus never moves* is a claim about the **whole** dictation, not about the
     two instants either side of it, and the failure it guards against — a window
-    that flashes to the front and back while Victor is mid-sentence on a
+    that flashes to the front and back while Carlos is mid-sentence on a
     projector — is invisible to a before/after pair. So it is sampled, and what
     is reported is the set of everything seen.
     """
@@ -1178,7 +1178,7 @@ def _await_scratchpad_closed(timeout: float = 3.0) -> tuple[bool, float]:
 
     The product path closes the Scratchpad with a 250 ms press after delivering,
     and *within three seconds of delivery* is the difference between a window
-    that blinked and a window Victor now has to close.
+    that blinked and a window Carlos now has to close.
     """
     got, waited = wait_for(lambda: wispr_windows() == ["Status"], timeout, poll=0.1)
     return bool(got), waited
@@ -1219,7 +1219,7 @@ def _open_sink(relay: Relay):
     """Make the relay's own window key, and empty it.
 
     Whatever Wispr inserts into "the front app" then lands somewhere this runner
-    can read and attribute to a route, instead of into whatever Victor left in
+    can read and attribute to a route, instead of into whatever Carlos left in
     front of him.
     """
     relay.sink(True)
@@ -1552,7 +1552,7 @@ def scenario_caret(ctx, wait_for_mic: bool = True) -> Result:
 
     The sink **is** the caret here, which is the point: the relay's own window is
     key, so whatever Wispr inserts "where the focus is" lands somewhere this
-    runner can read instead of in whatever Victor left in front.
+    runner can read instead of in whatever Carlos left in front.
     """
     relay, result, mark, outbox = ctx.relay, ctx.result, ctx.mark, ctx.outbox
     victim = _open_witness(ctx)
@@ -1608,14 +1608,14 @@ def scenario_caret(ctx, wait_for_mic: bool = True) -> Result:
 def scenario_spawn_click_in_settle(ctx) -> Result:
     """3 — the second click, made while the sentence is still settling.
 
-    **Incident 2**: Victor opened a spawn dictation, stopped it, and clicked
+    **Incident 2**: Carlos opened a spawn dictation, stopped it, and clicked
     again before Wispr had answered. The words went to the caret — into the
     window in front — and no `outbox` line was ever written, so the sentence that
     was supposed to open a new session simply vanished into whatever was focused.
 
     The click is deliberately posted the moment `settling` goes up, which is the
     window the bug lives in. A real spawn **opens a Terminal window with
-    `claude` in it**; that is a side effect on Victor's desktop and the runner
+    `claude` in it**; that is a side effect on Carlos's desktop and the runner
     reports the tty so it can be closed.
     """
     relay, result, mark, outbox = ctx.relay, ctx.result, ctx.mark, ctx.outbox
@@ -1832,12 +1832,12 @@ def current_binding(port: int) -> str:
 
 
 def isolate_binding(port: int) -> str:
-    """**Take the relay off Victor's session before any scenario runs.**
+    """**Take the relay off Carlos's session before any scenario runs.**
 
     Returns the binding that was there, for the outermost `finally` to put back.
 
     This exists because of 2026-09-14 01:47:18. The relay was still bound to
-    Victor's own Claude session — `workspace-b6` — and a scenario delivered the
+    Carlos's own Claude session — `workspace-b6` — and a scenario delivered the
     fixture into it. The fixture says *"Commit and push the fix."*, so his agent
     read it as an instruction and came within a step of committing the files
     this harness had open. Nothing in the run was wrong except its aim.
@@ -1853,7 +1853,7 @@ def isolate_binding(port: int) -> str:
 
 
 def restore_binding(port: int, tty: str) -> bool:
-    """Put Victor's binding back, exactly as it was."""
+    """Put Carlos's binding back, exactly as it was."""
     if not tty:
         return False
     pf.post(port, "/bind", {"tty": tty})
@@ -1939,7 +1939,7 @@ def _close_scratch_terminal(tty: str):
 # insertion, so that "the sink got it" is a fact and not a tautology. It is a
 # TextEdit document opened **from a scratch file**, never `make new document`
 # and never `document 1` by position: TextEdit may already be holding something
-# of Victor's, and a harness that clears the front document is a harness that
+# of Carlos's, and a harness that clears the front document is a harness that
 # eats his notes. Addressing it by its file name means this can only ever read,
 # write and close the one it opened.
 
@@ -2083,12 +2083,12 @@ class Context:
 def _sink_question(ctx, key_at_start: bool) -> Result:
     """6 & 7 — **does Wispr pick its insertion target at the start or at the end?**
 
-    This is the question the whole wrap now rests on. Victor has decided the sink
+    This is the question the whole wrap now rests on. Carlos has decided the sink
     becomes the wrap mechanism — Walkie's own key text field receives whatever
     Wispr inserts, and Walkie routes it onward — and that design only works if
     the target is chosen **when the transcript is ready**. If Wispr latches the
     front app at the chord instead, making the sink key after the microphone
-    closes is too late and the words go to whatever Victor was looking at.
+    closes is too late and the words go to whatever Carlos was looking at.
 
     The two runs are the same choreography with one difference, which is the
     whole experiment:
@@ -2352,7 +2352,7 @@ def scenario_dismiss_before_paste(ctx) -> Result:
 def scenario_scratchpad_hold(ctx) -> Result:
     """**Dictate into Wispr's own Scratchpad, and let nothing else be touched.**
 
-    Victor's chosen direction after the other two closed. Wispr's *Open
+    Carlos's chosen direction after the other two closed. Wispr's *Open
     Scratchpad* shortcut has three readings on one binding, per Wispr's own
     documentation: **tap** opens and closes the window, **hold** is push-to-talk
     dictating *into the Scratchpad*, double-tap is hands-free into it. The hold
@@ -2361,7 +2361,7 @@ def scenario_scratchpad_hold(ctx) -> Result:
     trying to work around.
 
     The binding is being moved to a single **F18** (keycode 79) for a reason
-    worth keeping: a held ⌘⌥ chord would hijack every key Victor pressed for the
+    worth keeping: a held ⌘⌥ chord would hijack every key Carlos pressed for the
     length of a sentence. F18 is a key no keyboard here sends by itself, so
     holding it costs him nothing.
 
@@ -2663,7 +2663,7 @@ def _wrap_run(ctx, destination: str) -> Result:
     destination assertion *is* the same claim four times: one note made, one
     delivery by `wispr-notes`, the Scratchpad shut again within three seconds,
     the ring down at the release, the words landed inside two seconds of Wispr
-    finishing, and Victor's focus never taken.
+    finishing, and Carlos's focus never taken.
     """
     relay, result, mark, outbox = ctx.relay, ctx.result, ctx.mark, ctx.outbox
     victim = None
@@ -2736,7 +2736,7 @@ def _wrap_run(ctx, destination: str) -> Result:
         # stop gesture**, so a *negative* offset can reach back into the
         # recording. That matters now: the Scratchpad is open from the moment
         # the relay takes the hold, so the window in which a keystroke can be
-        # stolen begins while Victor is still talking — not after he stops.
+        # stolen begins while Carlos is still talking — not after he stops.
         # Every offset is relative to the stop, which lands `seconds` from here.
         typed_probe = destination in ("caret", "bound", "spawn")
         offsets = ctx.options.get("probe_offsets") or [1.5]
@@ -2806,7 +2806,7 @@ def _wrap_run(ctx, destination: str) -> Result:
 
         # **One harmless keystroke, 1.5 s into the settle.** The Scratchpad opens
         # while Wispr writes the note; if it takes the keyboard, this `x` lands
-        # there instead of in the document Victor was typing into — which is the
+        # there instead of in the document Carlos was typing into — which is the
         # failure he would notice first and forgive last.
 
 
@@ -2838,7 +2838,7 @@ def _wrap_run(ctx, destination: str) -> Result:
         strays = [a for a in seen if a not in ("TextEdit", "")]
         if destination == "spawn":
             # A spawn opens a Terminal and that window is *meant* to come
-            # forward — it is the session Victor is about to talk to. Anything
+            # forward — it is the session Carlos is about to talk to. Anything
             # else in the list is a wrap stealing focus.
             result.check(all(a in ("TextEdit", "Terminal") for a in seen),
                          "focus only ever moved to the spawned Terminal", seen or "—")
@@ -2893,7 +2893,7 @@ def _wrap_run(ctx, destination: str) -> Result:
             result.check(times == 1 or relay.dry_run, "the words landed in the caret exactly once",
                          "%d occurrence(s) — %r" % (times, victim_text[:70]))
             # `z` is in neither the sentence nor the note, so one anywhere is
-            # this rig's. In the victim: the keyboard stayed where Victor left
+            # this rig's. In the victim: the keyboard stayed where Carlos left
             # it. In the note: the Scratchpad took it.
             chars = [c for c, _ in probes] or [PROBE_CHAR]
             tail = "".join((c.get("content") or "")[-200:] for c in changes).lower()
@@ -3051,19 +3051,19 @@ def _wrap_run(ctx, destination: str) -> Result:
                 snap = victim_at_probe.get(char)
                 if snap is not None:
                     result.note("      victim right after `%s`: %r" % (char, snap[-40:]))
-            # A letter in the note is a letter the Scratchpad took off Victor.
+            # A letter in the note is a letter the Scratchpad took off Carlos.
             stolen = [c for c, _ in probes if gained(c, note_tail, note_base)]
             result.check(not stolen, "no probe letter was taken by the Scratchpad",
                          "taken: %s" % (", ".join(stolen) or "none"))
             # And none of them may be in what was *delivered* — that is the
             # difference between a keystroke that was merely overheard and one
-            # that was posted to Victor's agent inside his own sentence.
+            # that was posted to Carlos's agent inside his own sentence.
             in_delivered = [c for c, _ in probes if gained(c, delivered, "")]
             result.check(not in_delivered, "the note's added portion contains no probe letter",
                          "found: %s — added %r" % (", ".join(in_delivered) or "none", delivered[:60]))
             # The ones typed **during the recording** are the sharpest case: the
             # Scratchpad is already open by then, so a letter that goes astray
-            # here was stolen while Victor was still speaking.
+            # here was stolen while Carlos was still speaking.
             during = [c for c, o in probes if o < 0]
             astray = [c for c in during
                       if gained(c, note_tail, note_base) or not gained(c, victim_text, "")]
@@ -3095,7 +3095,7 @@ def _wrap_run(ctx, destination: str) -> Result:
             # does take key focus and the *redirect* is what protects the keys.
             # So it is reported and not asserted: the assertions that matter are
             # where the probe letters ended up, and how long the window was
-            # actually visible on the display Victor is looking at.
+            # actually visible on the display Carlos is looking at.
             result.note("everBecameKey=%s (true by design — the redirect is the protection), "
                         "lastKeyAt=%s" % (pad.get("everBecameKey"), pad.get("lastKeyAt") or "—"))
             visible = pad.get("visibleMs")
@@ -3187,7 +3187,7 @@ def scenario_wrap_off(ctx) -> Result:
     It is worth a scenario of its own because "the wrap did not break Wispr" is
     only believable if the un-wrapped path is *also* measured, on the same build,
     the same minute. Otherwise a passing `wrap-caret` proves the wrap works and
-    says nothing about what Victor gets when he unticks it.
+    says nothing about what Carlos gets when he unticks it.
     """
     relay, result, mark, outbox = ctx.relay, ctx.result, ctx.mark, ctx.outbox
     victim = None
@@ -3295,7 +3295,7 @@ def _installed_relay_pid() -> int | None:
 def scenario_wispr_alone(ctx) -> Result:
     """**Does Wispr still work with Walkie Talkie switched off?**
 
-    Victor's guarantee, and the reason it belongs in the suite rather than in
+    Carlos's guarantee, and the reason it belongs in the suite rather than in
     somebody's memory: every wrap so far has been a way of standing between him
     and an app he relies on, and the day one of them leaves Wispr broken with the
     relay *not running* is the day the whole idea has to be abandoned. A suite
@@ -3307,7 +3307,7 @@ def scenario_wispr_alone(ctx) -> Result:
     front window exactly once, the way it did before any of this existed.
 
     **The bound tty is read before the stand-down and put back after**, because
-    `~/.walkie-talkie/bound-tty` is cleared at quit: losing it would leave Victor
+    `~/.walkie-talkie/bound-tty` is cleared at quit: losing it would leave Carlos
     pointed at nothing with no sign of why.
     """
     relay, result = ctx.relay, ctx.result
@@ -3388,7 +3388,7 @@ def scenario_wispr_alone(ctx) -> Result:
                          % (row.status if row else "—", times))
     finally:
         # **Whatever happened above, the app comes back.** This is the one
-        # scenario that leaves Victor's Mac without its relay, and an exception
+        # scenario that leaves Carlos's Mac without its relay, and an exception
         # in the middle must not be how he finds out.
         if not relay.dry_run:
             subprocess.run(["/usr/bin/open", "/Applications/Walkie Talkie.app"],
@@ -3573,7 +3573,7 @@ def _in_settle_run(ctx, second: str) -> Result:
         # the following one unable to start for up to 30 s — which showed up in
         # the sweep as the 200 ms row failing with `never listening`, i.e. the
         # row *after* a cancel, not the row that cancelled. A cancel that costs
-        # Victor the next sentence is worse than one that leaks this one, and it
+        # Carlos the next sentence is worse than one that leaks this one, and it
         # is invisible unless the next one is actually attempted.
         if second == "cancel" and not relay.dry_run:
             relay.gesture("forward-click")
@@ -3612,7 +3612,7 @@ def scenario_wispr_dies_mid_settle(ctx) -> Result:
 
     The worst moment to lose the recogniser: the microphone is closed, the words
     are in flight, and the relay is holding a capture, a guard and an open
-    Scratchpad on Wispr's behalf. If it waits out its whole timeout Victor has a
+    Scratchpad on Wispr's behalf. If it waits out its whole timeout Carlos has a
     dead keyboard guard and an orphan window for half a minute; if it gives up
     promptly it should say so and let go of all three.
 
@@ -3621,7 +3621,7 @@ def scenario_wispr_dies_mid_settle(ctx) -> Result:
     relaunched with `open "/Applications/Wispr Flow.app"`, never `-a`, for the
     same reason (`docs/loopback.md`, *Two apps are called Wispr Flow*).
 
-    A relaunch puts up Wispr's main window, which is a window on Victor's screen
+    A relaunch puts up Wispr's main window, which is a window on Carlos's screen
     that no one asked for, so the scenario closes it and reports the focus
     sequence either way.
     """
@@ -3699,7 +3699,7 @@ def scenario_wispr_dies_mid_settle(ctx) -> Result:
             extra = [w for w in wispr_windows() if w != "Status"]
             if extra:
                 # **Wispr's own behaviour, not a defect** — a relaunched Wispr
-                # puts its main window up. It is still Victor's screen, so the
+                # puts its main window up. It is still Carlos's screen, so the
                 # teardown closes it and the row says it happened. `click button
                 # 1 of window 1` does nothing on this build; the window has to be
                 # asked for its own `AXCloseButton`.
@@ -3907,10 +3907,10 @@ def scenario_hand_started_bound(ctx) -> Result:
 
 
 def scenario_hand_started(ctx) -> Result:
-    """**Victor's own dictation: the relay watches and touches nothing.**
+    """**Carlos's own dictation: the relay watches and touches nothing.**
 
     Finding 3 of round 2. `POST /test/wispr-handsfree` was meant to stand in for
-    Victor pressing Wispr's own chord — ring only, no swallow, no delivery — and
+    Carlos pressing Wispr's own chord — ring only, no swallow, no delivery — and
     instead the relay took the ⌘V, completed the capture as `wispr-cmdv`,
     recorded a delivery and pasted the words itself. The route said
     *hand-started* and the code said `relay: true`.
@@ -4010,7 +4010,7 @@ SCENARIOS = {
     # against a 2.2 s clip, exactly the shape. Every other scenario waits for
     # that edge before playing, which is right for measuring anything else and
     # is precisely what stops the bug from happening. This one plays on the
-    # chord, like Victor's own hand does.
+    # chord, like Carlos's own hand does.
     "caret-short-cold": (lambda ctx: scenario_caret(ctx, wait_for_mic=False),
                          "the 2–3 s clip played on the chord, without waiting for Wispr's "
                          "microphone — incident 1's condition; green since the ring/settle split", False),
@@ -4043,7 +4043,7 @@ SCENARIOS = {
                            "Wispr's own chord with app1 in front and the relay bound to a tty — "
                            "the firewall's motivating case: nothing in app1, the words in the tty", False),
     "hand-started": (scenario_hand_started,
-                     "POST /test/wispr-handsfree {\"hand\": true} — Victor's own chord: ring only, "
+                     "POST /test/wispr-handsfree {\"hand\": true} — Carlos's own chord: ring only, "
                      "Wispr pastes, the relay touches nothing", False),
     "wispr-dies-mid-settle": (scenario_wispr_dies_mid_settle,
                               "kill Wispr while the words are in flight — the relay must let go "
@@ -4063,7 +4063,7 @@ SCENARIOS = {
                  "delivers nothing; the control for every wrap-* above", False),
     "wispr-alone": (scenario_wispr_alone,
                     "Walkie Talkie stood all the way down — does Wispr still work on its own? "
-                    "Victor's guarantee, and it relaunches and re-binds afterwards", False),
+                    "Carlos's guarantee, and it relaunches and re-binds afterwards", False),
     "scratchpad-hold": (scenario_scratchpad_hold,
                         "hold Wispr's Open Scratchpad key and dictate into the Scratchpad — "
                         "a destination that is not 'whatever has focus'", False),
@@ -4118,7 +4118,7 @@ def watch_for_reopen(relay: Relay, result: Result, points=REOPEN_WATCH_POINTS,
 
     Both witnesses, because they disagree in useful ways: `/test/state`'s
     `scratchpadWindowOpen` is the app's own belief, and the AX window list is
-    what is actually on Victor's screen. The adversary caught this with the
+    what is actually on Carlos's screen. The adversary caught this with the
     second; the first says whether the app knows.
     """
     if relay.dry_run:
@@ -4417,7 +4417,7 @@ def _die_politely(signum, _frame):
     """Turn a SIGTERM into an exception, so every `finally` above still runs.
 
     Without this a `kill` skips the stand-down and the sink restore, and leaves
-    Wispr recording and Victor's keyboard pointed at a 40×20 window in a corner.
+    Wispr recording and Carlos's keyboard pointed at a 40×20 window in a corner.
     """
     raise SystemExit("signal %d" % signum)
 
@@ -4488,7 +4488,7 @@ def main(argv):
     if not names:
         ap.error("a scenario, --all, or --transcribe <wav>")
 
-    # **The whole suite runs unbound**, and Victor's binding goes back at the end.
+    # **The whole suite runs unbound**, and Carlos's binding goes back at the end.
     if not args.dry_run:
         got, detail = take_runner_lock()
         if not got:

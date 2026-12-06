@@ -21,7 +21,7 @@
 #                                                       stdout
 #
 # **The chord is Wispr's own, not a relay gesture.** `POST /test/wispr-handsfree`
-# makes the app post `fn ⌃ Space`, so the relay sees a dictation *Victor* began:
+# makes the app post `fn ⌃ Space`, so the relay sees a dictation *Carlos* began:
 # it draws the ring and watches, and routes the words nowhere. A relay gesture
 # would start a dictation with a destination and deliver the sentence to a
 # terminal — which is the right thing for a scenario and the wrong thing for a
@@ -38,7 +38,7 @@
 # witnesses to **where Wispr's output went when nothing of ours was in front**:
 # onto the pasteboard and through a ⌘V, or by a route that touches neither. The
 # pasteboard is snapshotted with every flavour and put back if anything wrote to
-# it. **The relay is bound to Victor's terminal**, so a ⌘V the tap swallows in
+# it. **The relay is bound to Carlos's terminal**, so a ⌘V the tap swallows in
 # this mode is routed *there* — use it deliberately, never by default.
 #
 # Exit: 0 a transcript · 1 nothing arrived · 2 a precondition failed · 3 Wispr

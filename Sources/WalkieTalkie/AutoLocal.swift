@@ -58,7 +58,7 @@ enum AutoLocal {
 
     /// **The chip's ⌘⌃X row.** With a decode ahead armed for this sentence it
     /// counts down to the budget — `💻 local in 3s / ⌘⌃X ...` (2026-10-07,
-    /// Victor's wording, replacing 10-06's `⌘⌃X - 💻 fallback, auto in 3s...`;
+    /// Carlos's wording, replacing 10-06's `⌘⌃X - 💻 fallback, auto in 3s...`;
     /// the 💻 is the row's glyph column, not in the text), whole seconds rounded
     /// up, `local now` at zero while the local words are still being decoded. **No engine's name** (same day:
     /// *"don't leak the name of any tool, only the icon"* — the logo on the

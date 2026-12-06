@@ -123,7 +123,7 @@ final class HaloPage: NSView, HaloWebHost {
     /// microphone button); autoplay is allowed here, so it starts *running* and
     /// holds the speaker's output stream open at RMS 0 for as long as the page
     /// lives — measured `IsRunningOutput = 1` on the WebKit GPU process.
-    /// Victor Insomnia read that as music playing and would not unmute for the
+    /// Carlos Insomnia read that as music playing and would not unmute for the
     /// lid-shut heartbeat. Embedded, the page never reads the analyser (the
     /// audio is pushed in), so a suspended context costs nothing. Done from
     /// here, not in the page, because the page is vendored and re-vendoring

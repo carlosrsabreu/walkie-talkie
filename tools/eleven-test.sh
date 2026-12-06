@@ -4,8 +4,8 @@
 # The point of it is the same as `tools/wispr-test.sh`'s: a recogniser you can
 # only reach through a dictation is a recogniser you cannot debug. This one
 # needs no microphone, no app running and no gesture — it answers *is the key
-# right, is the model right, and what does Scribe actually do with Victor's
-# Romanian*, which are three questions worth separating from *does the relay
+# right, is the model right, and what does Scribe actually do with Carlos's
+# Portuguese*, which are three questions worth separating from *does the relay
 # wire it up correctly*.
 #
 #   tools/eleven-test.sh <file.wav> [model_id]

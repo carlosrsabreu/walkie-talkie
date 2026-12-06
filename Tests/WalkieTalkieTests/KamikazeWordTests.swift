@@ -10,7 +10,7 @@ final class KamikazeWordTests: XCTestCase {
 
     func testTheWordAlone() { XCTAssertTrue(says("kamikaze")) }
     func testTheWordEndingTheWords() {
-        XCTAssertTrue(says("Fix the skull, then commit. Kamikaze.\n\n[Transcribed in RO or EN by ☁️ Wispr Flow]\n[📁=/tmp/x]"))
+        XCTAssertTrue(says("Fix the skull, then commit. Kamikaze.\n\n[Transcribed in PT or EN by ☁️ Wispr Flow]\n[📁=/tmp/x]"))
     }
     func testTheWordOnItsOwnLine() { XCTAssertTrue(says("fix it\n\nkamikaze")) }
     func testTheWordMidSentenceIsNot() { XCTAssertFalse(says("the kamikaze session should show a red skull")) }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How far behind Wispr is the local recogniser, on Victor's own voice?
+"""How far behind Wispr is the local recogniser, on Carlos's own voice?
 
 Nothing about a fine-tune can be decided before this number exists. If the local
 model already matches Wispr on these WAVs there is nothing to train; if it is far
@@ -14,7 +14,7 @@ the first version of this script taught the hard way: it left
 `condition_on_previous_text` at the library default of True, where
 `whisper_helper.py` has always set it False. Two clips in sixty collapsed into a
 repetition loop and dragged the corpus figure from 20% to 42% — a defect of the
-measurement, not of anything Victor runs. A benchmark that does not match
+measurement, not of anything Carlos runs. A benchmark that does not match
 production measures the benchmark.
 
 The conditions are the levers that cost no training: which model, and the
@@ -37,7 +37,7 @@ TURBO = "mlx-community/whisper-large-v3-turbo"   # what the relay runs today
 LARGE = "mlx-community/whisper-large-v3-mlx"     # slower, better on non-English
 
 # How the relay actually calls it. Anything measured against something else is
-# measuring a program Victor does not run.
+# measuring a program Carlos does not run.
 RELAY = dict(language=None, verbose=False, condition_on_previous_text=False)
 
 CONDITIONS = [
@@ -47,7 +47,7 @@ CONDITIONS = [
 
 
 def norm(s):
-    """Compare words, not typography. Diacritics stay — they are phonemic in Romanian."""
+    """Compare words, not typography. Diacritics stay — they are phonemic in Portuguese."""
     s = unicodedata.normalize("NFC", (s or "").lower())
     s = re.sub(r"[^\w\săâîșțĂÂÎȘȚ]", " ", s)
     return re.sub(r"\s+", " ", s).strip().split()

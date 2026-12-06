@@ -437,7 +437,7 @@ final class RebindPanel: NSObject, NSTextFieldDelegate, NSWindowDelegate {
 
     /// **Is this session still in the tab it last reported?**
     ///
-    /// The tty comes from the cache Victor's `terminal-title.sh` hook keeps, and
+    /// The tty comes from the cache Carlos's `terminal-title.sh` hook keeps, and
     /// a tty is recycled the moment a tab is reused — so the answer is not "does
     /// `ttys016` exist" but "is `ttys016` still showing *this* session". What
     /// makes that answerable for free is that the same hook writes the session's

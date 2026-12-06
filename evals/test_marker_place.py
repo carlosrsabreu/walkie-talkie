@@ -19,7 +19,7 @@ where `words` stands in for what Scribe returned and `cues` for the presses:
      "available": [1]}
 
 It touches nothing in the running relay — no dictation, no microphone, no
-delivery — so it is safe to run while Victor is working. The **other** half, that
+delivery — so it is safe to run while Carlos is working. The **other** half, that
 a press really does land on the recording's own clock, is not fakeable and is not
 here: it is `⏱️ marker cue: … at N.NNs into the recording` in `relay.log`, filed
 by `reserveMarkerLocked` against `MicRecorder.offset(of:)`.

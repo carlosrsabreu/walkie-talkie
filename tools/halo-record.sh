@@ -39,7 +39,7 @@ set -u
 cd "$(dirname "$0")/.."
 
 # `hands-off`: rig-ul ăsta warpează cursorul și pune o fereastră neagră peste tot
-# ecranul. Lacătele de pe ecran sunt singurul semn pe care Victor îl vede.
+# ecranul. Lacătele de pe ecran sunt singurul semn pe care Carlos îl vede.
 if [ -z "${HANDS_OFF_WRAPPED:-}" ]; then
   export HANDS_OFF_WRAPPED=1
   exec "$HOME/bin/hands-off" run "halo pe negru: $2" -- "$0" "$@"
@@ -66,7 +66,7 @@ esac
 # Un singur rig de capturi pe mașină — vezi tools/halo-lock.sh.
 HALO_LOCK_WHO="halo-record $S" . tools/halo-lock.sh
 
-# **Ora și commit-ul, scrise de scriptul însuși.** Victor le-a cerut explicit
+# **Ora și commit-ul, scrise de scriptul însuși.** Carlos le-a cerut explicit
 # pentru fiecare rundă, iar o campanie care le notează de mână le notează greșit
 # exact când contează: după un rebuild la mijloc.
 note() { printf '%s  %-18s %s  binar %s\n' "$(date '+%F %H:%M:%S')" "$1" \

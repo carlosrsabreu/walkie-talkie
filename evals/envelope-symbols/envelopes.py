@@ -29,7 +29,7 @@ ELEMENT_URL = "https://interact.victorrentea.ro/notes"
 FILM_SECONDS = 5
 WINDOW = "Google Chrome — Notes on latency budgets"
 
-# The words, with a slot per attachment. The sentence is Romanian with English
+# The words, with a slot per attachment. The sentence is Portuguese with English
 # technical words in it, which is what he actually dictates.
 PARTS = [
     "{s0}Uite pagina asta cu notițe.",
@@ -108,7 +108,7 @@ def victor():
     x1, y1, x2, y2 = AREA
     words = _words(_tokens())
     footer = "\n".join([
-        "[Dictated in RO or EN]",
+        "[Dictated in PT or EN]",
         f"[📁={FOLDER}]",
         f"[📸0 = 📁/screenshot-0-800px.jpg at 800px width, or -original.jpg at {RES}]",
         f"[📸1 = 📁/screenshot-1-800px.jpg at 800px width, or -original.jpg at {RES}]",
@@ -131,7 +131,7 @@ def onerow():
     x1, y1, x2, y2 = AREA
     words = _words(_tokens())
     footer = "\n".join([
-        "[Dictated in RO or EN]",
+        "[Dictated in PT or EN]",
         f"[📁={FOLDER}]",
         f"[📸n = 📁/screenshot-n-800px.jpg at 800px width, or -original.jpg at {RES}]",
         *_tail(x1, y1, x2, y2),
@@ -151,7 +151,7 @@ def onerow_auto():
     x1, y1, x2, y2 = AREA
     words = _words(_tokens(auto=True))
     footer = "\n".join([
-        "[Dictated in RO or EN]",
+        "[Dictated in PT or EN]",
         f"[📁={FOLDER}]",
         f"[📸n = 📁/screenshot-n-800px.jpg at 800px width, or -original.jpg at {RES}]",
         *_tail(x1, y1, x2, y2),
@@ -164,7 +164,7 @@ def shrunk():
     words, names = victor()
     words = words.split("\n\n")[0]
     footer = "\n".join([
-        "[Dictated in RO or EN]",
+        "[Dictated in PT or EN]",
         f"[📁={FOLDER} — 📸n is screenshot-n-800px.jpg (800px wide) and "
         f"-original.jpg ({RES}); a ✂️ one also has screenshot-n.jpg, that region "
         "alone, unscaled. 🎦n is screencast-n-filmstrip.jpg and "
@@ -186,7 +186,7 @@ def current():
         "f_on": "", "f_off": "",
     })
     footer = "\n".join([
-        "[this text dictated and transcribed in RO or EN by ElevenLabs Scribe]",
+        "[this text dictated and transcribed in PT or EN by ElevenLabs Scribe]",
         f"[Focused window: {WINDOW}]",
         f"[screenshots are in {FOLDER}/ open only if the words need it:",
         f"- {n['s0_small']} in '{WINDOW}'",

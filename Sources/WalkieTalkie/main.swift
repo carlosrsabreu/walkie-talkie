@@ -187,7 +187,7 @@ if ProcessInfo.processInfo.environment["RELAY_SHOOT"] != nil { Offstage.install(
 RoomShare.install()
 
 let app = NSApplication.shared
-// **`.regular`, so it is in the Dock with a running dot under it** (Victor,
+// **`.regular`, so it is in the Dock with a running dot under it** (Carlos,
 // 2026-09-07). It was `.accessory` for two months on the argument that an
 // overlay is not an app you switch to — true, and beside the point the day the
 // app deadlocks: an `.accessory` app has no Dock tile, so there is no ⌥-click →

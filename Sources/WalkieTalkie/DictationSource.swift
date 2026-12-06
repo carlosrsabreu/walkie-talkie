@@ -345,10 +345,10 @@ struct DictationResult {
     /// gets the **raw** text. → `ShotMarker`, `AppDelegate.deliver`
     var markersInAudio: Bool = false
 
-    /// **What to call the recogniser in front of Victor** — the local model's
+    /// **What to call the recogniser in front of Carlos** — the local model's
     /// weights by name, `Wispr Flow` for Wispr. Written by the source, because
     /// only the source knows, and read by exactly one thing: the envelope's
-    /// `[this text dictated and transcribed in RO or EN by …]`. Distinct from
+    /// `[this text dictated and transcribed in PT or EN by …]`. Distinct from
     /// `engine`, which is the stable id the corpus files rows under and must
     /// never become a display string.
     var engineLabel: String = ""
@@ -422,7 +422,7 @@ enum DictationDelivery {
 enum DictationEnd {
     /// A transcript came back — `didTranscribe` has already fired.
     case delivered
-    /// Nothing to deliver, and why. Shown to Victor when there is something to
+    /// Nothing to deliver, and why. Shown to Carlos when there is something to
     /// say; the empty string is *nothing worth a banner* — a misfire, a chord
     /// Wispr ignored, a click released inside the minimum duration.
     case silent(String)

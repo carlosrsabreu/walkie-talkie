@@ -59,15 +59,15 @@ TOKEN = re.compile(r"\[[^\]]{0,300}\]")   # [📸0 auto], [selected: …], foote
 # the right word followed by an asterisk — "claude-gpt*". Not markdown (**bold**, *em*), not a glob.
 STARRED = re.compile(r"(?<![\w*])([\w][\w.\-/'’ăâîșțşţ]*)\*(?![\w*])")   # the word just before the *; a multi-word fix is read from NEXT itself
 
-SYSTEM = """You find speech-recognition mistakes in dictated prompts. The speaker, Victor, is a Romanian \
-software trainer who dictates prompts to coding agents in Romanian and English, full of tool names, \
+SYSTEM = """You find speech-recognition mistakes in dictated prompts. The speaker, Carlos, is a Portuguese \
+speaker who dictates prompts to coding agents in Portuguese and English, full of tool names, \
 product names, people's names and technical terms. For each numbered item you get DICTATION (the \
 recogniser's raw output), THOUGHT (the agent's own reasoning summary right after reading it — how \
 it understood the sentence), REPLY (what the agent answered next) and NEXT (Victor's next message), \
 when known.
 
 Find terms the recogniser wrote wrong: a name, product, tool, command, file, or technical/English \
-word. NOT: Romanian grammar endings or diacritics, filler words, punctuation, style, a word that is \
+word. NOT: Portuguese grammar endings or diacritics, filler words, punctuation, style, a word that is \
 merely unusual. Each pair needs evidence from the context:
 - "user-corrected": NEXT corrects it. His usual way: NEXT (often his very next message) holds the \
 right word followed by an asterisk — "claude-gpt*" means "the word you got wrong is claude-gpt"; a \

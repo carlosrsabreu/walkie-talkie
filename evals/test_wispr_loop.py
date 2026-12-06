@@ -383,7 +383,7 @@ class ProbeLetters(unittest.TestCase):
         self.assertGreaterEqual(len(wispr_loopback.PROBE_LETTERS), 7)
 
     def test_a_negative_offset_lands_inside_the_recording(self):
-        """`-3` means three seconds *before* the stop, i.e. while Victor is still
+        """`-3` means three seconds *before* the stop, i.e. while Carlos is still
         talking — which is when the Scratchpad is already open."""
         clip = 3.37          # the short fixture plus lead and tail
         for offset, expected in ((-3.0, 0.37), (-1.0, 2.37), (0.3, 3.67)):

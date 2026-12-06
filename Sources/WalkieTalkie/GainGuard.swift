@@ -6,7 +6,7 @@ import Foundation
 /// The Wave XLR's input volume went to 0.00 at 19:02 that evening — nothing in
 /// Walkie or Addons writes an input volume, Wave Link was not running, the
 /// system log has no line about it; the knob is the only suspect — and every
-/// sentence for twenty minutes came back *No words heard* while Victor was
+/// sentence for twenty minutes came back *No words heard* while Carlos was
 /// talking normally. Victor: *"I'd like to prevent it if possible in the
 /// future."* The knob cannot be locked from here; its effect can be undone.
 ///

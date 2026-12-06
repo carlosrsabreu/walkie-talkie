@@ -155,8 +155,8 @@ final class DictationEditorTests: XCTestCase {
         var c = DictationEditor.Context(app: "Google Chrome", window: "Google Chrome — Gmail")
         c.url = "https://mail.google.com/mail/u/0/#inbox"
         c.files = ["OwnerController.java"]
-        let m = DictationEditor.message("hi", c, vocabulary: v, user: "Victor Rentea")
-        XCTAssertTrue(m.hasPrefix("<speaker>Victor Rentea</speaker>\n<vocabulary>Devoxx, Rentea</vocabulary>\n<replacements>GVT → JWT</replacements>\n<app>"))
+        let m = DictationEditor.message("hi", c, vocabulary: v, user: "Carlos")
+        XCTAssertTrue(m.hasPrefix("<speaker>Carlos</speaker>\n<vocabulary>Devoxx, Rentea</vocabulary>\n<replacements>GVT → JWT</replacements>\n<app>"))
         XCTAssertTrue(m.contains("<url>https://mail.google.com/mail/u/0/#inbox</url>"))
         XCTAssertTrue(m.contains("<files>OwnerController.java</files>"))
         XCTAssertEqual(DictationEditor.message("x", nil, vocabulary: v), "<vocabulary>Devoxx, Rentea</vocabulary>\n<replacements>GVT → JWT</replacements>\n<dictation>x</dictation>")

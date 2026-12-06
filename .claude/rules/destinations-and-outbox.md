@@ -68,7 +68,7 @@ Victor: *"Dacă n-am niciun terminal legat … nu pot să pornesc o dictare boun
 
 ## The envelope: tokens where he made them, a legend under the words (2026-09-19)
 
-Victor's own template, and the shape that ships. Full reasoning: journal, *The envelope becomes
+Carlos's own template, and the shape that ships. Full reasoning: journal, *The envelope becomes
 tokens where he made them (2026-09-19)*.
 
 - **Every attachment is a bracket in the sentence**, built by `ShotMarker.Token` and nowhere else: `[📸1]`, `[📸3✂️900,345→2594,574]`, `[selected: "…" from app Chrome]`, `[chrome-selection-1: <its text>]`. `ShotMarker.render` is a lookup into prepared tokens — it decides *where* they go and never what they say.
@@ -94,13 +94,13 @@ tokens where he made them (2026-09-19)*.
 
 ## Scope and focus
 
-- **No typing affordance on the overlay's own surface.** `canBecomeKey` is false (except `RelayPanel.wantsKey` while the transcript is edited) precisely so the overlay can never steal the caret from the app Victor is working in. Delivering into a bound terminal is the opposite gesture: words go somewhere else without the overlay becoming key; `.keystroke` is the one place focus moves, to the target and straight back. → journal: *Scope: dictation helper only*
+- **No typing affordance on the overlay's own surface.** `canBecomeKey` is false (except `RelayPanel.wantsKey` while the transcript is edited) precisely so the overlay can never steal the caret from the app Carlos is working in. Delivering into a bound terminal is the opposite gesture: words go somewhere else without the overlay becoming key; `.keystroke` is the one place focus moves, to the target and straight back. → journal: *Scope: dictation helper only*
 - **`captureContext` runs before `overlay.setListening(true)` in `dictation.onChange`.** It books the context shot synchronously (`contextShotPending`, so the row says `×1` from the instant it opens, not `×0` for the ~400ms clipboard probe plus a subprocess), and `setListening(true)` zeroes the count — the other order publishes a `×1` into a row about to reset it. → journal: *The recording rows*
 - **Every AppKit call in an `ElementPicker` callback needs its own hop to main.** The callbacks run on the listener thread; `overlay.setSpawnDestination` called directly set a window frame off the main queue and took the app down with a `SIGTRAP` inside `NSWMWindowCoordinator`. `captureContext` never had the problem because it already hops. → journal: *What a caret dictation carries (2026-09-08)*
 
 ## Home folder (`Outbox.adoptLegacyHome`)
 
-- **`~/.wispr-relay` is merged into `~/.walkie-talkie` on first launch — a merge, not a rename.** It holds the voice corpus, 300 MB of Victor's own speech paired with transcripts. The VS Code extension and the skill's `install.sh` create `~/.walkie-talkie/ide/` with `mkdir -p` before the first renamed relay runs, so a rename-if-absent would have skipped itself forever. Each entry moves only when the destination has none of that name, directories on both sides merge one level down, nothing is overwritten. → journal: *The rename, and the two places the old name survives*
+- **`~/.wispr-relay` is merged into `~/.walkie-talkie` on first launch — a merge, not a rename.** It holds the voice corpus, 300 MB of Carlos's own speech paired with transcripts. The VS Code extension and the skill's `install.sh` create `~/.walkie-talkie/ide/` with `mkdir -p` before the first renamed relay runs, so a rename-if-absent would have skipped itself forever. Each entry moves only when the destination has none of that name, directories on both sides merge one level down, nothing is overwritten. → journal: *The rename, and the two places the old name survives*
 - **`--home` skips the merge, checked rather than assumed** — without the guard a test instance drags the real corpus into a scratch directory. → journal: *The rename, and the two places the old name survives*
 - **`IDEBridge` reads both registries** (`~/.wispr-relay/ide/` and `~/.walkie-talkie/ide/`): an extension host keeps the code loaded when its window opened, and a window not yet reloaded would fall back to a blind paste. → journal: *The rename, and the two places the old name survives*
 - **The bundle id stays `ro.victorrentea.wispr-relay`** (with it the Caches path and queue labels): macOS keys Accessibility, Screen Recording and the microphone to it. → journal: *The rename, and the two places the old name survives*

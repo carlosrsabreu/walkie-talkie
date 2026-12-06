@@ -12,7 +12,7 @@ def normalise(text):
     """
     text = unicodedata.normalize("NFD", text.lower())
     text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    # Romanian comma-below survives NFD on some fonts; fold it by hand.
+    # Portuguese comma-below survives NFD on some fonts; fold it by hand.
     text = text.replace("ș", "s").replace("ț", "t").replace("ş", "s").replace("ţ", "t")
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()

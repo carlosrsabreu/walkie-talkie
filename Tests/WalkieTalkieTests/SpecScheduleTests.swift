@@ -7,7 +7,7 @@ import XCTest
 final class SpecScheduleTests: XCTestCase {
 
     func testTheDecodeStartsLocalEtaBeforeTheBudget() {
-        // Victor's example: a 6 s p95 and a ~3 s local decode → start around 3 s.
+        // Carlos's example: a 6 s p95 and a ~3 s local decode → start around 3 s.
         XCTAssertEqual(AutoLocal.specStart(budget: 6, localEta: 3), 3, accuracy: 1e-9)
         XCTAssertEqual(AutoLocal.localEta(typical: 0.8), 1.1, accuracy: 1e-9)   // + the 0.3 s margin
         XCTAssertEqual(AutoLocal.specStart(budget: 4.2, localEta: AutoLocal.localEta(typical: 0.8)), 3.1, accuracy: 1e-9)

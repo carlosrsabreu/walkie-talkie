@@ -9,7 +9,7 @@ import CProjectM
 /// The 2026-11-09 quiet settle stands: the wave wipes every effect off the screen
 /// and nothing rides the pointer or flies to a window until the words land. This is
 /// the one picture of the transcription, and it stays in the corner the prompt
-/// lives in — `PromptAtom.home`, the box Victor drew — not over his page.
+/// lives in — `PromptAtom.home`, the box Carlos drew — not over his page.
 ///
 /// - **The rewind's sound, not the rewind's geometry.** The take snapshotted at the
 ///   close, read backwards at `take / DecodeRate.predict` × (1…8×) and looped, as

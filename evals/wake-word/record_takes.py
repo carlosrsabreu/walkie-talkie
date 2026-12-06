@@ -5,7 +5,7 @@
 
 A beep, 2.5 s of microphone, the next beep. Say "Hey Santa" once after each beep,
 the way you would say it for real — vary it: near, far, quiet, fast, mid-thought.
-Takes land in ~/.walkie-talkie/wake/santa/real/ as `Victor-…wav`; every fourth is
+Takes land in ~/.walkie-talkie/wake/santa/real/ as `Carlos-…wav`; every fourth is
 `VictorEval-…wav`, which the trainer holds out to measure recall on his voice.
 While it runs it touches ~/.walkie-talkie/wake/hold, so the live wake word stays
 quiet. A take with no voice in it is thrown away and asked again.

@@ -445,7 +445,7 @@ enum CaptureFlash {
     /// ~4× the old resting 0.9×, which is what Victor asked for.
     private static let markerStartScale: CGFloat = 0.5
     private static let markerEndScale: CGFloat = 3.6
-    /// A **quarter turn**, spent entirely on the way out — Victor's number.
+    /// A **quarter turn**, spent entirely on the way out — Carlos's number.
     ///
     /// 90° is the one angle this shape can be turned by and still be itself: a
     /// ring, four arms and a dot are four-fold symmetric, so the mark lands
@@ -470,7 +470,7 @@ extension NSColor {
     ///
     /// **Lifted from `victor-mac`, where ⌃P has meant it for years.**
     /// That desktop already draws this exact border around the screen when it
-    /// takes a picture, and Victor watches both apps on the same Mac — two
+    /// takes a picture, and Carlos watches both apps on the same Mac — two
     /// different colours for the same event is a distinction that has to be
     /// learned and buys nothing. It replaces `systemRed`, which was doing double
     /// duty: red is also how every UI on that screen says *error*, and a red
@@ -478,6 +478,6 @@ extension NSColor {
     /// something going wrong for the fraction of a second before it is recognised.
     ///
     /// `systemYellow` is the literal value there — its own code calls it "the
-    /// yellow border" — and it renders as the amber Victor calls orange.
+    /// yellow border" — and it renders as the amber Carlos calls orange.
     static var captureAccent: NSColor { .systemYellow }
 }

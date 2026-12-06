@@ -180,7 +180,7 @@ dated note always wins. Speechmatics and Gemini were removed whole on 2026-09-20
   never held across an engine call.
 - **`hearingChanged` arrives whether or not Wispr is the engine** (wired once at launch, not in
   `wireDictationSource`) and claims only *a microphone is open* — pause the music, raise the ring.
-  Deliberately not a sixth `DictationSource` event: a dictation Victor starts himself stays Wispr's.
+  Deliberately not a sixth `DictationSource` event: a dictation Carlos starts himself stays Wispr's.
 - **A chord this app posts must announce itself** — `HotkeyTap.onWisprRawChord` →
   `noteRawChord(closing:)`. The keyboard branch filters our own posts (`backButtonStamp`), so without
   this 🔽 → reached `WisprState` through no witness at all: no row poll, no ring.
@@ -412,7 +412,7 @@ He rules out **any focus move and the Scratchpad**. Plan: `docs/wispr-injection-
 - **The machine owns nothing** (no timers, CoreAudio, SQLite, AppKit) — hence
   `POST /test/wispr-state/simulate` as its unit test.
 - **A 🔼 click while words are in flight is a stop or nothing**, never a new dictation.
-- **A dictation Victor starts himself** (his chord, or 🔽 →) is ring-only in the pre-firewall model:
+- **A dictation Carlos starts himself** (his chord, or 🔽 →) is ring-only in the pre-firewall model:
   `relayStarted` false. Under the firewall the words are still the relay's to deliver.
 
 ## Cancel during the settle
@@ -468,7 +468,7 @@ min 300×300. Traps, all paid for:
 - **The addressed paste:** `DictationResult.focusPid` (the app at the chord) → `pressPaste(to:)` via
   `postToPid`; nil for every other delivery.
 - **The sink** (`WisprSink`) is a test instrument / emergency mode; refused (409) as key window during
-  a Scratchpad dictation. Victor rejected focus-stealing as the primary path. A correct run leaves it empty.
+  a Scratchpad dictation. Carlos rejected focus-stealing as the primary path. A correct run leaves it empty.
 
 ## Stale ⌘ (the bug of `area-crop.md`, occurrences 3–7)
 
@@ -482,17 +482,17 @@ per modifier, against `keyState` on both keycodes. `evals/test_stale_modifier.py
 
 `TranscriptGuard`, between the engine's answer and `deliver`. Victor: *"se mai întâmplă uneori să vină
 prompt-ul în altă limbă"*. Measured over `corpus.jsonl`, 1 Oct – 3 Nov: 34 of 3,570 flagged, and all 34
-read as real on inspection; 18 in the week of 26 Oct; `ro` + `en` were already the only languages ticked
+read as real on inspection; 18 in the week of 26 Oct; `pt` + `en` were already the only languages ticked
 in Wispr (`config.json` `prefs.user.selectedLanguages`), so **that setting is not the cure**.
 
 - **Two checks, no tokens:** a run of ≥ 2 non-Latin letters (one `π` or `λ` passes), or ≥ 4 words (≥ 3
-  distinct) with `NLLanguageRecognizer`'s Romanian + English under **0.2** (0.9 ms a sentence). Spoken
+  distinct) with `NLLanguageRecognizer`'s Portuguese + English under **0.2** (0.9 ms a sentence). Spoken
   markers are stripped first. At 0.5 it took *JDBC connection pool starvation* (0.39).
 - **The hold is across one gap.** `didTranscribe` → `deliverGuarded` keeps the sentence in `guardHeld`;
   `didEnd(.delivered)` → `dictationEnded` turns it into `fallBackToLocal(held:)`, the path a failed
   engine takes: same settle, destination, flags, cancel. A delivery cannot wait inside `didTranscribe`:
   `didEnd` follows it at once and would end the sentence under it.
-- **The second listen is Scribe pinned to `ro`, then the local model** (`listenAgain`, same night; the
+- **The second listen is Scribe pinned to `pt`, then the local model** (`listenAgain`, same night; the
   first version was local only, and at 01:02 its first real sentence went out as `Deci cum poate că poți
   să mergi uiește-le?`). On 51 flagged clips Scribe + `language_code: ro` beat the local model and kept
   English as English; **unpinned it went Russian, Italian, Indonesian on short takes, so the pin lives
@@ -521,7 +521,7 @@ in Wispr (`config.json` `prefs.user.selectedLanguages`), so **that setting is no
   `flash-foreign-words`).
 - **Off:** `defaults write ro.victorrentea.wispr-relay transcriptGuard -bool false`, or
   `POST /test/transcript-guard {"on": false}`.
-- **Not caught:** gibberish that reads as Romanian (`Arbătăbați mai săva confortivă` scores 1.00), and
+- **Not caught:** gibberish that reads as Portuguese (`Arbătăbați mai săva confortivă` scores 1.00), and
   the local model's tail after a window join (`pornit.Sci.`): 24 % of its sentences since October carry
   a sentence glued on with no space, the join itself being a separate bug in `whisper_helper.py`.
   Comparing the engine with the local model on every take finds those (agreement under 0.3 on 4 of 10
@@ -560,7 +560,7 @@ at exactly 30.00/60.00 s over 0 % voiced audio. Loops are gone since 5 Oct; chun
   price in `ElevenLabsSource.rate`, keyed by model.
 - **Key:** `~/.walkie-talkie/elevenlabs.env` (`ELEVENLABS_API_KEY=`), env first, **follows `--home`**
   (a test relay cannot bill), re-read on every menu open. A file: launchd gives no shell; Keychain prompts.
-- **Language is not pinned** on the batch transcript — his Romanian carries English terms. `WT_ELEVEN_LANG=ro` for comparisons.
+- **Language is not pinned** on the batch transcript — his Portuguese carries English terms. `WT_ELEVEN_LANG=pt` for comparisons.
 - **The live socket also sends 50 `keyterms`** (first column of `~/.walkie-talkie/vocab.txt`, re-read per session) and `vad_silence_threshold_secs=1.5`; **after 3 s without new words it uploads the audio since the last cut to the batch model and replaces the live segments** (`ElevenLabsLive.correctIfPaused`, `gentle` corrections on the band). `ElevenLabsCost` keeps the running bill (`/test/state.elevenCost`; off the menu rows since 2026-09-28). (2026-09-26)
 - **The live caption IS pinned to `ro` + `secondary_languages=en`** (2026-09-26, a caption came back Turkish): `ElevenLabsLive.languages`, `WT_ELEVEN_LIVE_LANGS=ro,en` overrides (first = `language_code`, rest = `secondary_languages`, repeated query keys; probed 2026-09-26 on a corpus WAV, English transcribed fine under it). `WT_ELEVEN_LANG` set wins for both.
 - **`DictationEnd.failed`** ≠ `.silent` (drops audio) ≠ `.cancelled` (keeps it quietly): 12 s banner
@@ -683,7 +683,7 @@ Victor: *"nu o să mă urmărești tot timpul"* (only during a prompt), *"supăr
 
 ## Voice affect: what the transcript loses (2026-09-27, `VoiceAffect`)
 
-Victor's rules (spec `~/workspace/voice-distill/docs/voice-affect.md`, *Design propus*): **two
+Carlos's rules (spec `~/workspace/voice-distill/docs/voice-affect.md`, *Design propus*): **two
 global tags, 🤷‍♂️ hesitant / 😡 tense (`[voice: …]` until 2026-11-05), otherwise nothing**; the tag says only what
 transcription lost — no numbers, nothing concluded from the words; **more important: `[?]` WHERE
 he hesitated**; what the agent does about it lives in CLAUDE.md, not in the tag. → journal:
@@ -697,7 +697,7 @@ he hesitated**; what the agent does about it lives in CLAUDE.md, not in the tag.
   (`markerCues` ± 0.3 s) is the gesture's — never marked, so a `[?]` never sits inside a marker.
   Text rebuilt from the marked tokens only if the words spell the transcript; the corpus copy uses
   the unmarked words.
-- **🤷‍♂️ is one line right after `[Dictated in RO or EN]`** (`terminalLine`), only on
+- **🤷‍♂️ is one line right after `[Dictated in PT or EN]`** (`terminalLine`), only on
   a positive verdict; outbox `affect: {pauses, fillers, restarts, rate, verdict, why, …}`; corpus
   nothing. Applies to a bound terminal, a spawn, the forward click's caret prompt — never the back
   click's plain words or a legacy caret sentence.
@@ -718,7 +718,7 @@ he hesitated**; what the agent does about it lives in CLAUDE.md, not in the tag.
 | `WT_SOURCE=whisper｜eleven｜wispr` | engine for one run (the menu writes `dictationSource`) |
 | `WT_WISPR_ENGINE=0｜1` | overrides `StatusItem.wisprEngineDefault` (`true`: Wispr Flow is the last row of the Engine list): env → `elevenlabs.env`, re-read at every menu build; `GET /engine.wisprRowShown` says whether the row is there. `POST /engine {"id":"wispr"}` picks it either way |
 | `WT_WISPR_FIREWALL=0` | let Wispr's ⌘V through (`POST /test/firewall {"on": false}`) |
-| `ELEVENLABS_API_KEY` · `WT_ELEVEN_MODEL=scribe_v2` · `WT_ELEVEN_LANG=ro` · `WT_ELEVEN_LIVE_LANGS=ro,en` | key; model (default `scribe_v1`); pinned language (off); the live caption's language set (default `ro,en`) |
+| `ELEVENLABS_API_KEY` · `WT_ELEVEN_MODEL=scribe_v2` · `WT_ELEVEN_LANG=pt` · `WT_ELEVEN_LIVE_LANGS=pt,en` | key; model (default `scribe_v1`); pinned language (off); the live caption's language set (default `pt,en`) |
 | `WT_WRAP_WISPR=0` · `WT_WRAP_MODE=scratchpad｜sink｜off` | wrap off / forced mode (`POST /test/wrap-mode`) |
 | `WT_SCRATCHPAD_DELIVER=note` | deliver from the note (2.8 s slower) |
 | `WT_SCRATCHPAD_REDIRECT_KEYS=0` · `WT_SCRATCHPAD_AX_INSERT=0` | key redirect off / redirect by `postToPid` |

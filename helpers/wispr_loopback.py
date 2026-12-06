@@ -33,13 +33,13 @@ requested afterwards, including months afterwards.
    it is a one-off pass over an archive, run overnight, and a corpus is
    transcribed once, not daily.
 2. **Wispr pastes.** Whatever has keyboard focus when the key is released
-   receives the text. Running this against Victor's actual desktop would type an
+   receives the text. Running this against Carlos's actual desktop would type an
    hour of his own speech into whatever was open. `paste_sink()` reports what is
    in front — it does not open documents on somebody's desktop unasked — and
    `teacher_label.py` refuses to start unless the front app is on its allow-list
    of harmless sinks.
 3. **It synthesises keystrokes**, which means Accessibility permission for the
-   interpreter running it *and* the 🔒 hands-off locks up while it runs — Victor
+   interpreter running it *and* the 🔒 hands-off locks up while it runs — Carlos
    must not touch the keyboard mid-batch, and the only way he learns that is the
    locks (see `victor-mac/docs/hands-off.md`). `teacher_label.py` raises
    them; this module refuses to guess on his behalf.
@@ -89,7 +89,7 @@ PTT_KEYS = [
 #
 # **`🎓 TO Wispr` is the topology now** (2026-09-13): a Loopback device whose
 # sources are the physical `MacBook Pro Microphone` *and* Pass-Thru, with Wispr's
-# microphone pinned to it permanently. Victor's daily dictation goes mic →
+# microphone pinned to it permanently. Carlos's daily dictation goes mic →
 # device → Wispr unchanged, and the rig plays WAVs into the same device. Nothing
 # has to touch the system default input any more, which is the point: the switch
 # was only ever a way to steer Auto-detect, and Auto-detect turned out to mean
@@ -126,7 +126,7 @@ RESULT_TIMEOUT_SEC = float(os.environ.get("WISPR_RESULT_TIMEOUT", "45"))
 
 #: How often `play(abort=…)` asks whether to stop. 50 ms is a twentieth of the
 #: reaction time it exists to beat — the hand arriving at the mouse before the
-#: click that would put Victor's own window under Wispr's paste.
+#: click that would put Carlos's own window under Wispr's paste.
 ABORT_POLL_SEC = 0.05
 
 #: How long an abandoned clip's row is waited for. Short on purpose: nothing is
@@ -321,7 +321,7 @@ def play(audio, rate, device_index, gain=1.0, peak=None, abort=None):
     """Play through to the end, blocking. Real time, by construction.
 
     Returns True if the clip was played whole, False if `abort` cut it short —
-    `abort` being a predicate polled while the audio runs (Victor's hand landing
+    `abort` being a predicate polled while the audio runs (Carlos's hand landing
     on the mouse, in the batch that uses it). A cut clip is not a shorter clip:
     Wispr heard half a sentence, so whatever comes back describes audio the
     corpus does not contain and the caller must throw it away.
@@ -439,7 +439,7 @@ DISMISS_KEYS = [
 
 
 #: Wispr's hands-free chord, from its own `shortcuts` map: `"49+59+63"` — Space
-#: (49), Control (59), Fn (63). The one Victor's own dictation uses when nothing
+#: (49), Control (59), Fn (63). The one Carlos's own dictation uses when nothing
 #: of ours is running.
 HANDSFREE_KEYS = [
     int(k) for k in os.environ.get("WISPR_HANDSFREE_KEYS", "59,63,49").split(",") if k.strip()
@@ -556,7 +556,7 @@ def post_wispr_dismiss(keys=None):
 #: Read from `prefs.user.shortcuts` by **value**, not by key, because the key is
 #: the chord and the chord is exactly what is being changed: it shipped as
 #: `35+54+61` (⌘⌥P) and is being rebound to a single **F18** (keycode 79) so
-#: that holding it touches none of Victor's own keys. A held ⌘⌥ would hijack
+#: that holding it touches none of Carlos's own keys. A held ⌘⌥ would hijack
 #: every keystroke he made for the length of a sentence, which was his objection
 #: and is a fair one.
 SCRATCHPAD_FALLBACK = 79
@@ -588,7 +588,7 @@ class HeldKey:
     failure that matters is a key left down: this one is held across a
     microphone wait *and* a whole clip, so an exception anywhere in the middle
     would otherwise leave a key pressed for the rest of the session — and if it
-    is a modifier, every keystroke Victor makes afterwards becomes a shortcut.
+    is a modifier, every keystroke Carlos makes afterwards becomes a shortcut.
 
     So: released in `__exit__` on every path, released by a timer at
     `max_seconds` even if `__exit__` never runs, and the release is idempotent
@@ -684,7 +684,7 @@ def _post_bare(keycode: int, down: bool):
 
 
 def tap_key(keycode: int = PROBE_KEY):
-    """One key, down and up. **The question Victor cares about most.**
+    """One key, down and up. **The question Carlos cares about most.**
 
     A wrap that writes into Wispr's Scratchpad has to open that window, and a
     window that takes the keyboard while he is mid-sentence is worse than no
@@ -761,7 +761,7 @@ class Heard:
     at: datetime
     #: Wispr's own reading of which language it heard (`detectedLanguage`), or "".
     #: It fills this in for about two rows in three; the caller decides what an
-    #: empty one means, because "Wispr did not say" is not "Wispr said Romanian".
+    #: empty one means, because "Wispr did not say" is not "Wispr said Portuguese".
     language: str = ""
     #: Wispr's own timestamp on the row, verbatim. The caller needs it to ask *how
     #: long ago did this dictation start* — the one question that tells a label for

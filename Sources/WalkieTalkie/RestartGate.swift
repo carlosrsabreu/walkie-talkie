@@ -20,7 +20,7 @@ import Foundation
 /// gated by the script, `inactivity` seconds).
 enum RestartGate {
 
-    /// **Five seconds with nothing from him and nothing inserted** — Victor's
+    /// **Five seconds with nothing from him and nothing inserted** — Carlos's
     /// number (quoted above). The script's ten quiet seconds after a delivery
     /// (2026-09-23, *"in case I routed the prompt to the wrong place"*) still
     /// stand; the effective wait is whichever is longer.

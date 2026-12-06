@@ -137,7 +137,7 @@ final class LiveCaptionBand {
     /// blândă"*): a line's re-centring approaches its target exponentially with
     /// this time constant.
     private static let ease: CGFloat = 0.45
-    /// **A replacement is a swap in three overlapping beats** (Victor,
+    /// **A replacement is a swap in three overlapping beats** (Carlos,
     /// 2026-09-26): the old words fade out over the first half of `swap`, the
     /// rest of the line glides elastically to make room (`reflow`), and the
     /// new words fade in over the second half — *"fadeout + fadein = durata
@@ -157,7 +157,7 @@ final class LiveCaptionBand {
     static let readMin: CFTimeInterval = 3.0
     static let readPerWord: CFTimeInterval = 0.3
     static func readTime(words: Int) -> CFTimeInterval { max(readMin, readPerWord * Double(words)) }
-    /// **The segment still being spoken is provisional and looks it** (Victor,
+    /// **The segment still being spoken is provisional and looks it** (Carlos,
     /// 2026-09-26: *"faded progresiv in"*): its words are drawn from this
     /// opacity at the newest up to solid at the committed boundary.
     static let provisionalFloor: CGFloat = 0.4

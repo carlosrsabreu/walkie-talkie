@@ -5,14 +5,14 @@ import NaturalLanguage
 /// uneori să vină prompt-ul în altă limbă, de caracter chinezesc sau arabă"*.
 ///
 /// Measured on `voice-corpus/corpus.jsonl`, 1 Oct – 3 Nov: 35 of 3,566 sentences,
-/// nearly all Wispr's, 18 of them in the week of 26 Oct — with `ro` and `en` the
+/// nearly all Wispr's, 18 of them in the week of 26 Oct — with `pt` and `en` the
 /// only languages ticked in Wispr. Two shapes, and they take different cures:
 ///
 /// - **The whole take** is another language, on either side of the alphabet
 ///   (`مغربية.`, `Dá uma dá pra tirar critério desse`) — the audio was Romanian:
-///   the local model, pinned to `ro`/`en`, answers *Mă grăbesc.* on the same WAV.
+///   the local model, pinned to `pt`/`en`, answers *Mă grăbesc.* on the same WAV.
 ///   Its words replace the engine's.
-/// - **Romanian with a foreign tail** — 13 of 14 such takes carry the run in their
+/// - **Portuguese with a foreign tail** — 13 of 14 such takes carry the run in their
 ///   last 17 %, 11 of 14 last 30–43 s, which looks like a short second 30 s
 ///   window guessing its own language. The first half minute is fine and better
 ///   than the local model's, so only the run is replaced (`repair`).
@@ -20,7 +20,7 @@ import NaturalLanguage
 /// Nothing here spends a token: the alphabet is a walk over the scalars and
 /// `NLLanguageRecognizer` answers on this Mac in 0.9 ms a sentence.
 ///
-/// **Who hears it again: Scribe pinned to `ro`, then the local model** (same night,
+/// **Who hears it again: Scribe pinned to `pt`, then the local model** (same night,
 /// Victor: *"textul din modelul local e bine încurcat … modelul local halucinează
 /// mai des"*). On the 51 flagged clips Scribe with `language_code: ro` was the better
 /// reader — `de ce nu mai pot să fac scroll cu mouse-ul` against `SCROW cu mouse`,
@@ -38,7 +38,7 @@ enum TranscriptGuard {
     enum Verdict: Equatable {
         /// Most of it: the local words replace it.
         case wholeTake(String)
-        /// A run inside Romanian or English, between these two character offsets
+        /// A run inside Portuguese or English, between these two character offsets
         /// of the text as given (whole words).
         case foreignRun(start: Int, end: Int, String)
 
@@ -52,14 +52,14 @@ enum TranscriptGuard {
     /// One letter is a `π` or a `λ` he asked for; **two in a row** is the smallest
     /// run in the corpus (`Το`, `да`, `少し`).
     static let minForeignRun = 2
-    /// Romanian + English together, as `NLLanguageRecognizer` weighs them. At
+    /// Portuguese + English together, as `NLLanguageRecognizer` weighs them. At
     /// 0.5 it took *JDBC connection pool starvation* (0.39) and *Stop asking me
     /// to test myself…* (0.47); at 0.2 they pass and *Kare chama lungu eche
     /// lule?* (0.13) does not.
     static let roEnFloor = 0.2
     /// Under four words the recogniser's answer is noise.
     static let minWords = 4
-    /// `test, test, test, test` scored 0 for Romanian and English both.
+    /// `test, test, test, test` scored 0 for Portuguese and English both.
     static let minDistinctWords = 3
     /// **The local answer has to be a transcript of this much talking**: `Thank
     /// you.` on 33 s is a hallucination, whatever language it is in. The slowest
@@ -72,7 +72,7 @@ enum TranscriptGuard {
     static let maxOrphanTail = 5
 
     /// Spoken markers (`Screenshot 1`, `Selected text one`) are this app's own,
-    /// in English inside Romanian: they say nothing about the language, and in a
+    /// in English inside Portuguese: they say nothing about the language, and in a
     /// four-word sentence they can be half of it.
     private static let marker = try! NSRegularExpression(
         pattern: #"(?i)\b(screenshot|selected text|select the text)[ :]+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b"#)
@@ -87,7 +87,7 @@ enum TranscriptGuard {
 
     /// `judge`, and the local model's own failures: an invented sentence, or a
     /// transcript of far less than the take. *No* wrong-language sentence from it
-    /// since the `ro`/`en` pin took hold (0 of 1,419 since 1 October).
+    /// since the `pt`/`en` pin took hold (0 of 1,419 since 1 October).
     static func judgeLocal(_ text: String, duration: TimeInterval) -> Verdict? {
         if let v = judge(text) { return v }
         let bare = tokens(withoutMarkers(text))
@@ -140,7 +140,7 @@ enum TranscriptGuard {
         }
     }
 
-    /// Romanian + English in `NLLanguageRecognizer`'s hypotheses.
+    /// Portuguese + English in `NLLanguageRecognizer`'s hypotheses.
     static func roEnShare(_ text: String) -> Double {
         let r = NLLanguageRecognizer()
         r.processString(text)

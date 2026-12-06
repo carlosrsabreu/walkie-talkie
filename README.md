@@ -180,7 +180,7 @@ make the overlay draw above the screen grow effect, right now it ends up under i
 
 kamikaze
 
-[Transcribed in RO or EN by ☁️ ElevenLabs Scribe]
+[Transcribed in PT or EN by ☁️ ElevenLabs Scribe]
 [📁=$WALKIE_SHOTS/2026-10-04-17-13-27]
 [📸0 = 📁/screenshot-0-800px.jpg, or -original.jpg at 3456x2234px]
 ```
@@ -211,9 +211,9 @@ Before (what an agent without the rules still gets):
 [📸0 auto]
 why is the build red?
 
-[Transcribed in RO or EN by 💻 Local Whisper Turbo LoRA · 🎤]
+[Transcribed in PT or EN by 💻 Local Whisper Turbo LoRA · 🎤]
 [If I asked you a question, also run: walkie-reply "<the answer in ≤2 short sentences>" [--image <path> when a small picture says it better]. Only to answer me — never to ask me something, never to report work done.]
-[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a Romanian ending), also run: walkie-dict add "<right spelling>" --heard "<as transcribed>". Silently, no need to tell me.]
+[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a Portuguese ending), also run: walkie-dict add "<right spelling>" --heard "<as transcribed>". Silently, no need to tell me.]
 [📁=$WALKIE_SHOTS/2026-11-12-13-09-24]
 [📸0 = 📁/screenshot-0-800px.jpg, or -original.jpg at 1920x1080px]
 ```

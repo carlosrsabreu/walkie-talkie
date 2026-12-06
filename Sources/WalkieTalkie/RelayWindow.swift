@@ -12,7 +12,7 @@ import AppKit
 ///   hover          reveal the ✕ (ends the session) — panel only, never the chip
 ///
 /// Because it never takes keyboard focus, `canBecomeKey` stays false: the overlay
-/// must never steal the caret from whatever Victor is actually working in.
+/// must never steal the caret from whatever Carlos is actually working in.
 final class RelayWindow: NSObject, NSWindowDelegate, NSTextFieldDelegate {
 
     private let panel: RelayPanel
@@ -132,7 +132,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// sharper cliff than the wall-clock one:
     ///
     /// ```
-    ///   voiced   decoded into a language Victor does not speak
+    ///   voiced   decoded into a language Carlos does not speak
     ///   0–1s      42%
     ///   1–2s      15%
     ///   2–3s       1%
@@ -143,7 +143,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// against 50% / 28% / 19% / 2% / 0% at one, two, three, four and five
     /// seconds of wall clock — the same failures, sorted by the thing that
     /// actually causes them. They are not near misses: they are whole sentences
-    /// of Turkish, Portuguese or Korean made out of Romanian speech
+    /// of Turkish, Portuguese or Korean made out of Portuguese speech
     /// (`Teşekkür ederim.`, `É bom ir o outro dia?`, `안녕하세요.`), beside the
     /// classic short-clip hallucinations — `Thank you.`,
     /// `works works works works…`.
@@ -282,7 +282,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// that draws it must not re-measure anything.
     private var listenContentRight: CGFloat = 0
     /// **Eight minutes: the wash starts.** Far enough out that no dictation
-    /// Victor has ever made reaches it by talking, so the wash appearing is
+    /// Carlos has ever made reaches it by talking, so the wash appearing is
     /// already the answer to *is this still a sentence?*
     private static let overrunWarnAt: TimeInterval = 8 * 60
     /// **Nine: it is full, and starts blinking.** A minute to fill is slow
@@ -412,7 +412,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// It used to ride on the title after a `·`, which put two different kinds of
     /// answer on one line — *what the agent is doing* and *where it is doing it* —
     /// and made the chip as wide as the two of them together, beside the cursor,
-    /// over Victor's work. Split, each row is short and the eye picks the one it
+    /// over Carlos's work. Split, each row is short and the eye picks the one it
     /// came for.
 
     var onEndSession: (() -> Void)?
@@ -447,7 +447,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     private var followMonitorLocal: Any?
     private var labelTimer: Timer?
     /// Shots this dictation is carrying — the automatic context capture included,
-    /// since from where Victor sits it is simply the first picture taken.
+    /// since from where Carlos sits it is simply the first picture taken.
     private var shotCount = 0
     /// The prompt about to be relayed to the agent, shown whole while it is held
     /// back — the seconds during which Cancel can still stop it.
@@ -499,7 +499,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     private var transcribeWatchdog: Timer?
     private var promptTimer: Timer?
     /// When the held prompt is due to be released. Drives the Cancel countdown,
-    /// so the button says how long Victor still has rather than making him guess.
+    /// so the button says how long Carlos still has rather than making him guess.
     private var promptDeadline: Date?
     private var countdownTimer: Timer?
     /// Transient status occupying the subtitle row; nil = no flash in progress.
@@ -557,7 +557,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// the first pick — is off, and the menu bar is the only place they are
     /// written down now.
     ///
-    /// Victor's call, and the same argument that took the `bind` row off the
+    /// Carlos's call, and the same argument that took the `bind` row off the
     /// unbound chip a build earlier: *"mă încurcă, mă enervează"*. The chip rides
     /// over his actual work all day, and a legend is read once and then paid for
     /// forever. He is learning the gestures one at a time from the menu, which is
@@ -594,7 +594,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// The title used to be the system face and everything under it monospaced,
     /// which made the chip read as two things stacked rather than one card. They
     /// are one face now, and it is the **system** face: unifying them on the
-    /// monospaced one was tried first and Victor rejected it on sight — this
+    /// monospaced one was tried first and Carlos rejected it on sight — this
     /// panel is prose (`Listening…`, a dictated sentence, `started in
     /// petclinic`), and a terminal face makes prose look like output. The one
     /// row with a real claim to monospace is the ⌘-pick selector, and a
@@ -911,7 +911,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         if editingPrompt { return [] }
         guard sentPrompt == nil else { return [] }
         // **The two waits, at the size every other icon on the chip is.** They
-        // are the only states in which Victor is *waiting on this app*, and for
+        // are the only states in which Carlos is *waiting on this app*, and for
         // two days that bought the hourglass 30pt — nearly twice icon size —
         // because at icon size in `secondaryLabelColor`, on a bare chip over a
         // dark terminal, it was a grey smudge beside the pointer.
@@ -933,7 +933,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         guard !listening else { return [] }
         // **Nothing at all while unbound.** It carried `🛞 bind` for one build,
         // on the reading that the state should have a visible way out. It does
-        // not earn the pixels: the pointer is where Victor works, an unbound
+        // not earn the pixels: the pointer is where Carlos works, an unbound
         // relay is inert, and a label riding along beside the cursor for hours to
         // advertise a gesture he already knows is exactly the noise the empty
         // pointer was won back from. He said so within the hour, in the plainest
@@ -954,7 +954,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// **No arrow between them.** It was there to say *then*, and at 30pt the two
     /// drawings say it on their own: left-to-right already reads as an order, and
     /// the arrow was a third object competing with the two that carry the
-    /// meaning. Victor's call, looking at it.
+    /// meaning. Carlos's call, looking at it.
     ///
     /// The mouse is repeated for the second press rather than the wheel appearing
     /// on its own: it is a button *on the same mouse*, and a bare wheel beside a
@@ -1016,20 +1016,20 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// **The verb is said, not left to the dot.** The row used to be the model's
     /// name alone, on the reading that a pulsing red dot already means recording.
     /// It does to whoever built it; to a room seeing the overlay for the first
-    /// time — and to Victor at a glance, mid-sentence — a bare name beside a
+    /// time — and to Carlos at a glance, mid-sentence — a bare name beside a
     /// light is a status *badge*, not an event. `Listening with …` is the same
     /// two facts in the order they are asked in: is it listening, and who is
     /// listening.
     ///
     /// **`Listening`, not `Recording`.** Recording is what a device does to a
     /// file; listening is what the other end of a conversation does, and this
-    /// row is on screen precisely while Victor is talking *to* something.
+    /// row is on screen precisely while Carlos is talking *to* something.
     ///
     /// **The model's name is not here — it is in the menu.** The row used to read
     /// `Listening with mlx-community/whisper-large-v3-turbo`, on the reading that
     /// the id is what a comparison between recognisers is written down against.
     /// It is; but a comparison is written down at leisure, and this row is read
-    /// mid-sentence, beside the cursor, while Victor is talking. Which model is
+    /// mid-sentence, beside the cursor, while Carlos is talking. Which model is
     /// loaded does not change from one sentence to the next — it is a *setting*,
     /// and a setting that is restated in the corner of the screen all day is
     /// paying rent at every moment in order to be read twice a month. The whole
@@ -1240,7 +1240,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// that reports the dictation.**
     ///
     /// The spawn chord opens a session in `~/workspace` and the chip said so in a
-    /// title row of its own — Terminal's icon, ✨, and the folder. Victor's read,
+    /// title row of its own — Terminal's icon, ✨, and the folder. Carlos's read,
     /// 2026-09-02: the folder is *always* `~/workspace` (that is the whole point
     /// of the gesture — nothing is inferred), the icon names an app he is not
     /// looking at yet, and the row therefore spent a line beside his cursor
@@ -1361,7 +1361,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // a separate process, with no hiding at all, does not contain it.
         // …which also makes the overlay impossible to *look at* while working on
         // it: no screenshot can contain it, so nobody debugging its appearance
-        // can see what Victor sees. RELAY_CAPTURABLE=1 asks for it back, and is
+        // can see what Carlos sees. RELAY_CAPTURABLE=1 asks for it back, and is
         // off in every normal run.
         //
         // Measured 2026-07-31 on macOS 15: it no longer works. `.readOnly` gets a
@@ -1661,7 +1661,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// the only thing worth saying is *that the relay is armed* — a microphone,
     /// with the destination and its own icon kept back until a dictation asks for
     /// them (`collapsed`) — and the only place worth saying it is wherever
-    /// Victor is already looking, which is wherever his cursor is. Parked in a corner it was either unseen
+    /// Carlos is already looking, which is wherever his cursor is. Parked in a corner it was either unseen
     /// or pointless; here it is a label on the work in front of him.
     ///
     /// A prompt or a warning still turns it into the panel, in its corner. **A
@@ -1842,7 +1842,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         guard !draggingSelf else { return }
         guard let screen = Self.screenUnderMouse() else { return }
 
-        // In the panel states only the *screen* follows: Victor works on whichever
+        // In the panel states only the *screen* follows: Carlos works on whichever
         // screen he points at, and a panel stranded on the other monitor is a
         // panel he cannot see. Where it sits on that screen is left alone, so a
         // overlay he dragged out of the way stays out of the way.
@@ -1919,7 +1919,7 @@ private let heardLabel = NSTextField(labelWithString: "")
             // The bound terminal's title rides this tick rather than one of its
             // own: both are the same question — "is the name on the chip still
             // true?" — asked of two different sources, and an agent renaming its
-            // window is exactly as slow-moving as Victor switching branches.
+            // window is exactly as slow-moving as Carlos switching branches.
             // It is asked unconditionally, ahead of the early return: a title
             // that changed while the branch did not is the common case.
             self.onRefreshBound?()
@@ -2018,7 +2018,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // whose width the font cannot answer for. Measured on the real chip:
         // `Listening(🎙️/E)...` asked for **158** through `rowWidth` and needed
         // **161.5** drawn, so the label came up 3.5pt short — and a short label
-        // does not clip 3.5 points off the end, it drops the whole tail: Victor
+        // does not clip 3.5 points off the end, it drops the whole tail: Carlos
         // saw `Listening(🎙️/` with the engine and the dots simply gone.
         var engineWidth: CGFloat = 0
         if engineText != nil {
@@ -2131,7 +2131,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // read *fast*, because the Cancel clock is running.
         //
         // A selection does not. Widening the moment dictation starts throws a
-        // half-screen panel across whatever Victor is looking at for the entire
+        // half-screen panel across whatever Carlos is looking at for the entire
         // time he talks — to show him text he highlighted himself a second ago.
         // It rides along truncated in the narrow overlay instead, which is all the
         // receipt it needs, and the overlay grows only at the end, when there is
@@ -2586,7 +2586,7 @@ private let heardLabel = NSTextField(labelWithString: "")
 
         // **The quotation gets air under it — on the panel, and only there.**
         // Every row is two pixels from the next, which is right for a stack of
-        // one-line facts and wrong for the seam between what Victor
+        // one-line facts and wrong for the seam between what Carlos
         // *highlighted* and what he *said*: glued at the same gap the two read
         // as one block, and the quotation stops looking quoted.
         //
@@ -3550,7 +3550,7 @@ private let heardLabel = NSTextField(labelWithString: "")
             } else if let badge = Self.stampBadge(shot.stamp) {
                 // Bottom-left, a hair in from the corner — the corner the eye
                 // arrives at reading the strip left to right, and the one edge of
-                // a screenshot of Victor's desktop that is reliably empty.
+                // a screenshot of Carlos's desktop that is reliably empty.
                 badge.frame.origin = NSPoint(x: Self.stampInset,
                                              y: Self.stampInset)
                 view.addSubview(badge)
@@ -3666,7 +3666,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // which reads as something opening rather than as a state changing.
         //
         // **And since 2026-09-02 that is true of every flash**, not only the one
-        // that asked for it: `anchored` is now the whole test. Victor's rule —
+        // that asked for it: `anchored` is now the whole test. Carlos's rule —
         // *"toate tooltip-urile din jurul mouse-ului… niciunul nu mai trebuie să
         // aibă border în jur"* — and the argument that won it for the cancel
         // notice never had anything to do with *which* message it was. Anything
@@ -3775,7 +3775,7 @@ private let heardLabel = NSTextField(labelWithString: "")
             // this one kept `secondaryLabelColor` — a half-transparent dark grey
             // with no halo, i.e. invisible on the dark terminals and editors the
             // chip spends its life over. So a highlight *was* being carried and
-            // *was* on the row, and Victor could not see it: it looked exactly
+            // *was* on the row, and Carlos could not see it: it looked exactly
             // like a shutter that had failed to read the selection.
             selectionLabel.shadow = Self.halo()
             selectionLabel.textColor = .white
@@ -3847,7 +3847,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// **`Listening...` is the progress bar** — the word fills a character at a
     /// time, left to right, dim to lit, and it is full when the last dot lights.
     ///
-    /// It was one continuous fade of the whole row for an afternoon, and Victor
+    /// It was one continuous fade of the whole row for an afternoon, and Carlos
     /// threw it out on the only test that matters: *"nu e suficient de vizibilă…
     /// așa fade, nu înțeleg când e aprins complet"*. He is right, and the reason
     /// is that a fade has **no landmark in it**. Brightness is judged against
@@ -4353,7 +4353,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // he has no use for yet. Which terminal it is survives in the menu bar,
         // where it can be asked for rather than pushed.
         //
-        // **Nothing is lost by finding out late.** Victor's own argument: the
+        // **Nothing is lost by finding out late.** Carlos's own argument: the
         // destination can be changed *mid-sentence* — ⌘⌃B on another terminal
         // while the microphone is open re-points the words, and `showBound` even
         // takes a pending spawn back when it happens. So the name arriving with
@@ -4395,7 +4395,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     ///
     /// **The agent's own title follows the label, after a `·`.** `folder@branch`
     /// says which repo the words are going to, and with two sessions open on the
-    /// same branch — which is the normal way Victor works — that is not an
+    /// same branch — which is the normal way Carlos works — that is not an
     /// answer at all. The title an agent writes for itself is the one thing that
     /// tells them apart, and it is the half that keeps moving while it works, so
     /// a chip carrying it also says the session is alive. Truncated hard,
@@ -4491,7 +4491,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     // depends on it: this line's whole job is to say which session he is talking to.
 
     /// Fully opaque whenever it has something to say. The idle chip sits at 0.80:
-    /// it now rides along near the cursor, over Victor's actual work, so it has
+    /// it now rides along near the cursor, over Carlos's actual work, so it has
     /// to read as an overlay rather than as part of the page — but not so faint
     /// that the icon it carries is hard to make out, and not so faint that the
     /// name, on the one occasion it appears, is hard to read.
@@ -4503,7 +4503,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// icon the moment he starts dictating. Unbound
     /// it was `🤖 ` plus whatever folder the app happened to be launched from,
     /// and since Walkie Talkie became a login item that folder is `/`: a robot
-    /// and a slash, riding beside the pointer all day, naming nothing. Victor
+    /// and a slash, riding beside the pointer all day, naming nothing. Carlos
     /// read it as what it was — clutter on top of his work — and asked for a
     /// clean pointer whenever nothing is bound.
     ///
@@ -4712,7 +4712,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         layoutContent()
     }
 
-    /// Long enough to read a phrase beside a moving cursor — Victor's number,
+    /// Long enough to read a phrase beside a moving cursor — Carlos's number,
     /// *"nu știu, 5-3 secunde"* — and short enough to be gone before the next
     /// highlight of the same sentence lands on top of it.
     private static let selectionHold: TimeInterval = 4
@@ -5773,7 +5773,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// with a Cancel button, and only then does it reach the outbox. That is what
     /// makes the button mean something — a prompt already written cannot be
     /// recalled, since the agent polls the queue every couple of seconds and may
-    /// have started acting on it before Victor's hand reaches the mouse.
+    /// have started acting on it before Carlos's hand reaches the mouse.
     ///
     /// Returns false if there was nothing worth showing, in which case the caller
     /// still owns the message and must release it itself.
@@ -5853,7 +5853,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         // many.
         self.selection = nil
         // **It unfolds out of the cursor, not out of the corner.** Parking at the
-        // top-left first and then growing there put the panel somewhere Victor was
+        // top-left first and then growing there put the panel somewhere Carlos was
         // not looking, with nothing linking it to the gesture that produced it —
         // the words arrived in a corner of the screen as if some other app had
         // opened a window. Leaving it where the chip already is — under his hand,
@@ -6059,7 +6059,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         layoutContent()
     }
 
-    /// **The words on their own** — what Victor actually said, without the
+    /// **The words on their own** — what Carlos actually said, without the
     /// `📸 ×2 0:38` and `↪` lines the preview adds under them. It is the half of
     /// the panel he is allowed to edit, and the half that ends up in the outbox;
     /// the rest is the app describing what it is carrying, which there is no
@@ -6316,7 +6316,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// **Every flash is bare** — see `refreshChrome`. It replaces a row on the
     /// chip rather than summoning a window around it, which is the difference
     /// between *a word changed* and *something opened and closed beside my hand*.
-    /// It had a `bare:` parameter and one caller passing `true`; Victor's rule of
+    /// It had a `bare:` parameter and one caller passing `true`; Carlos's rule of
     /// 2026-09-02 made that the only behaviour there is.
     func flash(_ message: String, duration: TimeInterval = 2.0) {
         flashMessage = message
@@ -6336,7 +6336,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// row simply gone in the next frame); then a half-second alpha dissolve,
     /// which fixed the abruptness and left an asymmetry — the message *arrived*
     /// in one frame and *left* over half a second; then the oblique wipe, which
-    /// made both ends the same event at the same speed and is what Victor
+    /// made both ends the same event at the same speed and is what Carlos
     /// finally rejected on 2026-09-18: *"there is a weird animation, like some
     /// sort of a cropping of the text … remove that animation and make it not
     /// flicker any kind of"*. See the journal, *The chip swaps in one frame*.
@@ -6383,7 +6383,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// until 2026-09-07, when the flight became an outline — see `sendFlight`.
     var promptFarewell: CGRect?
 
-    /// **A spawn's dialog stays on screen until its terminal exists** (Victor,
+    /// **A spawn's dialog stays on screen until its terminal exists** (Carlos,
     /// 2026-09-07: *"dialogul dispare … înainte ca terminalul pornit să apară …
     /// așteaptă ca terminalul să pornească și abia apoi începe animarea"*).
     ///
@@ -6559,7 +6559,7 @@ private let heardLabel = NSTextField(labelWithString: "")
     /// What comes out is the content, not the composite: the blur behind a panel
     /// is drawn by the window server and is simply absent here, so panel shots
     /// land on transparency. The chip has no blur at all, so it comes out exactly
-    /// as Victor sees it — over whatever you composite it onto.
+    /// as Carlos sees it — over whatever you composite it onto.
     func snapshot(to path: String) {
         // **Always 2×, never the display's own scale.** `bitmapImageRepForCachingDisplay`
         // answers at the backing scale of whatever screen the window happens to be
@@ -6740,7 +6740,7 @@ final class PromptField: NSTextField {
 final class RelayPanel: NSPanel {
     /// True only while the transcript is being edited. The overlay has no text
     /// entry the rest of the time and must never take the caret away from the app
-    /// Victor is working in — but the one moment it does have text entry, it has
+    /// Carlos is working in — but the one moment it does have text entry, it has
     /// to have the keyboard as well. `.nonactivatingPanel` in the style mask is
     /// what makes that affordable: the panel becomes key without the app
     /// activating, so the terminal stays frontmost and gets the keyboard straight

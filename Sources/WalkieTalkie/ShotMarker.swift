@@ -114,8 +114,8 @@ enum ShotMarker {
 
     /// The spoken form. English, like every other string this app renders, and
     /// for a sharper reason than the projector: the phrase has to survive Wispr's
-    /// formatting pass intact inside a **Romanian** sentence, and an English
-    /// token in a Romanian stream is exactly what a formatter leaves alone. It
+    /// formatting pass intact inside a **Portuguese** sentence, and an English
+    /// token in a Portuguese stream is exactly what a formatter leaves alone. It
     /// did, twice out of two, the first time it was measured.
     private static let words = ["one", "two", "three", "four", "five",
                                 "six", "seven", "eight", "nine", "ten"]
@@ -145,7 +145,7 @@ enum ShotMarker {
     /// The idea was that a spoken index survives into the transcript and can be
     /// swapped for the thing it names, so `[shot 1]` lands at the word he pressed
     /// the shutter at. It works only if the recogniser writes the injected phrase
-    /// back **exactly**, and that is a promise no recogniser makes. Victor's
+    /// back **exactly**, and that is a promise no recogniser makes. Carlos's
     /// evidence, the day ElevenLabs became the engine:
     ///
     /// > Beige-ul ăsta n-are aceeași mărime cu- **Pict element one**. […]
@@ -246,7 +246,7 @@ enum ShotMarker {
     ///
     /// `~/.walkie-talkie/markers/<slug>-<n>.wav`, beside the corpus, because
     /// unlike the synthesised clips these **cannot be regenerated** — macOS may
-    /// purge Caches under disk pressure and a purged marker is a marker Victor
+    /// purge Caches under disk pressure and a purged marker is a marker Carlos
     /// has to record again.
     static var recordedDir: URL { Outbox.home.appendingPathComponent("markers") }
 
@@ -269,7 +269,7 @@ enum ShotMarker {
     /// each measured and each moved nothing, because all five are about the
     /// *words* and the problem was the *source*.
     ///
-    /// Victor recorded the thirty of them in four dictations through the relay
+    /// Carlos recorded the thirty of them in four dictations through the relay
     /// itself; they were cut on the pauses and each one verified by transcribing
     /// it alone. → `evals/marker-phrases.py`
     private static func recorded(_ clip: Clip) -> URL? {
@@ -471,7 +471,7 @@ enum ShotMarker {
     /// | 0.2 s of silence, 23:01 | 6 | **1** |
     ///
     /// Whisper decides per segment whether a segment contains speech at all, and
-    /// a short English utterance walled off by silence inside a Romanian
+    /// a short English utterance walled off by silence inside a Portuguese
     /// sentence is exactly the shape it drops. Butted against his words the clip
     /// is part of a segment that is certainly speech, and it survives.
     ///
@@ -532,15 +532,14 @@ enum ShotMarker {
     /// (2026-09-14): `formattedText` said `Screenshot two.` and `pastedText`, of
     /// the same row, said `Screenshot 2.` — so a pattern written against either
     /// one alone silently half-works depending on which column delivered.
-    /// Romanian number words are here because the phrase sits in a Romanian
+    /// Portuguese number words are here because the phrase sits in a Portuguese
     /// stream and a formatter that decides to translate it is a thing to survive,
     /// not to be surprised by.
     private static let spoken: [String: Int] = [
         "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
         "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-        "unu": 1, "doi": 2, "trei": 3, "patru": 4, "cinci": 5,
-        "șase": 6, "sase": 6, "șapte": 7, "sapte": 7,
-        "opt": 8, "nouă": 9, "noua": 9, "zece": 10,
+        "um": 1, "dois": 2, "três": 3, "tres": 3, "quatro": 4, "cinco": 5,
+        "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10,
         // **The homophones are gone, and the reasoning that put them here was
         // simply wrong** (2026-09-14, same evening, found in review).
         //

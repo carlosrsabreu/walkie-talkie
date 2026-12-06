@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 D = "[📁=$WALKIE_SHOTS/2026-09-30-09-57-21/11-31-07]"
 WORDS = ("Uite, aici pe butonul ăsta de Save nu se întâmplă nimic când dau click. Și după aia, "
          "în consolă apare eroarea asta roșie. Fix it, and add a test for it.")
-HINT = "[Dictated in RO or EN]"
+HINT = "[Dictated in PT or EN]"
 SIZE = "3456x2234px"
 
 SCENES = {

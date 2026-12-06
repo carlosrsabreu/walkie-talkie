@@ -8,7 +8,7 @@ import Foundation
 /// It exists because every other destination in this app has to be *pointed at*:
 /// ⌘⌃B, the mouse-5 double click and the left-plus-wheel chord all say "that
 /// terminal, the one already on screen". The one thing they cannot express is
-/// the most common way a session actually begins — Victor has a thought, and
+/// the most common way a session actually begins — Carlos has a thought, and
 /// there is no window for it yet. Making him open a terminal, `cd` somewhere,
 /// type `claude`, wait for it to come up and *then* start talking is four steps
 /// in front of the sentence he already has in his head.
@@ -21,7 +21,7 @@ import Foundation
 /// read". The words are in the process's `argv` before it has drawn anything.
 ///
 /// **Two files on disk, and that is deliberate too.** The prompt is a
-/// transcript of Victor speaking freely — quotes, apostrophes, semicolons,
+/// transcript of Carlos speaking freely — quotes, apostrophes, semicolons,
 /// backticks, `$` — and it would otherwise have to survive a trip through
 /// AppleScript's string literals *and* a shell command line, which is two
 /// escapings stacked and the exact place a dictation turns into a command. So
@@ -49,7 +49,7 @@ enum SpawnTerminal {
     ///
     /// `near` is the pointer, in Cocoa screen coordinates — see
     /// `board(preferring:)` for what it buys. The caller latches it at the
-    /// microphone's close, because that is the moment Victor means by *the
+    /// microphone's close, because that is the moment Carlos means by *the
     /// screen I am on*; by the time this runs, seconds later, his hand has
     /// moved on.
     ///
@@ -141,7 +141,7 @@ enum SpawnTerminal {
         // whole request: a second session beside the one he is in, not a line
         // typed into it. The tab it returns is how the relay finds the tty
         // without going back and guessing which window is in front — and by the
-        // time an answer came back from that guess, Victor's hand may well have
+        // time an answer came back from that guess, Carlos's hand may well have
         // moved on.
         //
         // **It also reports every window Terminal has**, in one round trip, since
@@ -443,7 +443,7 @@ enum SpawnTerminal {
     /// a timer would be racing the shell. The launcher itself stays — zsh reads
     /// a script incrementally, and deleting it out from under `exec` is a class
     /// of flake not worth the few hundred bytes it saves.
-    /// What `cx` is in Victor's shell — `claude --allow-dangerously-skip-permissions` —
+    /// What `cx` is in Carlos's shell — `claude --allow-dangerously-skip-permissions` —
     /// plus starting in auto mode. Spelled out because the alias lives in
     /// `.zshrc` and a script is not an interactive shell: aliases do not expand here.
     /// Bypass stays one shift+tab away; auto is where the session opens.

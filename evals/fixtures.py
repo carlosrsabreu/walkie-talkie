@@ -1,6 +1,6 @@
 """Real dictations, replayed.
 
-Every fixture here is a message Victor actually spoke into the relay — pulled
+Every fixture here is a message Carlos actually spoke into the relay — pulled
 out of `~/.walkie-talkie/outbox.jsonl` with the screenshots it carried still on
 disk. Nothing is synthesised: the whole question these evals exist to answer is
 whether an agent can follow *his* pointing, and a made-up sequence would answer
@@ -17,7 +17,7 @@ import os
 # pile to the Trash on launch — deliberately to the Trash and not to `rm`,
 # because outbox lines still name those files. These fixtures are the second
 # thing that decision saved: the frames are still readable, so the evals still
-# run. They go for good when Victor empties it, and `run.py` says so by skipping
+# run. They go for good when Carlos empties it, and `run.py` says so by skipping
 # the fixture rather than failing.
 SHOTS = next(
     (d for d in (os.path.expanduser("~/.walkie-talkie/shots"),

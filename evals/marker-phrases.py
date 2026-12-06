@@ -6,7 +6,7 @@
 
 **The question, and why it needs an eval rather than an argument.** A shot
 marker comes back from `whisper-large-v3-turbo` almost every time; `selected
-text one` and `picked element one` mostly do not. Measured on Victor's dictation
+text one` and `picked element one` mostly do not. Measured on Carlos's dictation
 of 23:06 — five markers spliced into the recording, and the raw transcript in
 `corpus.jsonl` contains `Screenshot 1 Screenshot 2` and nothing else. Not
 mis-heard: **absent**. Whichever property makes `screenshot` survive is not one

@@ -6,7 +6,7 @@ Victor, 2026-09-19: *"încearcă să sintetizezi tu niște text-to-voice audio �
 să-l suprapui pe niște gesturi. Preferabil să le faci cât mai realist."*
 
 So this is the real path end to end, nothing faked below the recogniser: macOS's
-Romanian voice speaks the sentence **through the speakers**, the relay's own
+Portuguese voice speaks the sentence **through the speakers**, the relay's own
 microphone hears it, ElevenLabs Scribe transcribes it and returns word timings,
 and the gestures are posted at chosen seconds *while the sentence is being
 spoken*. What comes back is the envelope as an agent would receive it, with the
@@ -25,7 +25,7 @@ only way to get a real envelope out of a relay that must not type into anything.
 ElevenLabs' own text-to-speech would be the more realistic voice and is **not
 reachable**: the key on this Mac is scoped to speech-to-text
 (`missing_permissions: text_to_speech`), so `say -v Ioana` it is. It is robotic
-and it is Romanian, which is what the recogniser needs.
+and it is Portuguese, which is what the recogniser needs.
 """
 import argparse, json, pathlib, subprocess, sys, time, urllib.request
 import os
@@ -66,7 +66,7 @@ def volume(level=None):
 
 
 def clip(text, path):
-    """macOS's Romanian voice, with `[[slnc N]]` where the gestures go."""
+    """macOS's Portuguese voice, with `[[slnc N]]` where the gestures go."""
     subprocess.run(["say", "-v", VOICE, "-o", str(path), text], check=True)
     out = subprocess.run(["afinfo", str(path)], capture_output=True, text=True).stdout
     for line in out.splitlines():

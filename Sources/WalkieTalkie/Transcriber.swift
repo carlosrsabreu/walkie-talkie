@@ -14,7 +14,7 @@ import Foundation
 /// It used to wait for one of the two gestures that mean a dictation is coming —
 /// binding a terminal, or the wheel held on a model that is not up — to avoid
 /// keeping 1.5 GB resident for a relay nobody had spoken to. That trade was the
-/// wrong way round: the relay is a login item that is up before Victor is, so
+/// wrong way round: the relay is a login item that is up before Carlos is, so
 /// the ten seconds are free at launch and were being charged, every single time,
 /// to the first sentence of the day. Those gestures still call `start`, which is
 /// idempotent, so a launch load that failed is retried rather than fatal.
@@ -85,7 +85,7 @@ final class LocalWhisper {
         }
     }
 
-    /// Below this, the transcript is not delivered as if it were what Victor
+    /// Below this, the transcript is not delivered as if it were what Carlos
     /// said. See `Result.avgLogprob` for where the number comes from.
     static let confidenceFloor = -0.6
 
@@ -103,7 +103,7 @@ final class LocalWhisper {
     /// replaced by one repeated syllable — are caught by this, all twelve; the
     /// 26 it misses are worst-case +0.44 WER and median +0.14, i.e. a wrong word
     /// or two. And it fires on **none** of the 802 clips whose transcript was
-    /// fine: zero false alarms, which is what lets it be shown to Victor at all.
+    /// fine: zero false alarms, which is what lets it be shown to Carlos at all.
     ///
     /// **`avg_logprob` cannot do this job.** It caught 2 of the 14 loops in the
     /// same run, and the reason is structural rather than a matter of where the
@@ -144,7 +144,7 @@ final class LocalWhisper {
     /// Read back rather than hardcoded: the id lives in `whisper_helper.py` and is
     /// overridable through `RELAY_WHISPER_MODEL`, so a copy on this side would be
     /// a second answer to a question that already has one — and the row it feeds
-    /// exists precisely so Victor can see *which* model is about to be believed.
+    /// exists precisely so Carlos can see *which* model is about to be believed.
     private(set) var modelName: String?
     private let queue = DispatchQueue(label: "ro.victorrentea.wispr-relay.whisper")
     /// **Under `pidLock`, and false the moment the process dies** (2026-09-26,
@@ -287,7 +287,7 @@ final class LocalWhisper {
     /// `/usr/bin/python3`, which has no `mlx_whisper` and cannot get one: it is
     /// the Command Line Tools' interpreter and its site-packages is not a place
     /// `pip install` may write. The identical binary started from a terminal saw
-    /// Victor's python.org 3.12 on PATH and worked, which is why this looked like
+    /// Carlos's python.org 3.12 on PATH and worked, which is why this looked like
     /// a broken model rather than a broken lookup — the failure was
     /// `cannot import mlx_whisper`, and the module was installed the whole time.
     ///
@@ -504,7 +504,7 @@ final class LocalWhisper {
     /// when a marker is waiting to be placed (2026-10-04, `evals/local-word-timing/`).
     /// `pcm`: `wav` is raw int16 16 kHz mono (a chunk cut from the take in
     /// memory, `LocalWhisperSource`, 2026-10-21) — the helper's `{"pcm"}` request.
-    /// `language`: `ro`/`en` already known (a chunked take's tail) — the helper skips its LID pass.
+    /// `language`: `pt`/`en` already known (a chunked take's tail) — the helper skips its LID pass.
     func transcribe(wav: String, words: Bool = false, pcm: Bool = false, language: String? = nil,
                     _ done: @escaping (Result?) -> Void) {
         transcribe(wav: wav, words: words, pcm: pcm, language: language) { r, _ in done(r) }

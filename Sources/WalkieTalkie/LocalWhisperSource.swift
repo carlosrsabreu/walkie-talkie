@@ -11,7 +11,7 @@ import Foundation
 ///
 /// ## It is retired, not deleted (2026-09-12)
 ///
-/// No gesture starts this any more — Victor's decision is that Wispr Flow is
+/// No gesture starts this any more — Carlos's decision is that Wispr Flow is
 /// the microphone for everything, and the weights are no longer loaded at
 /// launch. It stays selectable — `WT_SOURCE=whisper`, and since 2026-09-14 the
 /// menu's **Engine** row, which brings the weights up as it picks — for three
@@ -984,7 +984,7 @@ final class LocalWhisperSource: DictationSource {
     /// `avg_logprob` sees; a loop is the model certain and stuck, which it
     /// cannot see and `compression_ratio` can. Neither is allowed to swallow the
     /// dictation — there is one reading of this audio and the alternative to a
-    /// shaky transcript is silence, the one outcome Victor cannot notice and
+    /// shaky transcript is silence, the one outcome Carlos cannot notice and
     /// correct — so both come back as a note under the words.
     /// ` · 3 segments over 31.0 of 35.4 s, longest gap 2.6 s at 8.6 s` — the
     /// numbers that tell a transcript missing its middle from one that is only

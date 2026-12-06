@@ -1,4 +1,4 @@
-"""The only real truth: Victor's ear. 40 clips, blind (no text, no score), the strata hidden in key.json:
+"""The only real truth: Carlos's ear. 40 clips, blind (no text, no score), the strata hidden in key.json:
 what each detector claims, against what he hears. Answers go to out/listen/labels.jsonl via a local server.
     python listen.py build    # picks the clips, cuts them
     python listen.py serve    # http://127.0.0.1:8767

@@ -164,7 +164,7 @@ final class HotkeyTap {
     /// gesture, seen on the wire, ahead of any microphone opening.
     ///
     /// `WisprWatch`'s CoreAudio edge is the *truth* and stays the thing the ring
-    /// is confirmed on, but it is not the *first* thing: between Victor's finger
+    /// is confirmed on, but it is not the *first* thing: between Carlos's finger
     /// and `kAudioProcessPropertyIsRunningInput` sits Electron waking up, an
     /// overlay window and a device open, and he can see the gap. The keystroke
     /// that asks for it is the earliest observable moment there is, and this app
@@ -384,7 +384,7 @@ final class HotkeyTap {
         var isConfident: Bool { true }
     }
 
-    /// **Wispr Flow's dismiss chord, typed by Victor** — `53+59`, ⌃Escape —
+    /// **Wispr Flow's dismiss chord, typed by Carlos** — `53+59`, ⌃Escape —
     /// seen on the wire (2026-09-12). A dictation he throws away from Wispr's
     /// side pastes nothing, and until this the relay only found that out by
     /// waiting `settleTimeout` for a ⌘V that was never coming, with the ring's
@@ -424,7 +424,7 @@ final class HotkeyTap {
         stateLock.unlock()
     }
 
-    // ── Victor's own keys, while another app's window has stolen the focus ───
+    // ── Carlos's own keys, while another app's window has stolen the focus ───
 
     /// **Send real keystrokes to the app he is looking at**, for as long as
     /// Wispr's Scratchpad window is up.
@@ -434,7 +434,7 @@ final class HotkeyTap {
     /// said TextEdit for the whole run; a `z` typed 1.5 s after the stop gesture
     /// went into Wispr's note, was picked up as part of the newly added portion,
     /// and was delivered to the bound agent **inside the sentence** — while the
-    /// document Victor was looking at stayed empty. That is his exact worry, and
+    /// document Carlos was looking at stayed empty. That is his exact worry, and
     /// it is not a theoretical one.
     ///
     /// So for the few hundred milliseconds the window is up, a key that came
@@ -584,7 +584,7 @@ final class HotkeyTap {
     /// showing `NO FOCUSED ELEMENT` — so the element the insert went to was one
     /// the application had already let go of, and AX said yes to writing into it.
     /// A delivery route that cannot tell a success from a silent loss is not one
-    /// to leave armed over Victor's typing, whatever it manages in the easy case.
+    /// to leave armed over Carlos's typing, whatever it manages in the easy case.
     /// `WT_SCRATCHPAD_AX_INSERT=1`, or `POST /test/ax-insert`.
     ///
     /// The crash that made this look impossible for three runs was **not** the
@@ -684,7 +684,7 @@ final class HotkeyTap {
     /// 0x20100000`, ⌘ stamped on the key **and on its release**, with no
     /// `flagsChanged` behind it; with a tap running, `clearCommandAfterWisprPaste`
     /// puts it back, and with no tap running there is nobody to. It self-heals on
-    /// Victor's next real keystroke, which is exactly why it survives a relaunch
+    /// Carlos's next real keystroke, which is exactly why it survives a relaunch
     /// unnoticed — and until it does, every gesture gated on `bare` refuses and
     /// every *wait for a bare wire* loop spins its full allowance.
     ///
@@ -800,7 +800,7 @@ final class HotkeyTap {
     /// **Put ⌘ back down after Wispr's paste.** Announced on the ⌘ key's own
     /// keycode, because a `flagsChanged` is a modifier transition and one
     /// carrying the letter is not one — the lesson of the fifth occurrence.
-    /// Stamped, so this app's own tap does not read it as Victor's, and posted
+    /// Stamped, so this app's own tap does not read it as Carlos's, and posted
     /// off the tap thread because nothing that can wait belongs there.
     private func clearCommandAfterWisprPaste() {
         DispatchQueue.global(qos: .userInitiated).async {
@@ -1174,7 +1174,7 @@ final class HotkeyTap {
     /// A prompt is on screen with its clock running — the only window in which
     /// Return is the overlay's. It is a **short** window (3–5s, and only after a
     /// dictation), which is what makes taking a key as ordinary as Return
-    /// affordable at all: outside it the key is untouched, and inside it Victor
+    /// affordable at all: outside it the key is untouched, and inside it Carlos
     /// is reading a panel, not typing into a terminal.
     var promptHeld: Bool {
         get { stateLock.lock(); defer { stateLock.unlock() }; return promptHeldFlag }
@@ -1202,7 +1202,7 @@ final class HotkeyTap {
     /// It exists because 🔽 → posts Wispr's chord **raw, in every engine**. With
     /// the Engine on the local model or on ElevenLabs, that flick starts Wispr's
     /// microphone while the relay's own is already open — two recognisers on one
-    /// voice, two transcripts, and a sentence split between them. Victor,
+    /// voice, two transcripts, and a sentence split between them. Carlos,
     /// 2026-09-18: *"E absurd să pornesc două motoare de transcriere simultan.
     /// Trebuie exclusiv, ba unu, ba altu."*
     ///
@@ -1568,7 +1568,7 @@ final class HotkeyTap {
     ///
     /// **And the window server is asked as well as our own bookkeeping.** A
     /// press this tap never saw — re-enabled after a timeout mid-gesture, or a
-    /// menu tracking loop in the way, which is what Victor guessed was happening
+    /// menu tracking loop in the way, which is what Carlos guessed was happening
     /// — leaves `rightDownAt` at zero while the finger is very much down, and
     /// that is the same failure wearing a different hat.
     private var rightIsHeld: Bool {
@@ -1858,7 +1858,7 @@ final class HotkeyTap {
     /// modes, before either of them decides anything else about the wheel, and
     /// it is written to be inert in every state but the one it is for.
     ///
-    /// The shape of it is Victor's answer to the one thing this gesture costs:
+    /// The shape of it is Carlos's answer to the one thing this gesture costs:
     /// the press is **passed through**, so a middle click that never becomes a
     /// drag still closes a Chrome tab, and only the release of a press that
     /// *did* become one is swallowed. The app underneath is then holding a
@@ -2535,7 +2535,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
 
     // **The side buttons, arriving as keys.** Logi Options+ holds a custom
     // gesture per direction on each of the two side buttons and emits one of
-    // these with ⌃⌥⌘ held. The numbers are Victor's, chosen in the Options+ UI
+    // these with ⌃⌥⌘ held. The numbers are Carlos's, chosen in the Options+ UI
     // on 2026-09-09, and the two halves must not drift: change one here and the
     // gesture goes to whatever app claims that chord instead. They are written
     // down in CLAUDE.md under *The side buttons speak in function keys*.
@@ -3076,7 +3076,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             // `onWisprRawChord` hops to the main queue, where `noteCleanStart`
             // reads the arm to tell a plain sentence from a prompt; raised after
             // it, an idle main thread read it still down, and a 🔽 → sentence
-            // went to the bound terminal as a prompt with `[Dictated in RO or
+            // went to the bound terminal as a prompt with `[Dictated in PT or
             // EN]` under it (10:43:22, WhatsApp in front, bound to ttys004).
             setWisprArm(CACurrentMediaTime())
             Self.postWisprHandsFree()
@@ -3261,7 +3261,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
                 // see an orphan release to act on.
                 //
                 // At rest the button is nobody's again — LinearMouse's Return. The
-                // 0.6s hold-to-spawn it carried for an afternoon is gone (Victor,
+                // 0.6s hold-to-spawn it carried for an afternoon is gone (Carlos,
                 // 2026-09-04): the same doubt that killed it on the forward button
                 // never got answered here either, and the wheel grew the hold
                 // instead — see the bare-wheel branch below.
@@ -3277,7 +3277,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
                 // **Replace Wispr: the forward button opens the microphone.**
                 //
                 // The mode exists because dictating into an agent and dictating into
-                // *the machine* are two different jobs, and Victor already had a tool
+                // *the machine* are two different jobs, and Carlos already had a tool
                 // for the second one. This is that job, on this app's recogniser: press
                 // to start, press to stop, and the words appear at the caret.
                 //
@@ -3396,7 +3396,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
                 // **Starting used to cost a one-second hold and now costs a tap.**
                 // The hold was buying one thing: a bare middle click could still be
                 // handed back to whatever was underneath, so Chrome went on opening
-                // links in new tabs while a terminal was bound. Victor gave that up
+                // links in new tabs while a terminal was bound. Carlos gave that up
                 // deliberately — the gesture he makes dozens of times a day should
                 // not be the one with a wait in it. So while something is bound the
                 // wheel is the relay's, and middle-click in a browser is not
@@ -3643,7 +3643,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
                     }
 
                     // **Idle it fires on the press, not on the release.** Waiting for
-                    // the lift cost the one thing this gesture has to give: Victor
+                    // the lift cost the one thing this gesture has to give: Carlos
                     // could not tell whether the microphone had opened until he let
                     // go, so he kept holding the button "for a second" to be sure —
                     // the wait the tap was supposed to have removed, put back by hand
@@ -3698,7 +3698,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
                 // nobody"* (`syncLocalCapture`). A double click is the one wheel
                 // gesture that gate cannot apply to: it **brings its own
                 // destination**, a Claude Code session that does not exist yet, so
-                // the premise the gate rests on is false for it. Reported by Victor
+                // the premise the gate rests on is false for it. Reported by Carlos
                 // 2026-09-06 — at rest, the gesture did nothing at all, and the log
                 // stayed empty because the tap was not even claiming the button.
                 //
@@ -3807,7 +3807,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
         // the ⌃Escape branch below has always been. It was harmless while the
         // report was guarded by `!isRecording` on the far side; it stopped being
         // harmless the day the chord became a **toggle** there — a hands-free
-        // chord seen while a dictation is open is now read as Victor ending it,
+        // chord seen while a dictation is open is now read as Carlos ending it,
         // and `postWisprHandsFree` would otherwise hand the source its own start
         // back as a stop, a millisecond after it.
         if type == .keyDown,
@@ -3843,7 +3843,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
         if type == .keyDown || type == .keyUp {
             let target = redirectTargetNow()
             // **Anyone's key but ours and Wispr's.** It was `pid == 0` — real
-            // hardware only — and that is the right *description* of Victor's
+            // hardware only — and that is the right *description* of Carlos's
             // keystrokes and the wrong *rule*: it also makes the behaviour
             // untestable, because every probe the loop can post carries a pid.
             if target != 0,
@@ -3904,7 +3904,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
         if type == .keyDown || type == .keyUp {
             let pid = pid_t(event.getIntegerValueField(.eventSourceUnixProcessID))
             let code = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
-            // **pid 0 is a key Victor pressed.** Real hardware carries no
+            // **pid 0 is a key Carlos pressed.** Real hardware carries no
             // process, so his own ⌘V can never match this branch — which is the
             // whole reason a swallow here is safe at all. The stamp is this
             // app's own keystrokes, which must never be eaten either.
@@ -3954,7 +3954,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
         // release** — and it posts no `flagsChanged` after it. Since
         // `CGEventSource.flagsState` reports whatever the last event's flags
         // said, the whole session believes ⌘ is held from that moment until
-        // Victor's next real keystroke: every gesture gated on `bare` refuses,
+        // Carlos's next real keystroke: every gesture gated on `bare` refuses,
         // and every *wait for a bare wire* loop in this file spins its full
         // allowance.
         //
@@ -4113,7 +4113,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             // The remapper taps the event stream **upstream of this one**, so the
             // remap happens before a session tap can ever see a mouse button: what
             // reaches us is already a Return. The branch above therefore never fires
-            // on Victor's Mac, and is kept only because it is the correct handling if
+            // on Carlos's Mac, and is kept only because it is the correct handling if
             // the order is ever the other way round.
             //
             // Telling this Return from the one he types is the whole trick, and the
@@ -4416,7 +4416,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             //
             // **Ungated here.** Whether a recording may start is a question about
             // the dictation, and the tap's `dictating` is `hasDestination &&
-            // listening` — too narrow, because Victor's rule is that a film can
+            // listening` — too narrow, because Carlos's rule is that a film can
             // be made *whenever a dictation is open*, bound, unbound or headed
             // for a folder that does not exist yet. `AppDelegate` holds that
             // state whole and answers it.
@@ -4477,7 +4477,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             //
             // **⬅️ held, then the forward button: bind** (2026-09-09). It was
             // 🔼 ↓ — the forward button held while the mouse moved down — and
-            // Victor replaced it with the chord for what the hand is already
+            // Carlos replaced it with the chord for what the hand is already
             // doing: *"it's more natural, click to focus the thing and then grab
             // it"*. Pointing at a terminal starts with a click into it, so the
             // button that says *this window* is already down when the gesture is
@@ -4722,7 +4722,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// the tap. `settleForOptionsPlus` is that gap with room over it.
     ///
     /// The poll is kept *after* the sleep for the other case — real modifiers
-    /// Victor is physically holding — and is capped, posting anyway when the cap
+    /// Carlos is physically holding — and is capped, posting anyway when the cap
     /// runs out: if he is really leaning on ⌘ the button still has to do
     /// something, and a late Return beats none.
     static func postReturn() {
@@ -4783,7 +4783,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// ends a Wispr dictation without leaving words behind.
     ///
     /// Everything that makes `postWisprHandsFree` correct is needed here for the
-    /// same reasons and so is shared: the Options+ settle, the wait for Victor's
+    /// same reasons and so is shared: the Options+ settle, the wait for Carlos's
     /// own modifiers to come off the wire (a ⌘ or ⌥ still held would make this
     /// ⌘Escape, which is something else entirely in half the apps he dictates
     /// into), the `hidSystemState` source and the `backButtonStamp` so this
@@ -4836,7 +4836,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// **`open_scratchpad`, held** — the candidate wrap that does not touch
     /// Victor's focus and does not touch Wispr's permissions (2026-09-13).
     ///
-    /// Two candidates were tried and both were rejected by Victor the same
+    /// Two candidates were tried and both were rejected by Carlos the same
     /// evening. The **sink** works (measured 3/3: Wispr picks its insertion
     /// target at the *end*, and a window that takes the keyboard 1–5 ms after the
     /// stop chord gets the text) but it steals the focus during every dictation,
@@ -4853,12 +4853,12 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// a `History` row whose `app` is `com.electron.wispr-flow` — **without
     /// inserting anything into the front app and without moving the focus**. If
     /// that holds, the wrap is *hold the chord for the length of the sentence and
-    /// read the row*, and nothing in Victor's day changes.
+    /// read the row*, and nothing in Carlos's day changes.
     ///
     /// ## Why it reads the chord rather than carrying it
     ///
     /// `prefs.user.shortcuts` in Wispr's own `config.json` maps keycodes joined
-    /// with `+` to an action name, and the *action* is the stable thing: Victor's
+    /// with `+` to an action name, and the *action* is the stable thing: Carlos's
     /// is `"35+54+61": "open_scratchpad"` (P + right ⌘ + right ⌥) and the day he
     /// rebinds it, a hard-coded chord posts a keystroke into whatever now owns
     /// it. Read at call time, with his current value as the fallback — the same
@@ -4949,7 +4949,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// question `WrapMode` asks before it decides to hold one.
     ///
     /// Deliberately *not* `scratchpadChord()` — that one always answers, because
-    /// a poster with nothing to post is useless. This one distinguishes *Victor
+    /// a poster with nothing to post is useless. This one distinguishes *Carlos
     /// has bound it* from *we are guessing F18*, and the wrap falls back to the
     /// sink rather than holding a key nobody asked for.
     static var scratchpadIsConfigured: Bool {
@@ -4975,7 +4975,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// **A single `F18`, and the single key is the point.** It shipped as
     /// `35+54+61` (P + right ⌘ + right ⌥) and moves to keycode **79** for a
     /// reason that is not tidiness: this chord is *held for the length of a
-    /// sentence*, and a held ⌘⌥ hijacks every key Victor presses for that whole
+    /// sentence*, and a held ⌘⌥ hijacks every key Carlos presses for that whole
     /// minute. F18 is a key nothing on this desk sends by itself, so holding it
     /// costs him nothing.
     private static let scratchpadFallback: [CGKeyCode] = [79]
@@ -4985,7 +4985,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     private static let scratchpadLock = NSLock()
     private static var scratchpadDeadMan: DispatchWorkItem?
     /// The chord that is actually down, so the release cannot post a *different*
-    /// one after Victor has rebound it mid-sentence.
+    /// one after Carlos has rebound it mid-sentence.
     private static var scratchpadDownCodes: [CGKeyCode] = []
     /// Far past any sentence, and the only thing standing between a missed
     /// release and a Mac with right ⌘ stuck down.
@@ -5353,7 +5353,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
 
     /// **One name per side-button gesture, and the chord Options+ makes for it.**
     ///
-    /// The vocabulary is Victor's own (`🔼` forward, `🔽` back, plus a direction)
+    /// The vocabulary is Carlos's own (`🔼` forward, `🔽` back, plus a direction)
     /// written out in words a shell can type. The keycodes are the *instance*
     /// `VK_F*` above — not a second copy — which is the whole reason
     /// `postGesture` is an instance method where `postWisprHandsFree` is static:
@@ -5874,7 +5874,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
     /// rather than fought.
     /// Internal rather than private since 2026-09-14: `KeySimulator`'s ⌘C probe
     /// posts into the same event stream this tap reads, and an unstamped probe
-    /// arrives looking exactly like a key Victor pressed.
+    /// arrives looking exactly like a key Carlos pressed.
     static let backButtonStamp: Int64 = 0x7774_4241_434B_0000
 
     /// How long `postReturn` lets the ⌃⌥⌘ that Options+ stamped on the chord

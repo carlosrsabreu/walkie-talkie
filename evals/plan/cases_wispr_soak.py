@@ -26,7 +26,7 @@ Definitions (the same in every case):
 
 - **landed** — any text reached the destination (the witness file, or TextEdit's document).
 - **truncated** — landed with fewer than 40 % of the reference's word count (row 15's `How` from
-  an 11-word clip). Length, not recall, so a Romanian clip recognised as English is not truncated.
+  an 11-word clip). Length, not recall, so a Portuguese clip recognised as English is not truncated.
 - **delivered** — landed and not truncated.
 - **silent loss** — nothing landed and the app said nothing: `lastFailure` unchanged, no audio
   staged for Recover, no refusal line.
@@ -61,7 +61,7 @@ CAP_S = 60 * min(25.0, float(os.environ.get("WT_SOAK_CAP_MIN", "25")))
 SCALE = max(0.1, min(1.0, float(os.environ.get("WT_SOAK_SCALE", "1"))))
 IDLE_MIN = float(os.environ.get("WT_SOAK_IDLE_MIN", "10"))
 STUCK_S = 60
-# 5.9 s Romanian, "Postman știe să ruleze teste automate pe pipeline." (8 words).
+# 5.9 s Portuguese, "Postman știe să ruleze teste automate pe pipeline." (8 words).
 CLIP_RO_DEFAULT = CORPUS + "/2026-09-11/17-08-41-98d90459.wav"
 
 # What these cases exercise, for `harness.py --changed-since` (evals/plan/README.md).

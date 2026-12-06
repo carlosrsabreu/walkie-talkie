@@ -4,7 +4,7 @@ import Foundation
 /// `~/workspace` he has touched lately.**
 ///
 /// `SpawnFolderMenu` used to name six folders hardcoded in Swift — the projects
-/// Victor happened to be working on the afternoon it was written. That list is
+/// Carlos happened to be working on the afternoon it was written. That list is
 /// wrong the week after and wrong *silently*: a project missing from it costs
 /// the first sentence of every session started in it, spoken out loud to tell
 /// the agent where it is, which is the exact cost the menu exists to remove.

@@ -231,7 +231,7 @@ def when(mark, pattern, timeout, step=0.05):
 # Waves 4–5 waited it out after every case that ended in a cancel — 60 s in `engine_back` (inside the
 # case's time), the rest of the five minutes in `wait_idle`, 180 s more at exit: 1 613 s of wave 4's
 # 5 133 and ~750 s of wave 5's 2 762. The harness's OWN staging is ignored now; staging it did not do
-# (Victor's cancel before the run, or between two cases) is still waited out, because the next case's
+# (Carlos's cancel before the run, or between two cases) is still waited out, because the next case's
 # cancel would replace his file (`keepCancelled` keeps one). In the Tart guest every staging is ours.
 OWN_RECOVER = set()
 RECOVER_WHY = "audio staged for Recover"
@@ -265,7 +265,7 @@ def relay_busy(s=None):
     return bool(busy_why(s))
 
 def wait_idle(timeout=600):
-    """Victor may be dictating: never start a case over his sentence."""
+    """Carlos may be dictating: never start a case over his sentence."""
     paused_since = [None]
     def idle():
         s = state()
@@ -361,7 +361,7 @@ def close_tty_tab(tty):
     """Close the harness's own tab on `tty` **without ever raising Terminal's "Terminate?" sheet**
     (2026-09-27). Kill everything on the tty, wait up to 5 s for the tab's `busy` to go false, and
     only then close its window — by tty, never by name. A tab still busy is left open and logged:
-    a close on it raises the sheet, and the sheet is a dialog on Victor's screen that outlives the
+    a close on it raises the sheet, and the sheet is a dialog on Carlos's screen that outlives the
     run (he found several on 2026-09-27, the by-name close of `wt-witness*` having fired on tabs
     whose `cat` had not died yet). Returns 'closed', 'gone' or 'busy'."""
     if not tty:

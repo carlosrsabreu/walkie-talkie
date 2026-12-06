@@ -23,7 +23,7 @@ enum ScreenCapture {
     /// was pointing at when he pressed.
     ///
     /// `offset` is **where in the dictation** this shot was taken, in seconds
-    /// from the moment Victor started talking — `0` for the automatic context
+    /// from the moment Carlos started talking — `0` for the automatic context
     /// capture, which he took by starting to talk. nil for a shot with no
     /// dictation around it (bare F3), where there is no clock for it to be an
     /// offset into and the name falls back to a timestamp.
@@ -369,7 +369,7 @@ enum ScreenCapture {
     /// when the name became `screenshot-3` and stopped saying anything).
     static func isArea(_ path: String) -> Bool { zoom(for: path) != nil }
 
-    /// The width of the copy the **agent** is given. Victor still gets the retina
+    /// The width of the copy the **agent** is given. Carlos still gets the retina
     /// frame; this is the one that travels.
     ///
     /// Measured, not guessed. A read of an image costs about `width × height / 750`
@@ -398,7 +398,7 @@ enum ScreenCapture {
     ///   and one run duly returned the first two shots swapped. Sequence is the
     ///   thing these messages are made of.
     /// - **Dropping the automatic context frame** scored 0.93, and the reason is
-    ///   worth keeping: it is not a spare. Victor starts talking about the thing
+    ///   worth keeping: it is not a spare. Carlos starts talking about the thing
     ///   already on his screen, so the context frame is routinely *picture one*
     ///   of the enumeration — in the Gmail dictation it is the first of the seven
     ///   senders. It is offered cheaply, not withheld.
@@ -416,7 +416,7 @@ enum ScreenCapture {
     /// 700 is what the evidence points at (-51% instead of -36%) and 500 is where
     /// the pictures stop mattering at all, but three repeats a cell is thin, both
     /// fixtures now score 1.00 at every width they used to discriminate, and the
-    /// frames are also read by Victor when he opens the folder. Taking the whole
+    /// frames are also read by Carlos when he opens the folder. Taking the whole
     /// measured saving on a saturated suite is how a cliff gets found in
     /// production instead of in `evals/`.
     /// Not private: `AppDelegate.shotsClause` tells the agent how wide these are,
@@ -426,7 +426,7 @@ enum ScreenCapture {
 
     /// Write `<name>-small.jpg` beside the frame, downscaled.
     ///
-    /// **The retina frame stays.** It is what Victor opens when he wants to see
+    /// **The retina frame stays.** It is what Carlos opens when he wants to see
     /// what he photographed, on a display that has the pixels for it, and a
     /// staging folder that had thrown the original away would be answering a
     /// token bill by degrading his own copy. The small one is ~170 KB against
@@ -467,7 +467,7 @@ enum ScreenCapture {
 
     /// `…-original.jpg` → `…<suffix>.jpg`, and `…<suffix>` alone when the suffix
     /// is empty — the cut-out is `screenshot-3.jpg` beside
-    /// `screenshot-3-original.jpg`, which is Victor's naming and not a style.
+    /// `screenshot-3-original.jpg`, which is Carlos's naming and not a style.
     private static func sibling(of path: String, _ suffix: String) -> String {
         let url = URL(fileURLWithPath: path)
         var stem = url.deletingPathExtension().lastPathComponent
@@ -489,7 +489,7 @@ enum ScreenCapture {
     ///
     /// NB the colon is legal in a POSIX filename on APFS and everything that
     /// handles these paths is POSIX — but **the Finder renders it as `/`**
-    /// (`shot-00/00(…)`), the old HFS separator swap, so a folder Victor opens
+    /// (`shot-00/00(…)`), the old HFS separator swap, so a folder Carlos opens
     /// by hand will read slightly differently from what the agent sees.
     ///
     /// **The index goes in front of the offset** (2026-09-14). `shot-1-00:08(…)`
@@ -504,7 +504,7 @@ enum ScreenCapture {
     /// neither.
     private static func stem(_ offset: TimeInterval?, _ index: Int? = nil) -> String {
         // **`screenshot-3`, and the number is the only thing in it** (2026-09-19,
-        // Victor's template). Everything the name used to carry — the offset, the
+        // Carlos's template). Everything the name used to carry — the offset, the
         // pointer, the dragged rectangle — is a token inside the sentence now
         // (`[📸3✂️900,345→2594,574]`), said once where he said it instead of twice
         // in two notations. What is left is the digit the token names, so the
@@ -603,7 +603,7 @@ enum ScreenCapture {
                        y: clamp((frame.maxY - mouse.y) / frame.height))
     }
 
-    /// One screenshot per dictation adds up fast — Victor dictates all day, and
+    /// One screenshot per dictation adds up fast — Carlos dictates all day, and
     /// each retina JPG is a megabyte or two. Keep the most recent `keepNewest`
     /// and drop the rest, so the folder can't quietly eat the disk.
     ///

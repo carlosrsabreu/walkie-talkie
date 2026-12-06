@@ -15,7 +15,7 @@ def message(r):
     if r["after"]: m += f"<after_caret>{r['after']}</after_caret>\n"
     if r["names"]: m += "<names>" + ", ".join(r["names"]) + "</names>\n"
     if r["files"]: m += "<files>" + ", ".join(r["files"]) + "</files>\n"
-    lang = {"en": "English", "ro": "Romanian"}.get((r.get("lang") or "")[:2])
+    lang = {"en": "English", "pt": "European Portuguese (Portugal)", "ro": "Romanian"}.get((r.get("lang") or "")[:2])
     if lang and os.environ.get("LANGHINT"): m += f"<language>{lang}</language>\n"
     return m + f"<dictation>{r['asr']}</dictation>"
 

@@ -108,7 +108,7 @@ class WaitForTranscript(unittest.TestCase):
         self.assertIsNone(lb.wait_for_new("old", timeout=0.2, poll=0.01))
 
     def test_the_language_wispr_detected_comes_back_with_the_words(self):
-        """A label in a language Victor does not speak is fluent, plausible and
+        """A label in a language Carlos does not speak is fluent, plausible and
         useless — the one thing that tells them apart is this column."""
         fake = FakeWispr(fills_after=1)
         lb._open_wispr = fake.open

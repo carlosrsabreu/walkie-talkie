@@ -1,8 +1,8 @@
 import Foundation
 
-/// **Which microphone Victor picked, in the one place both apps read it.**
+/// **Which microphone Carlos picked, in the one place both apps read it.**
 ///
-/// The relay is not the only thing on this Mac that opens a microphone: Victor
+/// The relay is not the only thing on this Mac that opens a microphone: Carlos
 /// Addons transcribes the room continuously through the same four devices, and
 /// until 2026-09-22 each app kept its own answer — this one in `UserDefaults`
 /// under `micDevice`, the other in a `.preferred-me-source` file holding a

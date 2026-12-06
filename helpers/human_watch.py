@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""**Is Victor touching this Mac right now?** — a listen-only watch on real input.
+"""**Is Carlos touching this Mac right now?** — a listen-only watch on real input.
 
 `teacher_label.py` takes the keyboard for hours: it holds Wispr's push-to-talk
 chord down and lets Wispr paste the transcript into whatever is in front. That is
@@ -20,12 +20,12 @@ The discriminator that does work, from the same probe:
 
 | event | `kCGEventSourceUnixProcessID` | `kCGEventSourceStateID` |
 |---|---|---|
-| Victor's mouse and keyboard | **0** | 1 (`HIDSystemState`) |
+| Carlos's mouse and keyboard | **0** | 1 (`HIDSystemState`) |
 | anything posted with `CGEventPost` (ours, Wispr's ⌘V) | the poster's pid | 0 |
 
 So a listen-only tap that ignores every event carrying a source pid sees exactly
 the hardware, which is exactly the question. Ignoring *all* synthetic events and
-not merely our own is deliberate: Wispr's paste is not Victor either, and treating
+not merely our own is deliberate: Wispr's paste is not Carlos either, and treating
 it as activity would hold the batch down for ever.
 
 ## What it costs
@@ -54,7 +54,7 @@ from __future__ import annotations
 import threading
 import time
 
-#: Events that mean a person. Mouse *movement* is in here on purpose: Victor
+#: Events that mean a person. Mouse *movement* is in here on purpose: Carlos
 #: reaching for the mouse is the earliest warning there is, and it arrives before
 #: the click that would put his own window in front of Wispr's paste.
 _WANTED = (

@@ -120,7 +120,7 @@ yields to `--label`).
 
   **The quoted row is the exception to `×N`** (2026-09-14): it used to collapse to `×2` four
   seconds after the newest highlight, so the chip would not carry a line of somebody else's code
-  beside the cursor for the rest of the sentence. Victor weighed that against what it took away —
+  beside the cursor for the rest of the sentence. Carlos weighed that against what it took away —
   *"ultimul citat selectat, textul selectat trebuie întotdeauna arătat … în fața lui va apărea ori
   unu plus, ori doi plus"* — and the text stays: `×N + ` counts the **earlier** quotes in the
   tally's own notation, the quote itself is the last one caught. A count alone cannot answer the question he asks the row, which
@@ -340,7 +340,7 @@ yields to `--label`).
   voiced (p10 14 %); a clock-driven bar filled while he was thinking. The local model's own
   language picks, re-decoding 803 clips (`evals/short-clip-lid.md`):
 
-  | voiced | decoded into a language Victor does not speak |
+  | voiced | decoded into a language Carlos does not speak |
   |---|---|
   | 0–1s | **42%** |
   | 1–2s | **15%** |

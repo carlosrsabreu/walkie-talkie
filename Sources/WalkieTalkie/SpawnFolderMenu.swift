@@ -33,7 +33,7 @@ import AppKit
 ///
 /// # Two halves, and a line between them (2026-09-08)
 ///
-/// The list was six names hardcoded here — the projects Victor happened to be
+/// The list was six names hardcoded here — the projects Carlos happened to be
 /// working on the afternoon it was written. He asked for the other half:
 /// *"determin care sunt proiectele în care am lucrat … să le adaugi sub o linie
 /// separatoare … pe lângă cele fixate de sus"*. So:
@@ -208,7 +208,7 @@ enum SpawnFolderMenu {
     }
 
     /// **Three and a half seconds solid, then a second of fade — unless the
-    /// hand is on it.** Victor's numbers for the clock, and Victor's exception
+    /// hand is on it.** Carlos's numbers for the clock, and Carlos's exception
     /// for the hover (2026-09-04): *"the modal to pick the folder should not
     /// fade out while I hover it"*. The fade exists to say the menu was
     /// optional; a pointer resting on a row is the answer being made, and a

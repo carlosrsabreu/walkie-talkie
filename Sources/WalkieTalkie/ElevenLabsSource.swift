@@ -19,7 +19,7 @@ import Foundation
 /// reads its delivery back out of a window it has to park (`WisprFlowSource`,
 /// the wrap, the Scratchpad, the swallow — the largest single mechanism in this
 /// repo, and all of it is the cost of not having an API). The local model can
-/// be called and works offline, and is a bigger step down on Romanian than it
+/// be called and works offline, and is a bigger step down on Portuguese than it
 /// is on English.
 ///
 /// Scribe is the middle term: an HTTP call with no wrap behind it, and the one
@@ -37,12 +37,12 @@ import Foundation
 ///
 /// ## The audio is sent off this Mac, and that is the whole of what is new
 ///
-/// Nothing else in this app has ever put Victor's voice on a wire. Two things
+/// Nothing else in this app has ever put Carlos's voice on a wire. Two things
 /// follow and both are enforced below: the engine is **never** the default
 /// (`AppDelegate.source` picks Wispr unless a preference says otherwise, and
 /// this one has to be chosen by hand), and a dictation that could not be
 /// uploaded **keeps its WAV and says where it is** rather than disappearing —
-/// a lost sentence is the one failure Victor cannot see and correct.
+/// a lost sentence is the one failure Carlos cannot see and correct.
 final class ElevenLabsSource: DictationSource {
 
     var name: String { live ? "ElevenLabs Scribe + Live" : "ElevenLabs Scribe" }
@@ -100,17 +100,17 @@ final class ElevenLabsSource: DictationSource {
     /// documented for 90+ languages rather than 99, with no per-language figures
     /// out for it. Picking the one with the measurement behind it is the same
     /// rule the rest of this repo runs on — and `WT_ELEVEN_MODEL=scribe_v2` is
-    /// how the two get compared on Victor's own corpus rather than on a blog.
+    /// how the two get compared on Carlos's own corpus rather than on a blog.
     static var model: String {
         ProcessInfo.processInfo.environment["WT_ELEVEN_MODEL"]
             ?? config["WT_ELEVEN_MODEL"] ?? "scribe_v1"
     }
 
-    /// **The language is not pinned, on purpose.** Victor dictates Romanian with
+    /// **The language is not pinned, on purpose.** Carlos dictates Portuguese with
     /// English technical words inside it — *"fac un commit pe branch-ul de
     /// test"* — and `language_code: "ro"` tells the recogniser those words are
-    /// Romanian too. Auto-detection is what keeps `git rebase` spelled the way
-    /// he said it. `WT_ELEVEN_LANG=ro` forces it back for a comparison run.
+    /// Portuguese too. Auto-detection is what keeps `git rebase` spelled the way
+    /// he said it. `WT_ELEVEN_LANG=pt` forces it back for a comparison run.
     static var language: String? {
         ProcessInfo.processInfo.environment["WT_ELEVEN_LANG"] ?? config["WT_ELEVEN_LANG"]
     }
@@ -237,7 +237,7 @@ final class ElevenLabsSource: DictationSource {
     /// it out loud, and it is called when the engine is chosen.
     ///
     /// Re-reading rather than caching from launch is the whole point: the key is
-    /// a file Victor creates while the app is running, and a menu that went on
+    /// a file Carlos creates while the app is running, and a menu that went on
     /// saying *no API key* after he had put one there would send him looking for
     /// a bug in the wrong place.
     @discardableResult
@@ -825,7 +825,7 @@ final class ElevenLabsSource: DictationSource {
     /// Dictation* can re-read it through whichever engine is live by then. That
     /// recovery path already existed, already has a menu row, and already knows
     /// how long to hold the file; what it did not have was a way to be reached
-    /// by something other than Victor's own cancel.
+    /// by something other than Carlos's own cancel.
     /// The caption ends with the microphone: the words after this point are the
     /// batch transcript's to say.
     private func closeStream() {
@@ -835,7 +835,7 @@ final class ElevenLabsSource: DictationSource {
     }
 
     /// **Q8 on every failure, not only the empty answer** (2026-09-27, batch 7).
-    /// Victor's rule is *local fallback only with real speech*, and it is about
+    /// Carlos's rule is *local fallback only with real speech*, and it is about
     /// the local model, not about why Scribe did not answer: a 401 (the quota
     /// ran out on 27 Sep), a 429, a 5xx, a timeout or a dead network on a take
     /// of room tone would hand the same near-silence to Whisper, which invents
@@ -1074,7 +1074,7 @@ final class ElevenLabsSource: DictationSource {
                 case "transport": settle(nil, nil, URLError(.notConnectedToInternet))
                 case "unreadable": settle("<html>not json</html>".data(using: .utf8),
                                           HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil), nil)
-                case "empty": settle(#"{"text":"","language_code":"ro","language_probability":0.9,"words":[]}"#.data(using: .utf8),
+                case "empty": settle(#"{"text":"","language_code":"pt","language_probability":0.9,"words":[]}"#.data(using: .utf8),
                                      HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil), nil)
                 default: settle(#"{"detail":{"message":"injected by /test/eleven"}}"#.data(using: .utf8),
                                 HTTPURLResponse(url: url, statusCode: f.code ?? 500, httpVersion: nil, headerFields: nil), nil)

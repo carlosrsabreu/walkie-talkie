@@ -3,7 +3,7 @@ import ImageIO
 
 /// **The outbox, read back as a page.**
 ///
-/// `outbox.jsonl` is the record of everything Victor has dictated, and until now
+/// `outbox.jsonl` is the record of everything Carlos has dictated, and until now
 /// the only way to read it was `tail`ing a file of one-line JSON blobs with
 /// absolute paths to retina JPGs in them — i.e. a format written for the agent
 /// watching the queue, not for the person who filled it. **Prompt Log** renders
@@ -176,7 +176,7 @@ enum MessageLog {
 
     // MARK: - Local time
 
-    /// **The page is in Victor's own time zone, and the file is not.** `ts` is
+    /// **The page is in Carlos's own time zone, and the file is not.** `ts` is
     /// UTC, which is right for the queue and useless for the only question ever
     /// asked of this page — *when did I say that?* Three hours off in summer is
     /// enough to make yesterday evening look like today.

@@ -4,7 +4,7 @@
 **It is a daemon and not a script because of one measurement**: importing
 `mlx_whisper` costs 7.4s and the first transcription pays another 2.8s to load
 the weights, while a second one takes 1.3s. Shelling out per dictation would put
-ten seconds between Victor finishing a sentence and the agent seeing it — so the
+ten seconds between Carlos finishing a sentence and the agent seeing it — so the
 process starts once, warms up once, and then answers in about a tenth of the
 audio's length.
 
@@ -34,7 +34,7 @@ without it the first tqdm bar corrupts the stream and the relay sees garbage.
 
 Three decode settings here were measured rather than guessed — the language
 pin, the vocabulary prompt and `condition_on_previous_text`. See
-`evals/short-clip-lid.md` for the first two (803 of Victor's own clips, four
+`evals/short-clip-lid.md` for the first two (803 of Carlos's own clips, four
 configs, 3212 decodes).
 
 `condition_on_previous_text=False` is the oldest of them. Left at its default (True), 3 of 20
@@ -56,7 +56,7 @@ import time
 
 MODEL = os.environ.get("RELAY_WHISPER_MODEL", "mlx-community/whisper-large-v3-turbo")
 
-# Victor speaks these two and no others. Whisper picks a language off its 30s
+# Carlos speaks these two and no others. Whisper picks a language off its 30s
 # window *before* it decodes a word, and with three seconds of speech and
 # twenty-seven of padding in that window the pick is a guess — a guess that does
 # not produce a wrong word but a fluent sentence in a language nobody spoke.
@@ -96,26 +96,26 @@ VOCABULARY = os.environ.get("RELAY_WHISPER_VOCABULARY", (
 # **The prompt is chosen by the language, because the two languages fail
 # differently.** Mining the substitutions of 129 clips decoded with no prompt at
 # all, the top English errors are the terms above (`claude` -> `cloud`, `md` ->
-# `cloudmd`); the top *Romanian* errors are not vocabulary at all, they are
+# `cloudmd`); the top *Portuguese* errors are not vocabulary at all, they are
 # **diacritics** — `să` -> `sa` (10), `în` -> `in` (6), `și` -> `si` (4),
-# `compară` -> `compara` — the model writing Victor's language flat. A glossary
+# `compară` -> `compara` — the model writing Carlos's language flat. A glossary
 # of English product names buys nothing against that, and the measurement says
 # so: on Romanian clips the list above moves WER 23.8% -> 24.1%, i.e. nowhere.
 #
 # What does move it is decoder context that is *itself* written in diacritics.
-# Measured on 548 held-out clips (never searched on), routing Romanian to the
+# Measured on 548 held-out clips (never searched on), routing Portuguese to the
 # list below and leaving English on the list above:
 #
 #     overall   15.9% -> 15.2%   (bootstrap 2000x: -0.69, 95% CI [-1.27, -0.19],
 #                                 better in 100% of resamples)
-#     Romanian  22.6% -> 21.2%
+#     Portuguese  22.6% -> 21.2%
 #     English    8.7% ->  8.7%   (unchanged by construction)
 #     repetition loops  7 -> 5
 #
-# **Routing is what makes it safe.** The same Romanian prompt applied to *every*
-# clip is a disaster — 18 loops in 129 against 2, because Romanian context over
-# English audio decodes into Romanian-shaped noise and runs away (`Chau coă coă
-# coă…`). Nearly all of those loops are on non-Romanian clips, which routing
+# **Routing is what makes it safe.** The same Portuguese prompt applied to *every*
+# clip is a disaster — 18 loops in 129 against 2, because Portuguese context over
+# English audio decodes into Portuguese-shaped noise and runs away (`Chau coă coă
+# coă…`). Nearly all of those loops are on non-Portuguese clips, which routing
 # never shows it. The LID pass already knows the answer before decoding starts;
 # this only stops throwing it away.
 #
@@ -125,8 +125,8 @@ VOCABULARY = os.environ.get("RELAY_WHISPER_VOCABULARY", (
 # split, never worse on English, and costs fewer loops, not more.
 # **It carries the English terms too, and that is not redundancy.** The first
 # version of this list was Romanian only, and WER liked it — but term recall
-# caught what WER could not see: he speaks Romanian *with English terms in it*,
-# and a Romanian-only prompt stops priming them. On the same held-out clips,
+# caught what WER could not see: he speaks Portuguese *with English terms in it*,
+# and a Portuguese-only prompt stops priming them. On the same held-out clips,
 # `backend` fell 0.88 -> 0.50 and `claude` 0.88 -> 0.75 while the diacritics rose.
 # Adding the technical terms back costs nothing (45 of the 224 tokens were used)
 # and buys them back above where they started:
@@ -411,7 +411,7 @@ def _install_ladder():
 # **What still loops is cut out of the words** (2026-10-04): a run of four or
 # more copies of the same stretch (1–40 characters, at least one letter in it)
 # keeps its first copy. "AM AM AM…" ×669 → "AM"; "们"×223 → "们". Four, because
-# Victor does say "nu, nu, nu" and "de exemplu, de exemplu". Done on each looped
+# Carlos does say "nu, nu, nu" and "de exemplu, de exemplu". Done on each looped
 # segment's words, so the timed words and the text still join back into each other.
 _REPEAT = re.compile(r"([^\n]{1,40}?)\1{3,}")
 _LETTER = re.compile(r"[^\W\d_]")
@@ -604,7 +604,7 @@ def coverage(res):
     }
 
 
-# Warm up on a second of silence so the weights are resident before Victor's
+# Warm up on a second of silence so the weights are resident before Carlos's
 # first sentence, rather than his first sentence paying for them. Same reason
 # victor-mac warms up before its GUI starts.
 #

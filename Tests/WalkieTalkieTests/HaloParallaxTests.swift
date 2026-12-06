@@ -2,7 +2,7 @@ import XCTest
 @testable import WalkieTalkie
 
 /// The bound effect rides at half the pointer's travel (2026-11-05): the middle
-/// of the screen stays the middle, and its centre never leaves the box Victor
+/// of the screen stays the middle, and its centre never leaves the box Carlos
 /// drew on a 1920×1080 frame (396,274 → 1553,909).
 final class HaloParallaxTests: XCTestCase {
 

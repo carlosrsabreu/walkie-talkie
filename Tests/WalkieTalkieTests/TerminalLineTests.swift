@@ -68,7 +68,7 @@ final class TerminalLineTests: XCTestCase {
 
     // 2026-09-29 15:19: a long envelope collapsed in the box is still unsent.
     func testACollapsedPasteInTheBoxIsStillInPrompt() {
-        let sent = "[📸0 auto]\nI still don't see the change here\n\n[Dictated in RO or EN]"
+        let sent = "[📸0 auto]\nI still don't see the change here\n\n[Dictated in PT or EN]"
         let tail = "⏺ done\n────\n❯ [Pasted text #1 +6 lines]\n────\n  Opus 5.5 · auto mode on"
         XCTAssertTrue(TerminalBinding.stillInPrompt(tail: tail, sent: sent))
         XCTAssertFalse(TerminalBinding.submitted(tail: tail, sent: sent))

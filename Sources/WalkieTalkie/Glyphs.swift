@@ -17,7 +17,7 @@ import AppKit
 /// Chrome's icon as an `NSImageView` rather than inline. So a glyph in one of
 /// these rows is an image in a box of its own, and these are that image.
 ///
-/// Both are traced from references Victor supplied, by their proportions rather
+/// Both are traced from references Carlos supplied, by their proportions rather
 /// than by eye, so they can be re-derived if the size changes.
 enum Glyphs {
 
@@ -267,7 +267,7 @@ extension Glyphs {
     /// that one*, which is now a gesture the app has. A drawing can: two buttons
     /// red at once is the same picture with one more region filled.
     ///
-    /// **Traced from the wireframe Victor supplied**, not drawn by eye. The
+    /// **Traced from the wireframe Carlos supplied**, not drawn by eye. The
     /// outline below is 33 rows sampled off that PNG by a one-off program —
     /// left and right edge per row, normalised — which is why the silhouette is
     /// the real **Logitech Signature M650 L** on his desk
@@ -656,7 +656,7 @@ extension Glyphs {
     /// **The three-quarter is the only projection where all five are at once**,
     /// and it is the angle Logitech themselves shoot the product at: this is
     /// traced from their `m650-graphite-large-3qtr-front-angle` gallery render
-    /// (3000×2592, transparent), which Victor picked out of the candidates.
+    /// (3000×2592, transparent), which Carlos picked out of the candidates.
     ///
     /// **The silhouette is machine-exact.** The render has a real alpha channel,
     /// so the outline is not sampled off ink the way the other two were — it is
@@ -936,7 +936,7 @@ extension Glyphs {
     /// existing `ch.isASCII` test in `applyEngineText` already routes them to a
     /// picture.
     enum Engine: Character, CaseIterable {
-        /// **ElevenLabs** — the two bars of its wordmark, in a ring. Victor
+        /// **ElevenLabs** — the two bars of its wordmark, in a ring. Carlos
         /// described it as *"acel semn cu o pauză într-o bulină"*, which is the
         /// mark as it is worn on their icon rather than the bare `11`; the ring
         /// also keeps it from reading as a second slash beside the one in front
@@ -951,7 +951,7 @@ extension Glyphs {
         case mac = "\u{E013}"
     }
 
-    /// **The small `v` after the local model's mark: the weights are Victor's
+    /// **The small `v` after the local model's mark: the weights are Carlos's
     /// LoRA** (2026-10-04) — **a subscript** (*"pune V-ul acela ca indice"*;
     /// it was the raised `ᵛ` for an hour). Small and lowered in the font itself;
     /// the chip draws it as a letter of the row, not a picture, filling with

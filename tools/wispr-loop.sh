@@ -32,7 +32,7 @@
 # has the Accessibility grant, this script has none and needs none.
 #
 # There is no `--speaker`. Playing the clip out loud is `wispr-test.sh`'s way
-# round a pinned microphone and it makes a noise in Victor's room; a harness that
+# round a pinned microphone and it makes a noise in Carlos's room; a harness that
 # is meant to run unattended must not.
 #
 # Exit: 0 every assertion passed · 1 an assertion failed · 2 a precondition
@@ -93,7 +93,7 @@ while [ $# -gt 0 ]; do
     # there": poll instead of failing, so this can be started and left.
     --wait-routes) case "${2:-}" in ''|*[!0-9]*) WAIT_ROUTES=600; shift ;; *) WAIT_ROUTES="$2"; shift 2 ;; esac ;;
     --speaker)
-      say "✗ there is no --speaker here. It plays Victor's own voice out loud on his"
+      say "✗ there is no --speaker here. It plays Carlos's own voice out loud on his"
       say "  machine, which an unattended harness must never do. Use tools/wispr-test.sh"
       say "  if the microphone cannot be put on Auto-detect."
       exit 2 ;;

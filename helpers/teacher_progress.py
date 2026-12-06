@@ -3,7 +3,7 @@
 
     python3 helpers/teacher_progress.py
 
-Victor asks for this at every pause, stop and restart (2026-09-20), and the number he
+Carlos asks for this at every pause, stop and restart (2026-09-20), and the number he
 asks for is **the share of the corpus's audio LENGTH**, not of its clips. The two say
 very different things and the clip count is the flattering one: the batch takes the
 shortest clip first, so after a night it had 23% of the clips and 7.6% of the hours.

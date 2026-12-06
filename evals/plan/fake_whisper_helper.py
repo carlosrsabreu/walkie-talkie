@@ -304,7 +304,7 @@ LOCK = os.path.join(HOME, "wispr-loop.lock")   # the one runner lock (harness.ta
 
 def harness_alive():
     """**Only while a harness run holds the runner lock** — a `WT_WHISPER_HELPER` line left behind
-    by a crashed run must never put fake words into one of Victor's own sentences.
+    by a crashed run must never put fake words into one of Carlos's own sentences.
     `WT_FAKE_WHISPER_FORCE=1` (the self-test) skips the check."""
     if os.environ.get("WT_FAKE_WHISPER_FORCE") == "1":
         return True

@@ -5,7 +5,7 @@ import CoreImage
 /// Prototype "the screen was just captured, right here" effects — seven
 /// different visual answers to the same brief: converge on the pointer the
 /// way `CaptureFlash.markCursor` already does, but bigger and busier, so
-/// Victor can watch them side by side and pick one. `CaptureEffectDemo`
+/// Carlos can watch them side by side and pick one. `CaptureEffectDemo`
 /// below is a standalone tryout harness triggered by an env var, for
 /// playing all of them (or a chosen one) back to back outside of any real
 /// dictation.
@@ -690,7 +690,7 @@ enum CaptureEffectDemo {
     /// exactly the "replay #1, 3 times, 1.5x slower" kind of ask.
     ///
     /// Each rep converges on wherever the mouse **is when that rep fires**,
-    /// not on one point captured before the first — Victor can move the
+    /// not on one point captured before the first — Carlos can move the
     /// pointer between reps and watch each one chase it there.
     static func runOne(_ only: CaptureEffect?, reps: Int, speed: Double) {
         let effects = only.map { [$0] } ?? Array(CaptureEffect.allCases)

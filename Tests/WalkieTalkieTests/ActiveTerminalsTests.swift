@@ -153,7 +153,7 @@ final class ActiveTerminalsTests: XCTestCase {
         XCTAssertTrue(ActiveTerminals.isKamikaze(prompt: "Fix it.\n\n🎙️ · ☁️ · 📸 ×7 · 💀 kamikaze"))
         XCTAssertTrue(ActiveTerminals.isKamikaze(prompt: "Fix it.\n\n🎙️ · ☁️ · 📸📸📸 · 💀"))
         XCTAssertFalse(ActiveTerminals.isKamikaze(prompt: "a kamikaze pilot"))
-        XCTAssertTrue(ActiveTerminals.isKamikaze(prompt: "Fix it.\n\nkamikaze\n\n[Dictated in RO or EN]"))
+        XCTAssertTrue(ActiveTerminals.isKamikaze(prompt: "Fix it.\n\nkamikaze\n\n[Dictated in PT or EN]"))
         XCTAssertTrue(ActiveTerminals.isKamikaze(prompt: "Fix it.\n\n Kamikaze "))
         XCTAssertFalse(ActiveTerminals.isKamikaze(prompt: "E2E test of the kamikaze gesture."))
         XCTAssertFalse(ActiveTerminals.isKamikaze(prompt: "kamikaze it"))

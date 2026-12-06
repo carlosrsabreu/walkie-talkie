@@ -3,7 +3,7 @@
 
     python3 evals/test_teacher_label.py
 
-The labeller presses Wispr's key a thousand times a night on Victor's own paid
+The labeller presses Wispr's key a thousand times a night on Carlos's own paid
 account. The audio is his and the transcripts are his, so nothing here is hiding
 anything — but a run that presses every 2.0 s for six hours is regular in a way
 no person dictating could be, and regularity is the cheapest automation signal
@@ -182,7 +182,7 @@ class Silence(unittest.TestCase):
 
 
 class Language(unittest.TestCase):
-    """Seven of the first 640 labels were in languages Victor does not speak — Czech,
+    """Seven of the first 640 labels were in languages Carlos does not speak — Czech,
     Ukrainian, Russian, Portuguese, French. They are the worst labels in the corpus:
     fluent, the right length, and words he never said, so nothing downstream can tell
     them from good ones. Wispr's own `detectedLanguage` names most of them; the rest
@@ -274,7 +274,7 @@ class ExtraSources(unittest.TestCase):
     Wispr transcribes what the virtual device carries, so with the built-in mic also a
     source the label is what Wispr made of *our clip plus the room*. The WAV stays
     clean, which is exactly what makes it invisible: the audio and its label stop
-    describing each other and nothing downstream can tell. It was live until Victor
+    describing each other and nothing downstream can tell. It was live until Carlos
     noticed it in the Loopback window on 2026-09-20 — no query had found it, and none
     could have.
     """

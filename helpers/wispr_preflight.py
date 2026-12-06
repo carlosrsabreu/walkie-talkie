@@ -10,7 +10,7 @@ Every check answers in **words** and never silently. The failure this exists to
 prevent is the quiet one: a WAV played into a device nobody is recording, Wispr
 hearing the room instead, and a run that reports "no transcript" when the truth
 is "one setting in an app we do not control is on the wrong value". Each row
-says which of those it is, and a fatal row says what Victor has to do about it.
+says which of those it is, and a fatal row says what Carlos has to do about it.
 
     python3 helpers/wispr_preflight.py                 # the rows, as text
     python3 helpers/wispr_preflight.py --json          # the same, machine-readable
@@ -247,7 +247,7 @@ def wispr_microphone() -> tuple[str, str]:
 
     So Wispr's microphone has to be **pinned to the Loopback device in Wispr's
     own UI** — which is what `docs/teacher-loopback.md` said from the start. Only
-    Victor can do it, and nothing here may write that file.
+    Carlos can do it, and nothing here may write that file.
 
     Wispr's microphone lives in `prefs.user.overrideAudioDeviceId` as a Chromium
     `MediaDeviceInfo.deviceId` — a per-origin salted hash that cannot be computed
@@ -414,14 +414,14 @@ def checks(device_name: str | None = None, speaker: bool = False,
         # digital pass-through can do; that is a room.
         rows.append(Row(False, "Wispr microphone is Auto-detect, which means the built-in mic",
                         fatal=True, key="mic",
-                        remedy="Victor: Wispr → Settings → Microphone → 🎓 TO Wispr.\n"
+                        remedy="Carlos: Wispr → Settings → Microphone → 🎓 TO Wispr.\n"
                                "Auto-detect does NOT follow the system default input — measured\n"
                                "2026-09-13, six runs out of six: RMS 1714 played, 59 stored, 0%\n"
                                "voiced. The WAV is never heard."))
     else:
         rows.append(Row(False, "Wispr microphone is %r, not %s" % (mic_name, wanted or "the Loopback device"),
                         fatal=True, key="mic",
-                        remedy="Victor: Wispr → Settings → Microphone → 🎓 TO Wispr.\n"
+                        remedy="Carlos: Wispr → Settings → Microphone → 🎓 TO Wispr.\n"
                                "That device's sources are the physical MacBook Pro Microphone AND\n"
                                "Pass-Thru, so his own dictation is unaffected and the rig plays into the\n"
                                "same device. Nothing here may edit Wispr's config.json — the id is a\n"
@@ -484,7 +484,7 @@ def checks(device_name: str | None = None, speaker: bool = False,
     if need_idle:
         up = get(port, "/up") or {}
         idle = not (up.get("listening") or up.get("dictating"))
-        rows.append(Row(idle, "no dictation in flight" if idle else "a dictation is already listening — Victor may be talking",
+        rows.append(Row(idle, "no dictation in flight" if idle else "a dictation is already listening — Carlos may be talking",
                         fatal=True, key="idle",
                         remedy="Refusing to post gestures into somebody else's sentence. Wait and run again."))
 

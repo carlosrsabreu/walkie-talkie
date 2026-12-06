@@ -22,7 +22,7 @@ The rule is `area-crop.md`'s, and it has been paid for four times:
    document*, *undo* and four edits.
 
 Each time the symptom was something else failing, never the poster, and each time
-it self-healed on Victor's next real keystroke — which is why nobody reported it
+it self-healed on Carlos's next real keystroke — which is why nobody reported it
 and why it had to be rediscovered. So it is a test rather than a paragraph.
 
 **The rule this enforces**, stated so a reader can argue with it: *a function that

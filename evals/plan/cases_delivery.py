@@ -409,7 +409,7 @@ def td12():
     reads it again once the process is gone — this case does what the script does (the file after the
     exit, the pre-SIGTERM read only as the fallback)."""
     if not os.environ.get("WT_ALLOW_RELAUNCH"):
-        return "SKIP", "quits and relaunches the app — set WT_ALLOW_RELAUNCH=1 with Victor idle"
+        return "SKIP", "quits and relaunches the app — set WT_ALLOW_RELAUNCH=1 with Carlos idle"
     # The SIGTERM below is this case's own (it tests the deferred quit), so it
     # cannot go through relay-restart.sh — but it goes through its gate (2026-09-28):
     # never over a dictation on any engine, never within 5 s of his last key.

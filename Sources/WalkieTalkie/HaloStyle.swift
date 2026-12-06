@@ -125,7 +125,7 @@ enum HaloStyle: String, CaseIterable {
     /// asta?"*): fluidul lui Pavel intreg, cu bloom si sunrays, la valorile
     /// panoului lor de butoane (`pmh_set_canvas` mod 5).
     case ink
-    /// **Smoke** — cssscript's *Interactive Smoke/Fluid Motion* (Victor,
+    /// **Smoke** — cssscript's *Interactive Smoke/Fluid Motion* (Carlos,
     /// 2026-09-23: *"adauga si asta … cu param cat mai apropiati"*): solverul lui
     /// Pavel din 2017, la parametrii paginii lor (`pmh_set_canvas` mod 6).
     case smoke
@@ -139,7 +139,7 @@ enum HaloStyle: String, CaseIterable {
     /// indiferent unde este mouse-ul … pe tot ecranul"*).
     var isAnchored: Bool { preset?.anchored == true || self == .questionMark }
 
-    /// The menu row's wording — Victor's short names.
+    /// The menu row's wording — Carlos's short names.
     var title: String {
         switch self {
         case .lightning:      return "Lightning ring"
@@ -173,7 +173,7 @@ enum HaloStyle: String, CaseIterable {
         }
     }
 
-    /// Victor's review mark, as the page carries it in the effect's name
+    /// Carlos's review mark, as the page carries it in the effect's name
     /// (`★` likes a lot, `•` has potential). A `−` is never here, because a
     /// `−` effect is not offered.
     var mark: String {
@@ -262,7 +262,7 @@ enum HaloStyle: String, CaseIterable {
         /// **This preset is drawn by butterchurn whichever engine is picked.**
         /// Not a preference and not a fallback: a preset whose *look* depends on
         /// how the engine reads the spectrum, where the two engines disagree and
-        /// the web one is the picture Victor approved. It lives here, beside the
+        /// the web one is the picture Carlos approved. It lives here, beside the
         /// preset's other knobs, because the alternative — a preset number
         /// compared by hand at each of the two places that decide — is a fact
         /// kept in two heads. `CaretHalo.engineHost` and `isAvailable` both read
@@ -510,7 +510,7 @@ enum HaloStyle: String, CaseIterable {
                                          burstWarmup: ProcessInfo.processInfo.environment["WT_REWIND_BURST"] != "0")
         // **Cauldron needs `gain: 6` to be seen at all** (2026-09-21). It came
         // out of the catalogue at the default 1 and nobody had worn it for a
-        // whole dictation until it became Wispr's dress; Victor's report was
+        // whole dictation until it became Wispr's dress; Carlos's report was
         // *"nu vad nici o animatie"*, and a capture of the real panel
         // (`WT_HALO_DEMO`, the only path that is screenshottable) showed why —
         // at 1 it is a smudge a shade off the terminal behind it, at 3 still
@@ -550,7 +550,7 @@ enum HaloStyle: String, CaseIterable {
         case .milkdrop85:  return Preset(number: 85, name: "Zylot - Star Ornament", scale: 0.69,
                                          fade: true, fadeAtEdge: true, fadeFloor: 0)
         // **Sparks' size is a chain of factors, each one applied to what was
-        // drawn at the time** — never to the page's `FORMULAS` 0.75 (Victor,
+        // drawn at the time** — never to the page's `FORMULAS` 0.75 (Carlos,
         // 2026-09-20/21):
         //   0.75 ×0.7 ×0.7 → 0.3675  two *"mai mic cu treizeci la sută"*, asked
         //                            while the destinations were still moving

@@ -13,7 +13,7 @@ relay's "microphone", `/test/mic`) → the bridge into From Walkie (Wispr's) →
 `press_s` via `/test/area` (reserves the picture, speaks the marker) → the stop gesture → the
 envelope in the bound tab (`cat >> /tmp/dry-out.txt`). Prints one JSON line: the envelope, Wispr's
 row (asr and formatted), and the relay's 📣 / 🔀 lines for this run. Not an eval — a few runs to see
-the idea hold before Victor tries it live.
+the idea hold before Carlos tries it live.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # Walkie Talkie — rules
 
-A macOS overlay that relays Victor's dictation into a bound terminal, a Claude Code session it
+A macOS overlay that relays Carlos's dictation into a bound terminal, a Claude Code session it
 spawns, or the caret. Recognisers: **ElevenLabs Scribe** (default since 2026-09-19), a local
 Whisper, and **Wispr Flow behind a firewall** (since 2026-09-22 evening: `HotkeyTap` drops its ⌘V,
 the words come from its `History` row, the relay delivers them). `README.md` says how it works.
@@ -83,7 +83,7 @@ and `GestureGuide.swift`. Hidden rows count too.
   too"*): `deliverCaretPrompt` builds both lengths and sends the short one when the tty under the
   caret (Terminal's front tab, VS Code's focused terminal) passes `known(onTTY:minimum:)`.
 - **A new instruction for agents goes into `AgentRules.text`, never as a new per-message clause.**
-- **v2 (same day): `[dictated 💻 · 🎤]` replaces `[Transcribed in RO or EN by …]` and a plain frame
+- **v2 (same day): `[dictated 💻 · 🎤]` replaces `[Transcribed in PT or EN by …]` and a plain frame
   gets no `[📸n = …]` row** — both only in the short envelope; the long one is unchanged. After any
   change, re-run `evals/agent-rules/run.py`.
 - **v3 (2026-11-13): an area is its token alone, a film one short row** — the rules say what

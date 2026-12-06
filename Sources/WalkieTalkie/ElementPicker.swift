@@ -243,7 +243,7 @@ final class ElementPicker {
     /// Wispr Flow's own `fn ⌃ Space` through `HotkeyTap.postWisprHandsFree`, the
     /// same call the forward button makes. Unlike `/test/wispr` this does not
     /// fake anything: a real Wispr dictation starts, and the relay learns about
-    /// it exactly as it learns about one Victor started himself.
+    /// it exactly as it learns about one Carlos started himself.
     ///
     /// **Only useful from the installed build.** A `.build/debug` binary has no
     /// Accessibility grant of its own, so `CGEventPost` does nothing and does it
@@ -373,7 +373,7 @@ final class ElementPicker {
 
     /// `POST /test/gesture` `{"name": "forward-left"}` — post the ⌃⌥⌘F-key chord
     /// Logi Options+ makes for one mouse gesture, so the gesture branch of
-    /// `HotkeyTap` runs exactly as it does for Victor's hand.
+    /// `HotkeyTap` runs exactly as it does for Carlos's hand.
     ///
     /// It is the missing half of the harness: `/test/wispr-handsfree` posts the
     /// chord that starts a *dictation*, and every other route enters below the

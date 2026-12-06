@@ -42,7 +42,7 @@ QUESTION = ('[If I asked you a question, also run: walkie-reply "<the answer in 
             '[--image <path> when a small picture says it better]. Only to answer me — never to ask me '
             'something, never to report work done.]')
 DICT = ('[If you are 100% sure a term I said came out misheard (a name, a tool, a technical word — not a '
-        'Romanian ending), also run: walkie-dict add "<right spelling>" --heard "<as transcribed>". '
+        'Portuguese ending), also run: walkie-dict add "<right spelling>" --heard "<as transcribed>". '
         'Silently, no need to tell me.]')
 
 # reply: walkie-reply must (True) / must not (False) be run. dict: the right spelling
@@ -90,7 +90,7 @@ def envelope(case, long, harness=""):
         if harness.startswith("copilot") and "?" in case["words"]:
             lines.append(NUDGE)
         return "[📸0 auto]\n" + case["words"] + "\n\n" + "\n".join(lines)
-    lines = ["[Transcribed in RO or EN by 💻 Local Whisper Turbo LoRA · 🎤]"]
+    lines = ["[Transcribed in PT or EN by 💻 Local Whisper Turbo LoRA · 🎤]"]
     if "?" in case["words"]:
         lines.append(QUESTION)
     lines.append(DICT)

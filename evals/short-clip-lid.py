@@ -5,8 +5,8 @@
 `helpers/whisper_helper.py` lets the model pick a language off its 30-second
 window *before* it decodes a word; with two seconds of speech and twenty-eight
 of padding in that window, the pick is a guess, and a wrong pick is not a wrong
-word — it is a fluent sentence in a language Victor does not speak. `Teşekkürler.`
-for a Romanian sentence. 12% of clips at 2–3s, 0% past five seconds. The note
+word — it is a fluent sentence in a language Carlos does not speak. `Teşekkürler.`
+for a Portuguese sentence. 12% of clips at 2–3s, 0% past five seconds. The note
 ends by naming the lever and saying it has not been pulled: *"restricting
 language ID to {ro, en} would have caught every case counted above"*. This is
 the measurement that says whether that is true, and what it costs elsewhere.
@@ -28,11 +28,11 @@ back on would be measuring that instead.
 
 **The reference is Wispr Flow's transcript, not ground truth.** The 803 rows this
 runs over are the ones carrying an `asr` field, and `text` is what Wispr made of
-the WAV — the transcript Victor considers the better one. So every number here is
+the WAV — the transcript Carlos considers the better one. So every number here is
 a *disagreement* rate, the same caveat the 442-clip table in `CLAUDE.md` carries —
 and `--suspect` prints the rows where Wispr is the one that is wrong, because
 those move an aggregate silently. `retina` → `Rentea` is the one to look at first:
-Wispr has Victor's surname in a personal dictionary and writes it over a word that
+Wispr has Carlos's surname in a personal dictionary and writes it over a word that
 sounds like it, and the local model, which has never heard of him, gets it right
 and is scored wrong for it.
 
@@ -90,7 +90,7 @@ RESULTS = os.path.join(WORK, "short-clip-lid.jsonl")
 CORPUS = os.path.expanduser("~/.walkie-talkie/voice-corpus")
 MODEL = os.environ.get("RELAY_WHISPER_MODEL", "mlx-community/whisper-large-v3-turbo")
 
-# The two languages Victor speaks. Everything else in the model's 99 is a way to
+# The two languages Carlos speaks. Everything else in the model's 99 is a way to
 # be fluently wrong.
 SPOKEN = ("ro", "en")
 
@@ -114,7 +114,7 @@ SPOKEN = ("ro", "en")
 # on the evidence**: `Devoxx` (n=0 — he does not say it into this microphone),
 # `repo` (n=1), `VS Code` (n=2). The cap that
 # decides the length is not Whisper's 224 tokens, which this is nowhere near
-# (65 under the `ro` tokenizer), but that a long prompt is itself a source of
+# (65 under the `pt` tokenizer), but that a long prompt is itself a source of
 # hallucination.
 #
 # **It only ever reaches the first window.** `transcribe` seeds `all_tokens`
@@ -161,7 +161,7 @@ def normalise(text):
     """
     text = unicodedata.normalize("NFD", text.lower())
     text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    # Romanian comma-below survives NFD on some fonts; fold it by hand.
+    # Portuguese comma-below survives NFD on some fonts; fold it by hand.
     text = text.replace("ș", "s").replace("ț", "t").replace("ş", "s").replace("ţ", "t")
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
@@ -522,7 +522,7 @@ def main_report(args):
 
 
 def main_fixed(args):
-    """Clips config A decoded into a language Victor does not speak, and what B did.
+    """Clips config A decoded into a language Carlos does not speak, and what B did.
 
     This is the evidence the report is built from. An aggregate that moves 4% is
     a claim; `Teşekkürler.` becoming the sentence he actually said is the proof.
@@ -548,7 +548,7 @@ def main_suspect(args):
 
     `CLAUDE.md` is explicit that the line beside a recording is not ground truth,
     and Wispr Flow has its own failure mode: a personal dictionary that writes
-    Victor's surname over words that sound like it. `retina screen` comes back
+    Carlos's surname over words that sound like it. `retina screen` comes back
     from Wispr as `Rentea screen` and the local model, which has never heard of
     him, gets it right — and is scored wrong for it. A handful of these do not
     move an 803-row aggregate, but they are the reason a 3-point difference is

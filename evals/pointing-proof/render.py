@@ -3,7 +3,7 @@
 **same** wheel drag — with nothing highlighted on the page.
 
 The question this harness asks is the one the selection eval could not: when
-Victor selects no text and only drags the wheel around a sentence, is the
+Carlos selects no text and only drags the wheel around a sentence, is the
 region he framed recoverable from what actually travels?
 
 What actually travels, since 2026-09-14 (`ScreenCapture.grabArea`), is **not a
@@ -21,7 +21,7 @@ frame's pixels*. So the three conditions are:
 
 The page is rendered by headless Chrome at 1728×1117 CSS px with a device scale
 factor of 2, which is exactly the geometry of the display the capture eval ran
-on (3456×2234). No frame of Victor's screen is involved, so everything here can
+on (3456×2234). No frame of Carlos's screen is involved, so everything here can
 live in a public repo.
 """
 import json, pathlib, re, subprocess, sys

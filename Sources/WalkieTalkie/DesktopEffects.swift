@@ -3,7 +3,7 @@ import Foundation
 /// **Hold Victor Mac' desktop effects still while a crop is being drawn.**
 ///
 /// The wheel-held crop is the one capture in this rig that takes *seconds*
-/// rather than a millisecond: Victor frames the box while still talking, and the
+/// rather than a millisecond: Carlos frames the box while still talking, and the
 /// room keeps tapping ☕ reactions at him the whole time. Whatever is floating
 /// over the desktop when he lets go lands in the picture. Every other capture
 /// here is instantaneous and needs none of this.
@@ -39,7 +39,7 @@ enum DesktopEffects {
         URLSession.shared.dataTask(with: req) { _, _, error in
             if let error = error {
                 // "The effects app is not running" is the normal state on any Mac
-                // but Victor's, and a crop that still worked has nothing to
+                // but Carlos's, and a crop that still worked has nothing to
                 // report — so this is the log, not the overlay.
                 Log.info("🎆 \(path) unanswered: \(error.localizedDescription)")
             }

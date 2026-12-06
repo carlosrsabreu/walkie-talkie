@@ -40,7 +40,7 @@ import ObjCTry
 /// `🎓 TO Wispr`**, leaving Pass-Thru alone — otherwise his voice reaches Wispr
 /// twice, once live and once through here a fraction of a second later, which is
 /// worse than anything this fixes. That is a change in Loopback's own window and
-/// **only Victor can make it**: Loopback ships no `.sdef` and no
+/// **only Carlos can make it**: Loopback ships no `.sdef` and no
 /// `NSAppleScriptEnabled`, so nothing here can read or set it.
 ///
 /// Hence `WT_BRIDGE=1` — until From Walkie, below.

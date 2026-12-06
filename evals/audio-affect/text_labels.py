@@ -1,10 +1,10 @@
 """A weak, independent witness for *tense*: does the speaker's TEXT read annoyed? Haiku over the transcripts,
-in batches. It is never a feature — Victor's rule stands, no tag from the words — only a way to ask whether
+in batches. It is never a feature — Carlos's rule stands, no tag from the words — only a way to ask whether
 the audio rises on clips that are annoyed for reasons the audio did not see."""
 import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from common import *
-P = """Below are numbered voice dictations by one person (a developer) to a coding agent, Romanian or English.
+P = """Below are numbered voice dictations by one person (a developer) to a coding agent, Portuguese or English.
 Score each for how annoyed, frustrated or angry the WRITER sounds at the agent or the situation, from the words only:
 0 = neutral or friendly, 1 = mildly impatient, 2 = clearly frustrated, 3 = angry.
 Plain technical problem reports ("this fails", "nu merge") are 0 unless the wording itself is irritated.

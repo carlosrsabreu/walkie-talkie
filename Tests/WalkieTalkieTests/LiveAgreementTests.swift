@@ -31,9 +31,9 @@ final class LiveAgreementTests: XCTestCase {
 
     func testASegmentEndingNearTheVoiceIsNotSettled() {
         var g = LiveAgreement()
-        _ = g.absorb([seg(" Unu.", 0, 2.5), seg(" Doi", 2.6, 3)], speechSeconds: 3.0)
+        _ = g.absorb([seg(" Um.", 0, 2.5), seg(" Dois", 2.6, 3)], speechSeconds: 3.0)
         // agreed, but it ends 0.5 s before the voice stopped — under `settle`
-        XCTAssertEqual(g.absorb([seg(" Unu.", 0, 2.5), seg(" Doi", 2.6, 3)], speechSeconds: 3.0), 0)
+        XCTAssertEqual(g.absorb([seg(" Um.", 0, 2.5), seg(" Dois", 2.6, 3)], speechSeconds: 3.0), 0)
     }
 
     func testDisagreementStopsAtTheFirstChange() {
@@ -53,10 +53,10 @@ final class LiveAgreementTests: XCTestCase {
 
     func testAnOverflowKeepsOnlyWhatEndsBeforeTheKeptTail() {
         var g = LiveAgreement()
-        _ = g.absorb([seg(" Unu", 0, 6), seg(" doi", 6, 12), seg(" trei", 12, 28)], speechSeconds: 28.5)
+        _ = g.absorb([seg(" Um", 0, 6), seg(" dois", 6, 12), seg(" três", 12, 28)], speechSeconds: 28.5)
         XCTAssertEqual(g.commitBefore(8.5), 6)
-        XCTAssertEqual(g.committedText, "Unu")
-        XCTAssertEqual(g.pending, [seg(" doi", 0, 6), seg(" trei", 6, 22)])
+        XCTAssertEqual(g.committedText, "Um")
+        XCTAssertEqual(g.pending, [seg(" dois", 0, 6), seg(" três", 6, 22)])
     }
 
     func testAnOverflowWithOneLongSegmentKeepsItAndStartsAfresh() {

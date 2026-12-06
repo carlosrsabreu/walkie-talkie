@@ -165,7 +165,7 @@ that are right now in engine top level."*
 | `Autosend` | the same pair — a `checkmark` when on, **nothing** when off | |
 | `Capture: anything copied to clipboard` / `Capture: Text Selection` / `Capture: Screen at Start` (2026-10-15; top level since 2026-12-04, was `Auto-attach ›`) | tick / blank | each a tick (`checkmark` / blank, blank as wide as the ✓), all on by default (`AutoAttach`, `screenshots-and-selection.md`) |
 | `Prompt Log` | 📜 | |
-| `Victor's Walkie Talkie (<build>)` | ℹ️ | | |
+| `Carlos's Walkie Talkie (<build>)` | ℹ️ | | |
 | `Quit` | `power` | | |
 
 - **`Paste last prompt` asks the question `⌘⇧P` used to** (the key is gone since 2026-09-28) — `AppDelegate.pastableDictation`:
@@ -242,7 +242,7 @@ that are right now in engine top level."*
   tint costs the image its template flag and with it the highlight and dark mode.
   → journal: *Every row has an icon, and two alphabets share the column*
 - **`mappin`, not 📍.** 📍 is `ROUND PUSHPIN`, a thumbtack at an angle; `mappin` is the teardrop
-  marker everybody means. Victor raised it by name.
+  marker everybody means. Carlos raised it by name.
   → journal: *Every row has an icon, and two alphabets share the column*
 - **The word `hold` is gone from every chord.** Where a hold has a duration the duration says so
   (`🛞 2s`); elsewhere the chord is unambiguous without it. Legend chords carry no `while

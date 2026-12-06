@@ -31,7 +31,7 @@ import Foundation
 /// ## Everything the microphone hears, whatever the relay then does with it
 ///
 /// Filing a recording is not *acting* on a dictation, so nothing that stops a
-/// delivery stops this: a dictation refused at a shell prompt is still Victor's
+/// delivery stops this: a dictation refused at a shell prompt is still Carlos's
 /// voice with the model's reading of it, which is the only thing this collects,
 /// and the corpus is a file on his own disk rather than something sent anywhere.
 /// It is what kept this running through pause for as long as pause existed.
@@ -162,7 +162,7 @@ final class VoiceCorpus {
 
     // MARK: - Time
 
-    /// The folders and names are **local time**, because they are read by Victor
+    /// The folders and names are **local time**, because they are read by Carlos
     /// against his own day; the manifest's `ts` is ISO 8601 for whoever reads it
     /// with a machine.
     private static let dayFormatter: DateFormatter = {

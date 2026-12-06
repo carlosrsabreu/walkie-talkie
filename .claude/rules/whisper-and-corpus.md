@@ -327,7 +327,7 @@ protocol's `didHearLive` / `didOpenLive` like ElevenLabs + Live.
   rejected 0 of 40 good ones; `no_speech_prob` caught none. The 11 are fluent inventions (`Nu uitați
   să vă abonați la revedere!` for a sentence about an invoice), nearly all under 5 s. → journal: *The recogniser*
 - **A low score warns; it never swallows the dictation.** One reading, nothing to fall back on;
-  silence is the one outcome Victor cannot notice and correct. The warning goes on the panel and
+  silence is the one outcome Carlos cannot notice and correct. The warning goes on the panel and
   into `dictatedHint`. → journal: *The recogniser*
 
 ## Language pin and vocabulary prompt (2026-09-07)
@@ -380,7 +380,7 @@ a disagreement rate, not an error rate. → journal: *What the local model is ac
 | WER | 19.4% | 21.1% | 12.8% |
 
 - **Judge by rare-word recall, not WER.** 86.0 % semantically equivalent, 2.5 % broken, the broken
-  ones almost all under 5 s (13.6 % vs ~1 % longer). Romanian errors are wrong words, not endings
+  ones almost all under 5 s (13.6 % vs ~1 % longer). Portuguese errors are wrong words, not endings
   (content-WER 21.8 %, unchanged). A mangled identifier costs the agent everything, a verb ending
   nothing. Median speed 0.105× realtime. → journal: *What the local model is actually worth, measured*
 
@@ -395,7 +395,7 @@ a disagreement rate, not an error rate. → journal: *What the local model is ac
 - **Voiced seconds, not wall clock, sort the failures.** Median dictation is 38 % voiced (p10
   14 %). The local model's own picks over 803 re-decoded clips, before the language pin:
 
-  | voiced | decoded into a language Victor does not speak |
+  | voiced | decoded into a language Carlos does not speak |
   |---|---|
   | 0–1s | **42%** |
   | 1–2s | **15%** |
@@ -410,7 +410,7 @@ a disagreement rate, not an error rate. → journal: *What the local model is ac
 
 - **Never list the inputs on the main thread** (2026-10-09). `InputDevice.inputs()` is a `coreaudiod` round trip; with the wireless receiver dropping in and out it did not answer for 30 s and froze the app (`hangs/hang-2026-10-09-19-05-11.txt`, under `pushMicMark` ← `dictationBegan`). `pushMicMark` asks off main; the newest ask wins.
 
-Five devices Victor names by their picture — 🎙️ Elgato Wave XLR, 🎤 the DJI receiver, 🏛️ the
+Five devices Carlos names by their picture — 🎙️ Elgato Wave XLR, 🎤 the DJI receiver, 🏛️ the
 room's Stage Speakerphone (2026-09-22), 🎧 Bose, 💻 the built-in — one table (`InputDevice.known`),
 and one resolver every reader shares. **The DJI transmitter over Bluetooth (`tx`, 📡/🎤) had a row
 for one day and went on 2026-09-23** (Victor: *"vom scoate DJI mic mini tx din lista. pastram doar
@@ -451,7 +451,7 @@ never include a bare `dji mic`, which is the transmitter's name (`DJI Mic Mini-B
   pass is the hold − 1 s. Before that it ended exactly as the fall began (*"should get at its end when
   the overlay disappears, (not restart from left)"*, then *"it finishes too late now. When it's done … only
   then … falls out of screen"*; a 2.6 s loop until then, the fall included for one build). A `show` over a
-  tab already up starts a new pass, 0.5 s on. Victor drew
+  tab already up starts a new pass, 0.5 s on. Carlos drew
   it on screen the same morning — a wave as one serpentine line and a short bright segment travelling
   along it (*"following the trajectory of the wavelength itself"*): `WaveGlyph.trajectory` reads the bars
   as that line — up bar 0, a small arc over the gap to bar 1's top, down it, an arc under to bar 2's foot
@@ -488,7 +488,7 @@ never include a bare `dji mic`, which is the transmitter's name (`DJI Mic Mini-B
   a dictation that records nothing because a setting outlived a cable is the exact failure this
   file exists to prevent. → journal: same
 - **`auto` is the default and walks a ladder: 🎙️ XLR ▸ 🎤 DJI ▸ 🏛️ Stage ▸ 🎧 Bose ▸
-  💻 built-in** (Victor,
+  💻 built-in** (Carlos,
   2026-09-19: *"the preference of mic to use is: XLR>DJI>BOSE>MAC … order them like this in menu and
   impl autoselection"*). **This supersedes *the DJI receiver is the microphone whenever it is
   plugged in*** — what that rule could not express is a desk with both the XLR and the receiver on
@@ -503,7 +503,7 @@ never include a bare `dji mic`, which is the transmitter's name (`DJI Mic Mini-B
   room continuously through the same five microphones and shows the same five rows in its own menu;
   `🏛️ Stage` is here only because it was there, and it sits *below* the two lavaliers rather than
   second, where addons used to rank it — a far-field room mic with AGC beats a condenser pointed at
-  one chair in a hall, but the DJI is on his collar wherever he walks, and Victor's stated order
+  one chair in a hall, but the DJI is on his collar wherever he walks, and Carlos's stated order
   wins. Its `MicRosterTests` reads **this file** and fails when the two drift; nothing here reads
   anything of its, which is the direction the rule requires. → journal: *One microphone, two menus*
 - **The system default is the last line of defence, not a rung.** It is consulted only when none of
@@ -558,7 +558,7 @@ never include a bare `dji mic`, which is the transmitter's name (`DJI Mic Mini-B
 ## The voice corpus (`VoiceCorpus.swift`)
 
 `~/.walkie-talkie/voice-corpus/<day>/HH-mm-ss-<ms>.wav` + `.txt`, one line per sample in
-`corpus.jsonl`. It exists so a recogniser can be judged on Victor's own voice later.
+`corpus.jsonl`. It exists so a recogniser can be judged on Carlos's own voice later.
 
 - **Beside the outbox, not in Caches.** A corpus is worthless unless it accumulates; `--home` moves
   it with the outbox. → journal: *The voice corpus: audio kept beside the transcript, forever*
@@ -709,7 +709,7 @@ never include a bare `dji mic`, which is the transmitter's name (`DJI Mic Mini-B
   — see *Do not* below. Two copies of a close sequence whose order matters is
   the drift this repo keeps paying for.
 - **A harness may not leave the relay `listening`.** `startDictation`'s first guard returns on it
-  **silently**, so a stuck flag refuses every 🔼→ Victor makes with no log line and no chip change —
+  **silently**, so a stuck flag refuses every 🔼→ Carlos makes with no log line and no chip change —
   measured 2026-09-20: a `evals/test_envelope.py` run left it set at 10:18 and the gesture was dead
   until a cancel was sent by hand at 10:39. That file cancels on `atexit` now
   (`_put_the_relay_down`), and `MicrophoneAfterACancel` in it is the regression test for the
@@ -729,7 +729,7 @@ gate*.
 - **The discriminator is the source pid**, from the same probe: hardware events
   carry `kCGEventSourceUnixProcessID == 0`, anything posted with `CGEventPost`
   carries the poster's pid and `kCGEventSourceStateID == 0`. The tap ignores
-  **every** event with a pid, not only its own — Wispr's ⌘V is not Victor
+  **every** event with a pid, not only its own — Wispr's ⌘V is not Carlos
   either, and treating it as activity would hold the batch down for ever.
 - **Listen-only, and nothing else** (`kCGEventTapOptionListenOnly`): a bug in a
   watch that runs all night must not be able to swallow one of his keystrokes.
@@ -812,7 +812,7 @@ question, … să faci direct treaba într-un terminal nou"*.
   Whisper heard. **A cancel is not proof of a false wake**: of the first 15, two cancelled ones were
   a clear *"Hey Santa!"* — so the words decide, and the outcome only overrules a bare *santa*
   (silent/cancelled + no *hey santa* → negative; *Santa Claude* in talk used to count as said).
-- **The false wakes at home are Romanian talk in the room** (12 of 15 that evening, 0.66–1.00), a
+- **The false wakes at home are Portuguese talk in the room** (12 of 15 that evening, 0.66–1.00), a
   register none of the held-out sets has — a "0/h" on teaching + dictation does not see it.
 - Switch: `WT_WAKE_WORD` / the menu row `Wake on "Hey, Claude" / "Hey, Santa"` (default on; named so since 2026-12-04, `👂 Wake: …` before). The
   orange microphone dot stays on while it listens.

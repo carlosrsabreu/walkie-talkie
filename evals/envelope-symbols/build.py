@@ -10,7 +10,7 @@ and two of its frames.
 
 Everything is rendered from `page.html` by headless Chrome at 1728×1117 CSS px
 with a device scale factor of 2 — 3456×2234, the geometry of the display the
-capture evals ran on. Nothing of Victor's screen is here, so it can be built
+capture evals ran on. Nothing of Carlos's screen is here, so it can be built
 and thrown away on any machine.
 """
 import pathlib, subprocess, sys

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What does decoding a take in pause-cut chunks cost in words, and what does it save in wait?
 
-The relay is getting a mode where, while Victor still talks, the local model already
+The relay is getting a mode where, while Carlos still talks, the local model already
 decodes finished stretches of the take ("chunks") cut at his pauses, so that at the stop
 only the tail is left. This replays that, offline, over held-out takes > 25 s:
 
@@ -24,7 +24,7 @@ for line in `cut_at`, asked on the relay's 0.5 s tick (`plan`); every number is 
 **The wait after the stop** is simulated on a serial helper: a chunk is handed over when its
 cut is *decided* (at `now`, not at the cut point, which lies in the past) and starts once the
 helper is free; the tail starts at max(end, helper free). Decode times are the ones measured
-here, per chunk, in this one process, at `nice -n 19` on a Mac Victor was using — so they are
+here, per chunk, in this one process, at `nice -n 19` on a Mac Carlos was using — so they are
 a little pessimistic, and equally so for both arms.
 
 Usage (one process, sequential; ~3 h for everything on the large model on a busy Mac):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mail Victor what the corpus has grown into, and how far it still has to go.
+"""Mail Carlos what the corpus has grown into, and how far it still has to go.
 
 Runs daily and almost always decides to do nothing: a report goes out only when
 `REPORT_EVERY_DAYS` have passed since the last one. A fortnightly cadence made of
@@ -16,12 +16,12 @@ and the answer moves as the corpus grows, so it is recomputed every time rather
 than written down once. The tiers in `TIERS` are the received wisdom on
 fine-tuning a Whisper-class recogniser for **one known speaker**, which is a far
 cheaper problem than training a general one: single voice, single pair of
-microphones, a vocabulary that is mostly Romanian software-engineering shop talk.
+microphones, a vocabulary that is mostly Portuguese software-engineering shop talk.
 
 The caveat in `label_quality` is the part that actually matters, and it is why
 the report leads with it rather than burying it. Almost every label in this
 corpus is *Wispr's own transcript*. Training on it is distillation: it can teach
-a smaller local model to imitate Wispr on Victor's voice — genuinely useful, that
+a smaller local model to imitate Wispr on Carlos's voice — genuinely useful, that
 is the offline, free, private recogniser — but it cannot beat Wispr, because a
 student never outgrows a teacher it is only ever shown agreeing with. Going past
 Wispr needs labels Wispr did not write: a deliberate pass of reading and

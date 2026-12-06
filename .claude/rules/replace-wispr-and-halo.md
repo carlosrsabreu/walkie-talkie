@@ -20,7 +20,7 @@ A mode (since 2026-09-02) that turns the relay into a dictation tool for the mac
 no outbox line, no terminal, no prompt panel, no countdown.
 
 **It has no menu row since 2026-09-14.** `Replace WisprFlow` was replaced in the menu by the
-`Engine` picker, on Victor's reading that a checkbox named after another app says *that app: yes or
+`Engine` picker, on Carlos's reading that a checkbox named after another app says *that app: yes or
 no* rather than *which recogniser*. Nothing about the mode changed: the flag, the preference key
 and the forward button are where they were, the flag simply moved from `StatusItem` to
 `AppDelegate.replaceWisprKey`. What it costs is that the mode can now only be turned over through
@@ -75,7 +75,7 @@ The mouse-5 legend went with the row. → `.claude/rules/menu-bar.md`, *The Engi
 | `screenshots during dictation are in: …` (was `[the shots I took: …]` until 2026-09-13) | ✓ | ✓ — identical wording |
 | `[selected: …]` | ✓ | ✓ — identical wording, since 2026-09-09 |
 | the context frame, `[Focused window: …]` | ✓ | — none is taken |
-| `[this text was dictated in RO or EN…]` | ✓ | — |
+| `[this text was dictated in PT or EN…]` | ✓ | — |
 
 - **Paths stay, the language hint goes.** A path or selector is noise he asked for by pressing a
   shutter; the hint is unconditional ceremony, and a stray sentence about mis-hearing pasted into a
@@ -1284,7 +1284,7 @@ when the first level sample arrives, not when the first word is transcribed.
 
 ## The ring is up on Wispr's keystroke, not its microphone (2026-09-12, second pass)
 
-Moving the ring ahead of `startMetering` was not enough — Victor still saw it arrive late. The
+Moving the ring ahead of `startMetering` was not enough — Carlos still saw it arrive late. The
 CoreAudio edge is the *truth* but not the *first* moment: Electron has to wake, raise its overlay
 and open a device before `IsRunningInput` flips.
 
@@ -1351,7 +1351,7 @@ closes. Between the two is the whole transcription — the stretch in which he i
   the same `prefs.user.shortcuts` map as the hands-free chord. A bare Escape is whatever the app
   under the caret does with Escape.
   Built out of `postWisprHandsFree` and sharing everything that makes it correct: the Options+
-  settle, the wait for Victor's own modifiers to come off (a held ⌘ would make this ⌘Escape), the
+  settle, the wait for Carlos's own modifiers to come off (a held ⌘ would make this ⌘Escape), the
   `hidSystemState` source and `backButtonStamp` so this app's own tap lets the keystroke through.
   Nothing of Wispr's is read — the database rule is untouched. → journal: *The ✕ cancels the dictation (2026-09-12)*
 - **The ring comes down on Wispr's own closing edge, not on the cancel.** Nothing guesses at the
@@ -1466,7 +1466,7 @@ closes. Between the two is the whole transcription — the stretch in which he i
   going to run on the CPU, and the hand ports were small, coarse and — for the water — missing the
   scene. **The hand-drawn water (`Lagoon`) is gone for good** (Victor: *"drop those hand-drawn
   meteors — go back to the MilkDrop variant"*); `Water Dream` (MilkDrop 103) is the water.
-- **The names are Victor's** (the page's `name` field): Pulse, Amethyst, Crown, Prism, Eclipse,
+- **The names are Carlos's** (the page's `name` field): Pulse, Amethyst, Crown, Prism, Eclipse,
   Atom, Gemini, Beads; ⚡ • Tunnel, ⚡ Cauldron, ⚡ • Tendrils, ⚡ Snowflake, ⚡ ★ Sparks, ⚡ ★ Water
   Dream. **He does not always use them back**: the Wispr dress came back as *"efectul de mozaic"*
   and Snowflake as *"efectul de stars"* — a dictated ask names what he saw, so read it against the
@@ -1658,7 +1658,7 @@ closes. Between the two is the whole transcription — the stretch in which he i
   screen** — `HaloStyle.Preset.renderScale`, canvas pixels per point, nil = the backing scale,
   **1 for Sparks alone**; `WT_MD_SCALE` overrides, `ProjectMHalo`'s `WT_PM_SCALE` twin. Keep the
   ratio an **exact integer** (1 pt = 2 device px), because a fractional one is the blur of the
-  bullet above. Reach for it only for a preset Victor calls foggy — everything else wants 1:1.
+  bullet above. Reach for it only for a preset Carlos calls foggy — everything else wants 1:1.
 - **Tunnel opens on trails already in flow, its centre fading in** (2026-09-26, Victor: *"în loc
   să văd linia, vreau să văd urmele lungi deja construite"*). A ring raised again on the same
   engine (no style change between — so not after a rewind) opened on a thin continuous circle at
@@ -1681,7 +1681,7 @@ closes. Between the two is the whole transcription — the stretch in which he i
 ## Halo pages: decisions and known limits
 
 - **Decided, not omitted**: a style change rebuilds the web view, **~115 ms** to the first
-  frame of a hand-written effect (measured `+117 ms page ready`). Victor does not feel it and
+  frame of a hand-written effect (measured `+117 ms page ready`). Carlos does not feel it and
   chose the simpler rebuild-per-change over keeping a page alive — do not "fix" it.
 - **Not done, known**: (2) a preset's lag after F9 is the **1.5 s warm-up**
   (`MilkDropHalo.warmup`) + ~0.3 s load — the previous panel stays up meanwhile, so nothing

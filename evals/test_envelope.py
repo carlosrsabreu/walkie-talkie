@@ -17,7 +17,7 @@ whether a highlight filed at the close of a dictation still has a zero to measur
 against. A pure-Python re-implementation of `AppDelegate.selectionsClause` would
 assert that this file agrees with itself.
 
-**It refuses to run while Victor is talking**, and it puts his binding back. The
+**It refuses to run while Carlos is talking**, and it puts his binding back. The
 sentence it delivers goes to a Terminal tab of its own running `cat > /dev/null`
 (`_nowhere()`): the outbox line is written at delivery and the words are typed
 into a foreground that throws them away — a real envelope out of a relay that
@@ -30,7 +30,7 @@ nothing about, and `/test/dictation` enters *below* the recogniser, so nothing o
 either route ever produces the microphone edge that takes the row down. It is
 this file's business to clean up after itself, though — `_put_the_relay_down` at
 the bottom cancels on the way out, because a relay left `listening` refuses every
-gesture Victor makes afterwards, silently. The guard below still asks about the
+gesture Carlos makes afterwards, silently. The guard below still asks about the
 **microphone** — `isRecording`, `settling`, `speculative` — and not about
 `listening`, or one run of this file would lock out the next.
 """
@@ -334,7 +334,7 @@ class FrameList(unittest.TestCase):
         2026-09-30 such a frame kept a full row with `at 0:0N`, and its clock
         stopped the fold. Now the files fold into the template and each frame
         keeps a short row: `[📸1 at 0:04]` (`evals/envelope-wispr/`: 6/6 on
-        every question, both models — measured with the pointer, which Victor
+        every question, both models — measured with the pointer, which Carlos
         had taken out of every token on 2026-10-21).
         """
         # The route resolves `Screenshot one` in the text, so a press may be in
@@ -352,14 +352,14 @@ class FrameList(unittest.TestCase):
     def test_the_hint_names_the_engine_that_transcribed(self):
         """`[Transcribed in RO or EN by <engine>]` (2026-10-12).
 
-        It was `[Dictated in RO or EN]`, the engine cut out for cost on
+        It was `[Dictated in PT or EN]`, the engine cut out for cost on
         2026-09-19 (*"Altfel ma costa rau."*). Victor put it back: *"let's call
-        it transcribed in RO or EN, and then you place the name of the engine
+        it transcribed in PT or EN, and then you place the name of the engine
         that transcribed it"* — the clause rides as hidden context now (the
         `walkie-inbox` mod), so it no longer costs him a line on screen.
         """
-        self.assertRegex(self.line, r"\[Transcribed in RO or EN by [^\]\n]+\]")
-        self.assertNotIn("[Dictated in RO or EN]", self.line)
+        self.assertRegex(self.line, r"\[Transcribed in PT or EN by [^\]\n]+\]")
+        self.assertNotIn("[Dictated in PT or EN]", self.line)
         self.assertNotIn("hallucinate", self.line)
 
 @unittest.skip("spoken markers were retired 2026-09-18 — see the docstring")
@@ -383,7 +383,7 @@ class SelectionMarkers(unittest.TestCase):
 
     The other one is the control: it was filed the same way, its marker was never
     said back by the "recogniser", and it therefore keeps the line under the
-    words that every highlight had before today. Victor's fallback is that
+    words that every highlight had before today. Carlos's fallback is that
     absence, so the test is as much about the second highlight as the first.
 
     `/test/dictation` enters below the recogniser, which is exactly what makes
@@ -825,14 +825,14 @@ class MicrophoneAfterACancel(unittest.TestCase):
     def setUp(self):
         s = _get(BASE, "/test/state")
         if s["isRecording"] or s["settling"] or s["speculative"]:
-            self.skipTest("Victor is talking — not taking the microphone from him")
+            self.skipTest("Carlos is talking — not taking the microphone from him")
         # **A `listening` left by the classes above is cleared here, not waited
         # out.** They open dictations through `/test/dictation/start`, which the
         # recogniser never hears about, so nothing downstream ever takes the flag
         # back down — and this class is precisely the one that cannot start a
         # dictation while it is up. The guard above is what keeps that safe: a
         # microphone that is genuinely recording, settling or speculating belongs
-        # to Victor and this file skips rather than touching it.
+        # to Carlos and this file skips rather than touching it.
         if not self._idle(timeout=2):
             _post(BASE, "/test/cancel")
         self.assertTrue(self._idle(), "the relay would not go idle before the test")
@@ -987,7 +987,7 @@ def _put_the_relay_down():
     and that `./relay-restart.sh` clears it. That was true and it was not
     harmless: `listening` is the first thing `startDictation` guards on, and it
     returns **silently** when it is set — so a relay left in that state refuses
-    every 🔼→ Victor makes, posts the chord, logs nothing, and looks broken with
+    every 🔼→ Carlos makes, posts the chord, logs nothing, and looks broken with
     no way to tell why. Measured on 2026-09-20: a run of this file at 10:18 left
     it set, and the gesture was dead until 10:39 when a cancel was sent by hand.
 

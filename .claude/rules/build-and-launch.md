@@ -149,7 +149,7 @@ Full history and reasoning: docs/journal.md — see the sections named after eac
   and read visibly fatter than its neighbours (spotted in the Dock and ⌘-Tab). Measured on this
   Mac, not taken from the HIG: Finder's and Chrome's bodies are **824** across on a 1024 canvas
   (80.5 %; the 83.6 % an alpha bounding box reports is drop shadow), and a **circle** gets the
-  smaller slot, **790** (77.1 %), because at equal width a disc reads as the larger object. Victor
+  smaller slot, **790** (77.1 %), because at equal width a disc reads as the larger object. Carlos
   Addons, circular, sits at 77.0–78.1 %.
   → journal: *The app icon and the build stamp*
 - **The padding cannot live in the artwork.** `walkie-bound.png` is *also* the 19 pt menu bar
@@ -190,11 +190,11 @@ Full history and reasoning: docs/journal.md — see the sections named after eac
 - **The bundle id stays `ro.victorrentea.wispr-relay`** — and with it the Caches path and the
   dispatch-queue labels. macOS keys Accessibility, Screen Recording and the microphone to that
   string plus the signing identity; changing it costs three grants re-ticked by hand on an app
-  whose job is to be running before Victor starts talking. `build-app.sh` says so beside the line,
+  whose job is to be running before Carlos starts talking. `build-app.sh` says so beside the line,
   because it is exactly the inconsistency a later reader would tidy up.
   → journal: *The rename, and the two places the old name survives*
 - **`~/.wispr-relay` is merged into `~/.walkie-talkie` on first launch (`Outbox.adoptLegacyHome`)
-  — a merge, not a rename.** It holds the voice corpus, 300 MB of Victor's speech paired with
+  — a merge, not a rename.** It holds the voice corpus, 300 MB of Carlos's speech paired with
   transcripts, the one thing that cannot be regenerated. The VS Code extension and the skill's
   `install.sh` create `~/.walkie-talkie/` before the first renamed relay runs, so a rename-if-absent
   would have skipped itself forever. Each entry moves only when the destination lacks one of that
@@ -344,7 +344,7 @@ Full history and reasoning: docs/journal.md — see the sections named after eac
   `SingleInstance` matches by bundle id or executable path, and `.build/debug/WalkieTalkie` has
   neither in common with the installed app (`bundle=<none>`), so nothing was ever stood down.
   2026-10-21 17:07:18–45: the shooter's tap — newest, so first in the session chain — took
-  Victor's 🔼 / 🔼 ↑ / 🔼 ← for the whole shoot and recorded him with *its* engine (ElevenLabs)
+  Carlos's 🔼 / 🔼 ↑ / 🔼 ← for the whole shoot and recorded him with *its* engine (ElevenLabs)
   on windows parked off-screen; the installed app logged nothing from 17:07:11 to 17:07:45.
   Then the script's "put it back" `open -g` hit the still-running app as a **reopen event =
   Dock-tile restart** (every shoot since 10-15 is followed ~1 s by `↻ restart asked from the

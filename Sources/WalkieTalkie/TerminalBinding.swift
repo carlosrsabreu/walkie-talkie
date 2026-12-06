@@ -1,13 +1,13 @@
 import AppKit
 import ApplicationServices
 
-/// The terminal a dictation is typed into, once Victor has pointed the relay at
+/// The terminal a dictation is typed into, once Carlos has pointed the relay at
 /// one — and the machinery that puts the words there.
 ///
 /// **Why this exists.** Without it, attaching a session costs a trip into the
 /// terminal to type `/relay`, an agent turn to arm a watcher on `outbox.jsonl`,
 /// and a label filter that has to match. That is three things to get right
-/// before the first word, in a workflow whose entire premise is that Victor is
+/// before the first word, in a workflow whose entire premise is that Carlos is
 /// away from the keyboard. Bound, the same dictation is typed straight into the
 /// session he was looking at when he pressed the key, and the outbox goes back
 /// to being what it always was underneath: the log.
@@ -31,7 +31,7 @@ final class TerminalBinding {
     enum Handle: Equatable {
         /// A Terminal.app tab, found by the tty it is showing. The tty survives
         /// tab reordering, being dragged into another window, and everything
-        /// else Victor might do to the window between binding and speaking —
+        /// else Carlos might do to the window between binding and speaking —
         /// which a tab index or a window id does not.
         case terminalApp(tty: String)
 
@@ -173,7 +173,7 @@ final class TerminalBinding {
         ///
         /// Deliberately not refreshed with the title: it is read once, used once,
         /// within a frame or two of the bind, and a window frame goes stale the
-        /// moment Victor drags anything. Nothing downstream may treat it as the
+        /// moment Carlos drags anything. Nothing downstream may treat it as the
         /// current position of the target.
         let sourceFrame: CGRect?
         let boundAt: Date
@@ -289,7 +289,7 @@ final class TerminalBinding {
 
     // MARK: - Binding
 
-    /// Bind the terminal Victor is looking at.
+    /// Bind the terminal Carlos is looking at.
     ///
     /// The app is passed in rather than read here because this runs on the
     /// listener queue, several `osascript` and `ps` subprocesses deep, while
@@ -383,7 +383,7 @@ final class TerminalBinding {
     /// was never pointed at: `SpawnTerminal` has just opened the window and
     /// `do script` handed back the device it landed on, so there is nothing to
     /// ask about "the tab in front" — the answer is already in hand, and asking
-    /// again would be guessing at a window Victor's focus may already have left.
+    /// again would be guessing at a window Carlos's focus may already have left.
     ///
     /// Runs subprocesses — call it off the main thread, like every other bind.
     @discardableResult
@@ -471,7 +471,7 @@ final class TerminalBinding {
     /// `unboundAt` stamped, and the new one goes to the top of the list. Doing it
     /// here rather than at each call site is what makes the elapsed time in the
     /// menu true — a bind that *displaces* another never passes through
-    /// `unbind()`, and stamping only there would leave every terminal Victor
+    /// `unbind()`, and stamping only there would leave every terminal Carlos
     /// moved away from claiming it was let go of hours later, when the app
     /// finally quit.
     private func adopt(_ bound: Target, spawned: Bool) {
@@ -510,7 +510,7 @@ final class TerminalBinding {
                                 pane preferred: String? = nil) -> Target? {
         // tmux first: the tty is the *client's*, and everything typed at it goes
         // to whichever pane happens to be active. Pinning the pane at bind time
-        // is the only way the binding means what Victor pointed at.
+        // is the only way the binding means what Carlos pointed at.
         // Both terminal cases live in a Terminal.app window, so the rectangle
         // the overlay flies from is found the same way for either.
         let frame = Self.terminalWindowFrame(tty: tty)
@@ -562,7 +562,7 @@ final class TerminalBinding {
     /// The directory used to be read once, at bind. That was true for as long as
     /// the chip showed `folder@branch` as a second line beside the agent's title —
     /// a caption on a binding. It is now the *only* line, so it has to be the
-    /// current answer: Victor `cd`s between repos and switches branches inside one
+    /// current answer: Carlos `cd`s between repos and switches branches inside one
     /// session all day, and a chip still naming the folder he bound in an hour ago
     /// says the words are going somewhere they are not.
     ///
@@ -615,7 +615,7 @@ final class TerminalBinding {
 
 
     /// Whether the bound session still exists — the question the 10s poll asks
-    /// so that a terminal Victor simply **closed** lets go of the binding by
+    /// so that a terminal Carlos simply **closed** lets go of the binding by
     /// itself, instead of waiting for the next dictation to discover it.
     ///
     /// The check already existed and ran in exactly the wrong place: `deliver`
@@ -627,7 +627,7 @@ final class TerminalBinding {
     /// microphone.
     ///
     /// **Three answers, and the third is the reason this is not a `Bool`.**
-    /// Unbinding is not free — it is the thing Victor pointed at something to
+    /// Unbinding is not free — it is the thing Carlos pointed at something to
     /// get — so "I could not ask" must never be spelled the same way as "it is
     /// not there". Every case below reports `.gone` only on a definite answer
     /// and `.unknown` on silence.
@@ -653,7 +653,7 @@ final class TerminalBinding {
             // the delivery guard. `foregroundCommand` answers nil for a live tab
             // whose every process happens to be backgrounded, and there it costs
             // one refused delivery that says so out loud; here it would cost the
-            // binding, silently, while Victor is not looking. A tab that is
+            // binding, silently, while Carlos is not looking. A tab that is
             // still open has a shell in it, so this is the fact worth asking for.
             guard Self.hasProcesses(onTTY: tty) else { return .gone("\(target.address) is gone") }
             // **…and the same tab still hosts it** (2026-09-27, TD21). Processes
@@ -801,7 +801,7 @@ final class TerminalBinding {
     /// foreground process on the target is a shell, the dictation is not typed
     /// at an agent — it is *run*. "Șterge tot ce e în folderul de build" said
     /// out loud becomes a real `rm` against a real directory. So the check runs
-    /// on **every delivery**, not once at bind: Victor hits Escape, quits, or
+    /// on **every delivery**, not once at bind: Carlos hits Escape, quits, or
     /// the session crashes, and the tab goes back to being a prompt with the
     /// binding still pointing at it. It fails **closed** — a target we cannot
     /// interrogate is treated as a shell.
@@ -1279,7 +1279,7 @@ final class TerminalBinding {
     /// index 1 — a harness witness whose `cat` had been killed (`shellExitAction`
     /// 1 keeps a window open after an unclean exit, its tab with no tty), a
     /// window mid-teardown, one hidden or in the Dock — made every bind fail,
-    /// seven gestures in a row at 19:55, while Victor's own window sat right
+    /// seven gestures in a row at 19:55, while Carlos's own window sat right
     /// behind it. Now each window is asked inside its own `try`, the hidden and
     /// miniaturised ones are passed over, and among those left the one holding
     /// keyboard focus (Accessibility, matched by frame or title) wins, then
@@ -1379,7 +1379,7 @@ final class TerminalBinding {
     /// **It doubles as the liveness check, and that is why the menu needs no
     /// second question.** A tty the history remembers and this map does not is a
     /// window that has been closed; its row stays, greyed, rather than being
-    /// deleted behind Victor's back.
+    /// deleted behind Carlos's back.
     ///
     /// **Keyed short**, because that is what a row is matched by — and the `try`
     /// is per window: a window being torn down while the script walks it throws,
@@ -1776,7 +1776,7 @@ final class TerminalBinding {
     /// The frame of the Terminal.app window showing this tty.
     ///
     /// The **window**, not the tab: a tab has no geometry of its own, and the
-    /// window is what Victor can actually recognise on screen — which is the
+    /// window is what Carlos can actually recognise on screen — which is the
     /// whole job of the rectangle drawn from it.
     ///
     /// Not private since 2026-09-01: a spawned session flies the same rectangle
@@ -2059,7 +2059,7 @@ final class TerminalBinding {
         // The documented way to wake that tree is to set `AXManualAccessibility`
         // on the application, and it is deliberately not used: VS Code answers it
         // by switching the editor into screen-reader mode, which changes how
-        // Victor's editor renders. Asking the window server instead costs one call,
+        // Carlos's editor renders. Asking the window server instead costs one call,
         // changes nothing about the app, and answers the only question the flight
         // has — where is that window.
         let server = windowServerWindow(pid: pid)
@@ -2498,7 +2498,7 @@ final class TerminalBinding {
     /// delivery.
     ///
     /// **Any line of the sentence, not only its first** (2026-09-29 15:30,
-    /// *"iarăși a ratat"*): the box of a long envelope read `❯ [Dictated in RO
+    /// *"iarăși a ratat"*): the box of a long envelope read `❯ [Dictated in PT
     /// or EN] [📁=…/15-29-57] …` — its first lines were not where the prompt
     /// mark is. The `📁` line is unique to each delivery. And **`paste again
     /// to expand`** under the box (15:26, box drawn empty) is Claude Code
@@ -2600,7 +2600,7 @@ final class TerminalBinding {
     /// by the time this runs the dictation is long over and nothing else is
     /// competing for the caret.
     ///
-    /// The clipboard is restored, because the relay must not cost Victor
+    /// The clipboard is restored, because the relay must not cost Carlos
     /// whatever he was carrying on it.
     private static func paste(_ text: String, into app: NSRunningApplication) -> Bool {
         let saved = Clipboard.with { $0.string(forType: .string) }
@@ -2689,7 +2689,7 @@ final class TerminalBinding {
     /// holding ⌘. Measured after one Replace Wispr paste: `0x00100000`, and it
     /// stayed there.
     ///
-    /// It self-heals the moment Victor touches a real key, which is why nothing
+    /// It self-heals the moment Carlos touches a real key, which is why nothing
     /// ever reported it — but two things in this app read that state and are
     /// wrong until he does. `postWisprHandsFree` waits for the watched
     /// modifiers to clear before it sends Wispr's chord, i.e. it spins its full
@@ -2770,7 +2770,7 @@ final class TerminalBinding {
     /// A prompt is a foreground job that is **only** a shell: a waiting zsh is
     /// alone in the group, and a zsh running something is not in the group at
     /// all (`Ss`, no `+`). So a job with any non-shell in it is a program
-    /// running, whatever launched it. A nested interactive shell — Victor types
+    /// running, whatever launched it. A nested interactive shell — Carlos types
     /// `bash` — is still one shell alone in the group and is still refused,
     /// which is the case the old rule was right about and this one keeps.
     ///
@@ -3034,7 +3034,7 @@ final class TerminalBinding {
 
     /// What the app is called **on screen**, which is not always what macOS calls
     /// it. VS Code's bundle name is the single word `Code`, and a chip that says
-    /// `Code` beside a folder name reads as a noun, not as an application. Victor
+    /// `Code` beside a folder name reads as a noun, not as an application. Carlos
     /// calls it Visual Code, so that is what the overlay calls it.
     static func display(_ appName: String) -> String {
         appName == "Code" || appName == "Code - OSS" ? "Visual Code" : appName
@@ -3046,7 +3046,7 @@ final class TerminalBinding {
     ///
     /// **Claude Code keeps two.** The process is launched somewhere and stays
     /// there forever; the *session* moves, and that move is what its status line
-    /// shows and what Victor means by "which folder". Measured on a live session
+    /// shows and what Carlos means by "which folder". Measured on a live session
     /// working in `walkie-talkie`: `lsof -d cwd` on the pid still answered
     /// `~/workspace`, which is also why the branch went missing — `~/workspace`
     /// is not a repo, so there was nothing to put after the `@`.
@@ -3057,7 +3057,7 @@ final class TerminalBinding {
     /// exist at all.
     ///
     /// So the session directory is *published* rather than inferred, and keyed by
-    /// **the tty** — the one handle both sides hold. Victor's status line already
+    /// **the tty** — the one handle both sides hold. Carlos's status line already
     /// receives the directory from Claude Code and now writes it to
     /// `~/.claude/cwd/<ttysNNN>` (under its *parent's* tty: Claude Code spawns it
     /// without a controlling terminal of its own, but keeps one itself).
@@ -3270,7 +3270,7 @@ final class TerminalBinding {
     /// **`main` and `master` are not worth saying.** They are where most of these
     /// sessions are most of the time, so `@main` was on the chip permanently —
     /// the same six characters on every bind, carrying no information and costing
-    /// width on a label that rides over Victor's work. A branch that is *not* the
+    /// width on a label that rides over Carlos's work. A branch that is *not* the
     /// default is the one fact worth interrupting for: it says this session is
     /// somewhere other than where he usually is.
     static func label(forDirectory dir: String) -> String {

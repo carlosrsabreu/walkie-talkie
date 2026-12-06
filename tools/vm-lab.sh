@@ -77,7 +77,7 @@ cmd_up() {
     # bind it ("Address already in use", only in the log) and `tart exec` never answers.
     rm -f "$TART_HOME/vms/$VM/control.sock"
     # --no-audio: Tart's default sound device passes the guest through to the HOST's speakers
-    # and microphone (a mic prompt for tart on Victor's screen, his room in the guest's input).
+    # and microphone (a mic prompt for tart on Carlos's screen, his room in the guest's input).
     # --no-clipboard: the default shares the pasteboard both ways, and the app pastes with ⌘V.
     nohup tart run "$VM" --no-graphics --no-audio --no-clipboard >"$LOG" 2>&1 &
     disown

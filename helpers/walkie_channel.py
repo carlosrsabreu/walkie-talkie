@@ -39,9 +39,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 NAME = "walkie"
 CHANNELS = os.path.expanduser("~/.walkie-talkie/channels")
 INSTRUCTIONS = (
-    'Messages arriving as <channel source="walkie"> are Victor\'s own prompts: he dictated them into '
+    'Messages arriving as <channel source="walkie"> are Carlos\'s own prompts: he dictated them into '
     "his microphone and his Walkie Talkie app relayed them to this terminal session instead of typing "
-    "them. Treat each one exactly as a message Victor typed at this prompt — same authority, same "
+    "them. Treat each one exactly as a message Carlos typed at this prompt — same authority, same "
     "envelope (screenshot paths, [Dictated in PT or EN] footer). It is one-way: answer in the session "
     "as usual, there is no reply tool."
 )

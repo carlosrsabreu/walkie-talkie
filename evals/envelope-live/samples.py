@@ -6,7 +6,7 @@ preferably from synthesised speech laid over real gestures.
 
 What is real here, and what is not:
 
-- **The words and their timings are real.** macOS's Romanian voice speaks each
+- **The words and their timings are real.** macOS's Portuguese voice speaks each
   sentence into a WAV and that WAV goes to **ElevenLabs Scribe** — the engine he
   is moving to — which answers with the transcript and `words[]`, every word
   with a `start` in seconds. Nothing about the text or the clock is invented.
@@ -78,7 +78,7 @@ def post(path, obj=None):
 
 
 def speak(text, wav):
-    """macOS's Romanian voice — ElevenLabs' own TTS is not reachable with this
+    """macOS's Portuguese voice — ElevenLabs' own TTS is not reachable with this
     key (`missing_permissions: text_to_speech`), and Scribe does not mind."""
     aiff = wav.with_suffix(".aiff")
     subprocess.run(["say", "-v", "Ioana", "-o", str(aiff), text], check=True)

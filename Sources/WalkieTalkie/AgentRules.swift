@@ -24,7 +24,9 @@ import Foundation
 /// it has the new text.
 enum AgentRules {
     /// Raise with any change to `text`.
-    static let version = 4
+    /// v5 (2026-12-06): the older footer is listed in both languages, since the
+    /// sessions started before v4 carry `RO`.
+    static let version = 5
 
     /// **The oldest rules a given envelope can lean on** (2026-11-13): v3 only
     /// added what `📸n✂️` areas and `🎦` films mean. v4 (2026-11-26) switched the
@@ -39,8 +41,8 @@ enum AgentRules {
     static let text = """
     ## Walkie Talkie dictation (walkie-talkie rules v\(version))
 
-    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in PT or EN \
-    by …]`) was dictated by \(DictationEditor.firstName) through Walkie Talkie: speech recognised in European Portuguese (Portugal) or English, \
+    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in RO or EN \
+    by …]` or `[Transcribed in PT or EN by …]`) was dictated by \(DictationEditor.firstName) through Walkie Talkie: speech recognised in European Portuguese (Portugal) or English, \
     so expect misheard words. The bracketed rows under the words are metadata.
 
     - **He asked you a question** → besides answering, also run \

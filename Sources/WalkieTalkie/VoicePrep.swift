@@ -2,7 +2,7 @@ import Foundation
 
 /// **Vocea, pregătită pentru presetele care așteaptă muzică.**
 ///
-/// Presetele MilkDrop sunt desenate pentru muzică, iar Victor vorbește. Măsurat pe
+/// Presetele MilkDrop sunt desenate pentru muzică, iar Carlos vorbește. Măsurat pe
 /// zece înregistrări din corpusul lui, din orele de curs (9–17, L–V, 8 s+):
 ///
 /// - **3,2%** din energia vocii stă sub 120 Hz (între 0,5% și 11%), acolo unde o tobă

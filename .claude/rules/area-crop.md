@@ -29,7 +29,7 @@ The middle button held and dragged during a dictation selects a rectangle of the
 
 - **`CropGeometry`, `CropSelectionOverlay`, `CropCapture` live in `../victor-mac-kit`, as a path dependency.** Both apps declare `.package(path: "../victor-mac-kit")`, so a fresh clone of either needs the sibling checked out beside it. That is the trade for editing the shared gesture and rebuilding in one step — no push, no version bump, no resolve — and both apps are only ever built on this Mac, from local. → journal: *The shared module, and why it is a path dependency*
 - **`CropCapture` captures the whole display and crops at its real pixel scale.** `screencapture -R` answers *"could not create image from display with rect"* on macOS 15.7 for every rectangle it is given. → journal: *The shared module, and why it is a path dependency*
-- **The two apps differ in exactly two things, both parameters.** `CropSelectionStyle` — English here (*UI language: English only*; it goes on a projector), Romanian in Addons. `begin(button:from:)` — Addons draws with the left button after letting go of ⌃P; here the drag is **already under way**, so the corner is handed in and the box is live on the first frame. → journal: *The shared module, and why it is a path dependency*
+- **The two apps differ in exactly two things, both parameters.** `CropSelectionStyle` — English here (*UI language: English only*; it goes on a projector), Portuguese in Addons. `begin(button:from:)` — Addons draws with the left button after letting go of ⌃P; here the drag is **already under way**, so the corner is handed in and the box is live on the first frame. → journal: *The shared module, and why it is a path dependency*
 - **`CropPanel` refuses `constrainFrameRect`**, so the selection can reach the top 25 points of a screen instead of being pushed below the menu bar — the trap `BindFlight` and `CaretHalo` are already written under. → journal: *The shared module, and why it is a path dependency*
 - **The selection panels must NOT be `sharingType = .none`.** Everything else this app draws near the pointer is invisible to capture; this is the one surface a person **aims** with. With the flag on the selection could not be reviewed by a screenshot or a remote pair of hands, which is exactly how a box that had stopped following the mouse went unnoticed. The beat between the panels coming down and the shutter is what keeps the dimming out of the picture, and always was. → journal: *The shared module, and why it is a path dependency*
 
@@ -95,7 +95,7 @@ The middle button held and dragged during a dictation selects a rectangle of the
 `flagsChanged` carrying the state the keyboard is left in — or address its events to a process with
 `postToPid`, which never touches session state at all.* `CGEventSource.flagsState` reports whatever
 the **last event's flags said**, so a key-up that carries ⌘ leaves the whole session believing ⌘ is
-held until Victor's next real keystroke heals it.
+held until Carlos's next real keystroke heals it.
 
 **Four occurrences, and each time the symptom was something else failing:**
 

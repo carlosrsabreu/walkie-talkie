@@ -17,7 +17,7 @@ import UniformTypeIdentifiers
 /// **cannot watch a video at all**:
 ///
 /// - **the frames**, full resolution, one JPEG each, numbered — what the agent
-///   opens when it needs to read the screen, and what Victor scrubs;
+///   opens when it needs to read the screen, and what Carlos scrubs;
 /// - **the contact sheet** (`FilmSheet`), a sample of them laid out as a grid —
 ///   what the agent looks at to know *what moved and when*.
 ///

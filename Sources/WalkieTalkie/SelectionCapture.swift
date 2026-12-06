@@ -9,7 +9,7 @@ import ApplicationServices
 ///     most Electron/Chrome text fields.
 ///  2. **Simulated Cmd+C** — the fallback for apps that don't expose selected
 ///     text over AX (a lot of web content). The clipboard is snapshotted and
-///     restored afterwards, so Victor's real clipboard survives the probe.
+///     restored afterwards, so Carlos's real clipboard survives the probe.
 enum SelectionCapture {
 
     /// Runs on a background thread: strategy 2 blocks briefly polling the pasteboard.
@@ -162,7 +162,7 @@ enum KeySimulator {
     /// What was wrong is what it left behind. `CGEventSource.flagsState` reports
     /// **whatever the last event's flags said**, and the `keyUp` here carried
     /// `.maskCommand` — so after every probe the session believed ⌘ was held,
-    /// indefinitely, until Victor's next real keystroke healed it. That is the
+    /// indefinitely, until Carlos's next real keystroke healed it. That is the
     /// stale-⌘ bug `area-crop.md` documents for `TerminalBinding.tap(key:command:)`
     /// and which was fixed there on 2026-09-10; this poster never got the fix,
     /// and the rule is the same one: **release the modifier with a `flagsChanged`

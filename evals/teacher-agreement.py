@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where do the student and the teacher agree, on the same audio?
 
-Victor's plan is to use Wispr Flow as the teacher for a fine-tune of the local
+Carlos's plan is to use Wispr Flow as the teacher for a fine-tune of the local
 recogniser. Before an overnight batch (`helpers/teacher_label.py`) is worth
 running, one number decides the whole thing: **how often do the two already say
 the same words?**
@@ -12,7 +12,7 @@ decodes each of them locally and scores the two against each other.
 
 There is no ground truth here and the script does not pretend there is. WER is a
 **disagreement rate**, not an error rate; it says where the two recognisers part
-company, which is the only thing that can be measured without Victor reading.
+company, which is the only thing that can be measured without Carlos reading.
 What it buys:
 
 - **high agreement** -> those clips are free labels: two independent recognisers
@@ -24,7 +24,7 @@ What it buys:
 **Decoded through `helpers/whisper_helper.py`**, not through bare `mlx_whisper`:
 the shipped decoder pins the language to {ro, en} and passes `VOCABULARY` as
 `initial_prompt`, and a number measured on any other decoder is about a program
-Victor does not run (the lesson `evals/marker-phrases.py` paid for).
+Carlos does not run (the lesson `evals/marker-phrases.py` paid for).
 
     python3 evals/teacher-agreement.py --limit 100     # a first read, ~8 min
     python3 evals/teacher-agreement.py                 # all of them
@@ -50,7 +50,7 @@ OUT = os.path.join(ROOT, "evals", "work", "teacher-agreement.jsonl")
 
 
 def norm(s):
-    """Compare words, not typography. Diacritics stay -- they are phonemic in Romanian."""
+    """Compare words, not typography. Diacritics stay -- they are phonemic in Portuguese."""
     s = unicodedata.normalize("NFC", (s or "").lower())
     s = re.sub(r"[^\w\săâîșțĂÂÎȘȚ]", " ", s)
     return re.sub(r"\s+", " ", s).strip().split()
@@ -59,7 +59,7 @@ def norm(s):
 def fold(s):
     """`norm`, with the diacritics taken off as well.
 
-    Romanian diacritics are phonemic, so folding them would be wrong in a real
+    Portuguese diacritics are phonemic, so folding them would be wrong in a real
     WER -- but this is not one. Both sides here are *recognisers writing down the
     same sound*, and `Da-mi` against `Dă-mi` is a spelling both of them chose, not
     a word one of them misheard. Reported beside the strict figure rather than
@@ -257,7 +257,7 @@ def gold(done):
     """**There is no gold here, and that is the finding.**
 
     This function scored both recognisers against `edited_text` and reported that
-    the teacher was clearly ahead -- 13.9% against the student's 24.1%. Victor
+    the teacher was clearly ahead -- 13.9% against the student's 24.1%. Carlos
     read that and said he had never hand-corrected a hundred and fifty
     transcripts. He is right, and Wispr's own database says what the column is:
 
@@ -275,7 +275,7 @@ def gold(done):
 
     What is left is the evidence, printed so that nobody rebuilds the mistake. A
     real reference has to be *made* -- fifty clips from the disagreement band,
-    read by Victor -- because nothing in this corpus is one.
+    read by Carlos -- because nothing in this corpus is one.
     """
     db = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
     ids = [r[0] for r in db.execute(
@@ -317,7 +317,7 @@ def gold(done):
                       sorted(reasons.items(), key=lambda x: -x[1])))
     print("  => scoring a recogniser against it scores it against itself.")
     print("  A reference has to be made, not harvested: ~50 clips from the"
-          " 15-40% band, read by Victor.")
+          " 15-40% band, read by Carlos.")
 
 
 def main():
@@ -326,7 +326,7 @@ def main():
     ap.add_argument("--shuffle", action="store_true", default=True)
     ap.add_argument("--report", action="store_true", help="print what is measured, decode nothing")
     ap.add_argument("--gold", action="store_true",
-                    help="score both recognisers against Victor's hand-edited text")
+                    help="score both recognisers against Carlos's hand-edited text")
     a = ap.parse_args()
 
     done = load()

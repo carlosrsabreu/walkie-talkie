@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A/B: the live caption band from the local model vs ElevenLabs + Live (2026-10-05).
 
-For each WAV of Victor's corpus:
+For each WAV of Carlos's corpus:
 
 - **ref**: ElevenLabs batch (`scribe_v1`) with word timings — the reference text,
   and every word's end on the WAV's clock (cached in runs/ref-*.json).

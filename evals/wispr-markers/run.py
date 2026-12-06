@@ -7,7 +7,7 @@
     /usr/local/bin/python3 evals/wispr-markers/run.py fp <flow.sqlite copy>   # false positives on real rows
 
 `build` runs on the host (needs `mlx_whisper` for word timings — `/usr/local/bin/python3` has it, the
-system one does not): it splices candidate markers into ~10 of Victor's own dictations, the way
+system one does not): it splices candidate markers into ~10 of Carlos's own dictations, the way
 `MicRecorder.insert` does (16 kHz mono int16, butted in, no pad), one marker into a **pause** and one
 **mid-phrase** (a word boundary with no pause) per clip, level-matched to his voice. `drive` plays
 each clip into the guest's Wispr through `guest.py` (one `tart exec` per clip — the only chain in
@@ -447,7 +447,7 @@ def drive(argv):
                                             hits, (row.get("text") or row.get("error", ""))[:120]), flush=True)
 
 
-# ── drive on the host (only while Victor is away) ────────────────────────────
+# ── drive on the host (only while Carlos is away) ────────────────────────────
 HOST_STATE = os.path.join(WORK, "host-session.json")
 QUIET_S = 300          # teacher_label.Gate's five minutes
 
@@ -851,7 +851,7 @@ def summary(rows, bases, bases_asr):
 
 
 def fp(argv):
-    """Every candidate's regex over Victor's real History rows (a COPY of flow.sqlite, never the live file)."""
+    """Every candidate's regex over Carlos's real History rows (a COPY of flow.sqlite, never the live file)."""
     import sqlite3
     db = sqlite3.connect("file:%s?mode=ro" % argv[argv.index("fp") + 1], uri=True)
     rows = [r[0] for r in db.execute("SELECT formattedText FROM History WHERE formattedText IS NOT NULL "

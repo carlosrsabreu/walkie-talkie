@@ -94,7 +94,7 @@ enum WisprHistory {
     /// **One row by its rowid**, which `newest()` stops being able to answer the
     /// moment a second dictation starts (2026-09-14).
     ///
-    /// A sentence Victor cancelled during the settle keeps a claim on the
+    /// A sentence Carlos cancelled during the settle keeps a claim on the
     /// swallow until Wispr has finished with it, and a new gesture may open the
     /// next dictation on top of that — so *is the cancelled row done yet* has to
     /// be asked about **that** row and not about whatever is on top now, which

@@ -5,7 +5,7 @@ This is the harness behind `VOCABULARY_PT` in `whisper_helper.py`. Re-run it
 before changing either prompt; the dev set overstated that change by 4x, and
 only the held-out sets caught it.
 
-Reference is Wispr's RAW `asr_text` (and, on the holdout, Victor's own
+Reference is Wispr's RAW `asr_text` (and, on the holdout, Carlos's own
 `edited_text` where he corrected it) — never the LLM-formatted text, which would
 measure the formatter.
 
@@ -42,10 +42,10 @@ TURBO = "mlx-community/whisper-large-v3-turbo"
 # ── scoring, lifted verbatim from helpers/corpus_baseline.py ────────────────
 
 
-# Romanian is written with TWO encodings of the same two letters: the correct
+# Portuguese is written with TWO encodings of the same two letters: the correct
 # comma-below (ș U+0219, ț U+021B) and the legacy cedilla (ş U+015F, ţ U+0163).
 # Wispr's transcripts mix them, so scoring without unifying them marks the local
-# model wrong for spelling the letter the right way — 3 of the top-20 Romanian
+# model wrong for spelling the letter the right way — 3 of the top-20 Portuguese
 # "errors" on the dev set were exactly this. Unify, then compare.
 CEDILLA = str.maketrans({"\u015f": "\u0219", "\u015e": "\u0218",
                          "\u0163": "\u021b", "\u0162": "\u021a"})

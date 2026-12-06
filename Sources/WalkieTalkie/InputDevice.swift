@@ -5,7 +5,7 @@ import CoreAudio
 ///
 /// ## The DJI receiver wins whenever it is plugged in
 ///
-/// Victor teaches with a DJI lavalier: the transmitter is on his collar and the
+/// Carlos teaches with a DJI lavalier: the transmitter is on his collar and the
 /// receiver hangs off the Mac's USB-C. The built-in microphone is two feet away
 /// across a desk, in a room with a projector fan, an audience and often his own
 /// voice coming back off the far wall — and Whisper hears exactly that
@@ -95,7 +95,7 @@ enum InputDevice {
         // Victor Mac' list, which is how the two menus came to disagree:
         // addons ranked it *second*, above the XLR, because in a hall a
         // far-field speakerphone with AGC beats a condenser pointed at one
-        // chair. That reasoning survives, the rank does not — Victor's order is
+        // chair. That reasoning survives, the rank does not — Carlos's order is
         // `XLR>DJI>BOSE>MAC` (2026-09-19) and the speakerphone slots in below
         // the lavaliers, which are on his collar wherever he walks.
         Known(id: "stage", glyph: "🏛️", short: "Stage", label: "Stage Speakerphone",

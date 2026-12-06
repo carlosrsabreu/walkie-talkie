@@ -420,7 +420,7 @@ star to get them onto the main list"*.
   binding go. Two spawns in a row each get their own window; the relay ends up on the second.
   → journal: *`WT_SHOOT_MENU` — because this panel cannot be photographed either*
 - **`AppDelegate.adoptSpawnedWindow` binds by tty (`TerminalBinding.bind(tty:)`), not by "the
-  tab in front", and flashes nothing on success.** The window was never pointed at and Victor's
+  tab in front", and flashes nothing on success.** The window was never pointed at and Carlos's
   focus may have moved on; the chip naming it is the whole message. It polls for the window (up to
   `spawnWindowWait` = 4 s) rather than firing on a fixed beat, because `do script` returns as soon
   as Terminal has a window — the shell is still starting and the chip's label is read off the

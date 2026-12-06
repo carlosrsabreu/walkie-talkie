@@ -4,7 +4,7 @@ import AppKit
 ///
 /// **It is drawn on the screen and never into the picture.** It used to be
 /// burned into the saved JPEG, on the argument that the file name carried the
-/// reading for the agent while Victor — who opens these shots himself — cannot
+/// reading for the agent while Carlos — who opens these shots himself — cannot
 /// resolve a coordinate pair by eye. What that missed is that a mark painted
 /// into a frame *covers the thing it is pointing at*, which is exactly the thing
 /// being asked about, and that an agent reading the image has no way to know the

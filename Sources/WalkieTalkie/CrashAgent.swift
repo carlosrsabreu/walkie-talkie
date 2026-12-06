@@ -26,7 +26,7 @@ enum CrashAgent {
 
     static var marker: URL { Outbox.home.appendingPathComponent("crash-seen") }
 
-    /// The checkout the agent works in — this file's repo on Victor's Mac.
+    /// The checkout the agent works in — this file's repo on Carlos's Mac.
     static var repo: String {
         ProcessInfo.processInfo.environment["WT_REPO"]
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("workspace/walkie-talkie").path

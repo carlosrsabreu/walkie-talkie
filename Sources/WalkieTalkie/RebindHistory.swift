@@ -195,7 +195,7 @@ final class RebindHistory {
 
     /// `42s ago`, `7 min ago`, `2 h ago`, `3 d ago`.
     ///
-    /// **Seconds are spelled out below a minute** and not rounded away — Victor
+    /// **Seconds are spelled out below a minute** and not rounded away — Carlos
     /// asked for *"câte secunde a trecut de când m-am deconectat"*, and the
     /// binding he wants back is very often the one he left ninety seconds ago.
     static func elapsed(since: Date, now: Date = Date()) -> String {

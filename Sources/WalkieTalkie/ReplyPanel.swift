@@ -2278,7 +2278,7 @@ private final class LinkLabel: NSTextField {
         addTrackingArea(NSTrackingArea(rect: fit, options: [.mouseEnteredAndExited, .mouseMoved, .cursorUpdate, .activeAlways],
                                        owner: self))
     }
-    // **The hand on enter and on every move, not only `cursorUpdate`** (Victor,
+    // **The hand on enter and on every move, not only `cursorUpdate`** (Carlos,
     // 2026-10-08: *"the mouse should turn into a hand once I hover the title"*
     // — the underline came, the hand did not): the panel never becomes key, so
     // the frontmost terminal's I-beam won the cursor back.

@@ -1276,7 +1276,7 @@ def _mixed_wav():
     return path, ref, len(a) / 16000.0
 
 @case("TE20", tags=("gesture", "audio", "explore", "long"), engine="wispr", lab_only=True, pre=cw.needs_wispr,
-      expect="a 42 s RO/EN relay sentence with 1.5–3 s pauses: delivered once, whole (recall ≥ 0.5), not doubled")
+      expect="a 42 s PT/EN relay sentence with 1.5–3 s pauses: delivered once, whole (recall ≥ 0.5), not doubled")
 def te20():
     """Hypothesis: a pause ≥ 2.5 s inside a long Wispr sentence reads as a close (the 100 ms mic poll, the
     peak-0 watchdog on silence), cutting the sentence in two — the second half lost or delivered apart."""

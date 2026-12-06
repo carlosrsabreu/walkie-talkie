@@ -10,7 +10,7 @@
 Clips: the corpus' ElevenLabs dictations (`-11l`, recorded by the relay's own
 microphone). Scribe's `words[]` were never stored (not in the outbox, the corpus
 or the log), so the reference is an independent recogniser with its own clock:
-**parakeet-tdt-0.6b-v3** (NVIDIA, multilingual incl. Romanian; TDT token
+**parakeet-tdt-0.6b-v3** (NVIDIA, multilingual incl. Portuguese; TDT token
 durations, 80 ms frames) via `parakeet-mlx`. Neither side is ground truth; the
 boundary numbers are a disagreement between two aligners.
 

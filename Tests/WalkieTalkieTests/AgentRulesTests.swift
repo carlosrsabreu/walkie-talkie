@@ -42,8 +42,9 @@ final class AgentRulesTests: XCTestCase {
     }
 
     func testOnlyAreasAndFilmsNeedTheNewestRules() {
-        XCTAssertEqual(AgentRules.needed(areasOrFilms: false), AgentRules.version)
-        XCTAssertEqual(AgentRules.needed(areasOrFilms: true), AgentRules.version)
+        // v4 is the oldest rules a prompt relies on (Portuguese); v5 only lists the older footer.
+        XCTAssertEqual(AgentRules.needed(areasOrFilms: false), 4)
+        XCTAssertEqual(AgentRules.needed(areasOrFilms: true), 4)
     }
 
     func testTheReplyNudgeRidesOnlyUnderAQuestion() {

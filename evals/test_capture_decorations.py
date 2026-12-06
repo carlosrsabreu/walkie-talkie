@@ -30,7 +30,7 @@ this app puts on the screen sets `sharingType`, and the value mentions `.none`.*
 A ternary is allowed — `CaretHalo` and `DropArrow` become capturable for a demo
 (`WT_HALO_DEMO`) and `RelayWindow` for `RELAY_CAPTURABLE`, none of which is a
 path a dictation can take — but a window with no `sharingType` line at all is a
-decoration one screenshot away from being in Victor's prompt.
+decoration one screenshot away from being in Carlos's prompt.
 
 What it cannot check: what any *other* app draws on his screen. Victor Mac and
 Victor Effects set no sharing type anywhere, so their overlays — the hands-off

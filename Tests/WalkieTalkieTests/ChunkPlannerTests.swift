@@ -78,7 +78,7 @@ final class ChunkPlannerTests: XCTestCase {
 
 final class ChunkJoinTests: XCTestCase {
 
-    private func result(_ text: String, words: [TimedWord]?, lang: String = "ro") -> LocalWhisper.Result {
+    private func result(_ text: String, words: [TimedWord]?, lang: String = "pt") -> LocalWhisper.Result {
         LocalWhisper.Result(text: text, language: lang, avgLogprob: -0.2, compressionRatio: 1.4,
                             coverage: nil, words: words)
     }
@@ -104,11 +104,11 @@ final class ChunkJoinTests: XCTestCase {
 
     func testWorstScoresWin() {
         let a = LocalWhisper.Result(text: "a", language: "en", avgLogprob: -0.1, compressionRatio: 1.2, coverage: nil)
-        let b = LocalWhisper.Result(text: "bbbb", language: "ro", avgLogprob: -0.7, compressionRatio: 2.0, coverage: nil)
+        let b = LocalWhisper.Result(text: "bbbb", language: "pt", avgLogprob: -0.7, compressionRatio: 2.0, coverage: nil)
         let r = LocalWhisperSource.join([(a, 0), (b, 8)])
         XCTAssertEqual(r.avgLogprob, -0.7, accuracy: 0.001)
         XCTAssertEqual(r.compressionRatio, 2.0, accuracy: 0.001)
-        XCTAssertEqual(r.language, "ro")
+        XCTAssertEqual(r.language, "pt")
     }
 }
 

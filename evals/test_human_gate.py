@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The batch must get out of Victor's way, and get back in without a paste.
+"""The batch must get out of Carlos's way, and get back in without a paste.
 
     python3 evals/test_human_gate.py
 

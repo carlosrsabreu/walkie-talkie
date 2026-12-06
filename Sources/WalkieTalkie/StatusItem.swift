@@ -50,7 +50,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// **Whether the cloud engine could transcribe a sentence this instant** —
     /// which, for a recogniser with nothing to load, is only ever *is there an
     /// API key*. Asked when the menu opens, like the two above and for their
-    /// reason: the key is a file Victor can create while the app is running, and
+    /// reason: the key is a file Carlos can create while the app is running, and
     /// a row that answered from launch would go on saying *no API key* after he
     /// had put one there.
     var elevenReady: (() -> Bool)?
@@ -122,7 +122,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     ///
     /// Asked and not told, like the footprint and the recording flag above — but
     /// for a stronger reason than either: building these costs an AppleScript
-    /// round trip across every Terminal.app window, and Victor's condition on the
+    /// round trip across every Terminal.app window, and Carlos's condition on the
     /// whole feature was that the *menu bar* stay instant (*"se poate calcula
     /// conținutul acelui meniu doar când apăs pe el să-l expandezi"*). Clicking
     /// the row is the moment that honours it; `menuWillOpen` on the menu that
@@ -164,7 +164,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// **Rebind to** — every destination the relay has spoken to, most recent
     /// first, with how long ago it let go of each.
     ///
-    /// **Why a list of the past rather than a search of the present.** Victor
+    /// **Why a list of the past rather than a search of the present.** Carlos
     /// runs fifteen to twenty Claude Code sessions a day and loses track of which
     /// window did what; the first design here was a Spotlight-style box that
     /// described a session out loud and had a model pick it. This replaced it
@@ -344,7 +344,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// engine that is not listening.
     private var engineId = "eleven"
 
-    /// Victor picked one. `AppDelegate` swaps the source and calls `setEngine`
+    /// Carlos picked one. `AppDelegate` swaps the source and calls `setEngine`
     /// back with whatever is actually running afterwards.
     var onPickEngine: ((String) -> Void)?
 
@@ -388,7 +388,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     var micAvailable: (() -> Set<String>)?
     var micCurrentLabel: (() -> String)?
 
-    /// Victor picked one. `AppDelegate` stores it and calls `setMic` back.
+    /// Carlos picked one. `AppDelegate` stores it and calls `setMic` back.
     var onPickMic: ((String) -> Void)?
 
     func setMic(_ id: String) {
@@ -557,7 +557,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     private let haloItem = NSMenuItem(title: StatusItem.haloFx, action: nil, keyEquivalent: "")
     private let haloSubmenu = NSMenu()
 
-    /// Victor picked one — for one destination, or, from the top-level list,
+    /// Carlos picked one — for one destination, or, from the top-level list,
     /// for all three at once (`nil`). `AppDelegate` hands it to the halo.
     var onPickHalo: ((HaloStyle, HaloDestination?) -> Void)?
 
@@ -580,7 +580,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     private func applyHaloRow() {
         let picks = HaloDestination.allCases.map { HaloStyle.current(for: $0) }
         // **`Halo 𝓯𝔁 when…`, and the rows finish the sentence** (2026-09-22,
-        // Victor) — `At caret: Tunnel`, `Bounded: Tendrils`. No readout on the
+        // Carlos) — `At caret: Tunnel`, `Bounded: Tendrils`. No readout on the
         // parent any more: the four are four answers, and the one shared answer
         // it used to print has not been the case since each destination got its own.
         // **Since 2026-09-28 the row is `𝓯𝔁` alone** — no `Halo`, no `when…`
@@ -692,7 +692,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     }
 
     /// The readout's word for the same engine — the detail in the parentheses
-    /// belongs to the list, where the two stand side by side (Victor,
+    /// belongs to the list, where the two stand side by side (Carlos,
     /// 2026-09-22: *"doar «projectM», că deja știu cine e"*).
     private static func haloEngineShortTitle(_ e: HaloEngine) -> String {
         switch e {
@@ -775,7 +775,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     // ── Wrap Wispr Flow: gone from the menu (2026-09-14) ────────────────────
     //
     // **"elimina *Wrap Wispr Flow* din meniu. e redundant vs submeniul introdus
-    // de curand"** (Victor). The tick asked *does the relay take Wispr's paste
+    // de curand"** (Carlos). The tick asked *does the relay take Wispr's paste
     // and deliver the words itself*, and with `Engine` under an arrow the two
     // rows read as one question asked twice: picking **Wispr Flow** as the
     // engine is picking the wrap, because the wrap is how this app talks to
@@ -818,7 +818,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// nothing but the file on disk, and a hop through the delegate would exist
     /// only to be consistent with rows that had a reason.
     ///
-    /// **`Prompt History`, with the page one row inside it** (Victor,
+    /// **`Prompt History`, with the page one row inside it** (Carlos,
     /// 2026-09-17). The row used to be `Prompt Log` and its only act was to open
     /// the HTML page — a click that leaves the menu, opens a browser and lands
     /// on a file, for the question that is usually *what did I just say?*. Under
@@ -837,7 +837,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
 
     /// **The build stamp, one row above Quit**, reading `Version: <build>` — the
     /// same plain readout all three menu bar apps end with (2026-09-13), which is
-    /// why it stopped being the old `Victor's Walkie Talkie (<build>)` About row.
+    /// why it stopped being the old `Carlos's Walkie Talkie (<build>)` About row.
     ///
     /// **It opens the About page again since 2026-09-22**, and the title stayed
     /// plain: the row is still the version readout, it has simply stopped being
@@ -893,7 +893,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         // The robot was inherited from the overlay's chip, and it said what the
         // app *did* rather than what it is — fine while the app was started per
         // session by another app's shortcut, and wrong now that this one runs
-        // from login and is the thing Victor looks for in the bar. The two
+        // from login and is the thing Carlos looks for in the bar. The two
         // pictures are the same drawing: at rest the device alone, and bound the
         // full icon, ring and all. So "is it pointed at a terminal?" is answered
         // by the ring appearing round something already in that spot, which is a
@@ -1009,7 +1009,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
         // the row under it — the Scratchpad — is a qualification of the answer.
         // The wrap used to be the other one; it went in the same change that
         // gave this row its arrow, as the same question asked twice.
-        // **Microphone first, then the engine, Halo fx last** (Victor,
+        // **Microphone first, then the engine, Halo fx last** (Carlos,
         // 2026-09-20): what is listening, what is transcribing it, and the
         // pickers about what is drawn after them.
         micItem.image = Self.symbolIcon("mic")
@@ -1352,7 +1352,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// name*.
     static let cloud = "☁️", local = "💻"
 
-    /// Victor picked a local model (a repo id or a folder). `AppDelegate` stores
+    /// Carlos picked a local model (a repo id or a folder). `AppDelegate` stores
     /// it and replaces the helper at the next idle moment.
     var onPickWhisperModel: ((String) -> Void)?
 
@@ -1865,7 +1865,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     /// is also the one row the eye finds without reading.
     private static let pinRed = NSColor(red: 0.92, green: 0.26, blue: 0.21, alpha: 1)
 
-    /// **The icon column: SF Symbols, one source, no colour** (Victor,
+    /// **The icon column: SF Symbols, one source, no colour** (Carlos,
     /// 2026-09-21: *"să fie toate monocrome"*).
     ///
     /// Emoji were what was asked for first and they came with their own colour,

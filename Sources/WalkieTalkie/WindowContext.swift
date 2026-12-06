@@ -29,7 +29,7 @@ enum WindowContext {
     /// **Sampled at the gesture**, never inside the capture — the same rule the
     /// cursor position and the dictation offset already follow, and for the same
     /// reason: `screencapture` is a subprocess we wait on, and by the time it
-    /// returns Victor has moved on to whatever he is talking about next. A title
+    /// returns Carlos has moved on to whatever he is talking about next. A title
     /// read afterwards would name the window he *ended up* in front of.
     static func describe() -> String? {
         guard let app = frontmostApp() else { return nil }
@@ -53,7 +53,7 @@ enum WindowContext {
     /// named twice and the profile is named once, and the only word an agent
     /// needed was *Netflix*. Cutting from the app's name takes the profile with
     /// it, which is the right call — which Chrome profile a tab was open in has
-    /// never been the subject of a sentence Victor dictated.
+    /// never been the subject of a sentence Carlos dictated.
     ///
     /// Matched on the separator too (` - ` / ` – `, hyphen and en dash, since
     /// Chrome uses both in one title) rather than on a bare substring: a page
