@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How often does an agent open an area's picture? Reads Claude Code session transcripts
 (~/.claude/projects/*/*.jsonl, main sessions only): for every dictated prompt carrying
-`📸n✂️…`, looks at the tool calls up to the next prompt of Victor's and records whether
+`📸n✂️…`, looks at the tool calls up to the next prompt of Carlos's and records whether
 `screenshot-n.jpg` (the cut-out), `-800px` or `-original` of that prompt's folder was opened
 (Read, or named in a Bash command). Prints counts only; writes out/read-rate.jsonl.
 

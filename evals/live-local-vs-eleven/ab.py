@@ -90,7 +90,7 @@ async def eleven_live(pcm):
     from urllib.parse import urlencode
     q = [("model_id", "scribe_v2_realtime"), ("audio_format", "pcm_16000"), ("commit_strategy", "vad"),
          ("vad_silence_threshold_secs", "1.5")] + [("keyterms", t) for t in keyterms()] + \
-        [("language_code", "ro"), ("secondary_languages", "en")]
+        [("language_code", "pt"), ("secondary_languages", "en")]
     url = "wss://api.elevenlabs.io/v1/speech-to-text/realtime?" + urlencode(q)
     snaps, committed, partial = [], [], ""
     async with websockets.connect(url, additional_headers={"xi-api-key": key()}, max_size=None) as ws:

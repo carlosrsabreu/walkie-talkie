@@ -47,7 +47,7 @@ enum HaloVoice: String, CaseIterable {
     case all
 
     static let defaultsKey = "haloVoice"
-    /// What an unset preference reads as: **`spectrum`, the filter Victor runs**
+    /// What an unset preference reads as: **`spectrum`, the filter Carlos runs**
     /// (2026-11-22, *"ia setările actuale din aplicația reală … și setează-le ca
     /// default-uri"*; `direct` until then).
     static let unset: HaloVoice = .spectrum

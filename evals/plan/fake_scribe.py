@@ -580,7 +580,7 @@ def _client_session(port, pcm, speed, label, keyterms=("commit", "branch")):
     s = socket.create_connection(("127.0.0.1", port), timeout=10)
     q = [("model_id", "scribe_v2_realtime"), ("audio_format", "pcm_16000"), ("commit_strategy", "vad"),
          ("vad_silence_threshold_secs", "1.5")] + [("keyterms", k) for k in keyterms] + \
-        [("language_code", "ro"), ("secondary_languages", "en")]
+        [("language_code", "pt"), ("secondary_languages", "en")]
     key = base64.b64encode(os.urandom(16)).decode()
     s.sendall(("GET %s?%s HTTP/1.1\r\nHost: 127.0.0.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                "Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\nxi-api-key: selftest\r\n\r\n"

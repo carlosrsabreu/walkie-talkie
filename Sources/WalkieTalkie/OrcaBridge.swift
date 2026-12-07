@@ -128,7 +128,7 @@ enum OrcaBridge {
         return map
     }
 
-    /// **The pane Victor is looking at in Orca** — what ⌘⌃B binds with Orca in front: the active
+    /// **The pane Carlos is looking at in Orca** — what ⌘⌃B binds with Orca in front: the active
     /// workspace (`worktree ps`'s `isActive`), its layout's active tab, that tab's active leaf. A
     /// layout split into several tab groups names an active tab in each and nothing says which
     /// group has the keyboard — then the first group's, and the log says so.
@@ -294,12 +294,12 @@ enum OrcaBridge {
     /// **Walkie's own launcher in a new Orca terminal tab, in `directory`** — the same
     /// `start-<stamp>.sh` `SpawnTerminal` hands Terminal.app (`claude
     /// --allow-dangerously-skip-permissions --permission-mode auto "<prompt>"`), so the session is
-    /// the one Victor knows, its prompt in its argv. Not `orca agent launch`: that follows Orca's
+    /// the one Carlos knows, its prompt in its argv. Not `orca agent launch`: that follows Orca's
     /// own agent settings.
     ///
     /// **The main checkout, never a worktree**: the folder is registered as an Orca project when it
     /// is not one (`repo add`, git or plain folder) and the tab opens in that project's own
-    /// checkout (`--worktree path:`). Victor deploys from local; Orca's per-agent worktrees are its
+    /// checkout (`--worktree path:`). Carlos deploys from local; Orca's per-agent worktrees are its
     /// `worktree create`, never called here.
     ///
     /// The new pane's tty (`/dev/ttysNNN`), or why not. Off the main thread.

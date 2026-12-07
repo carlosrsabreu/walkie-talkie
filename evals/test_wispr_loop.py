@@ -683,7 +683,7 @@ class Fixtures(unittest.TestCase):
 
 
 class OnlyItsOwnDocuments(unittest.TestCase):
-    """The harness closes earlier victims, never a document of Victor's (Fable
+    """The harness closes earlier victims, never a document of Carlos's (Fable
     review, 2026-11-25: it emptied and closed every other TextEdit document)."""
 
     def test_only_earlier_victims_are_touched(self):

@@ -5765,7 +5765,7 @@ private let heardLabel = NSTextField(labelWithString: "")
         if more, CACurrentMediaTime() - listenOpenedAt > Self.changePulseQuiet { flashChange(shotsPulse) }
     }
 
-    /// Show the prompt on its way to the agent, whole, so Victor can see exactly
+    /// Show the prompt on its way to the agent, whole, so Carlos can see exactly
     /// what the model heard — a mis-transcription is much cheaper to catch here than
     /// three tool calls later.
     ///

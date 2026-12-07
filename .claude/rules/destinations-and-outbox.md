@@ -271,7 +271,7 @@ the terms on this"*) — not *answer panel*; logs say `💬 the reply pop-up's �
   turns (`QuickAsk.Turn` is `Codable`, with its pop-up `label`), saved 0.5 s after each change and at
   quit with `shownAtQuit`; at launch the turns come back and, if the ⚡ pop-up was up at quit ≤ 30 min
   ago, it reopens on the last answer — so 🔼 → over it follows up with the whole thread. **An agent must
-  never `POST /test/quick` while Victor is using ⚡** — it replaces his pop-up and starts a new thread.
+  never `POST /test/quick` while Carlos is using ⚡** — it replaces his pop-up and starts a new thread.
 - **☠️ blows the pop-up up from the skull** (2026-10-14, Victor: *"the dialogue should explode …
   breaking down into pieces and exploding out"* — the explosion he refused for 🔼 → is what he wants
   for a kill). `ReplyPanel.shatter(.explode(from: skull centre))` → `ReplyBurst.Style.explode`: the
@@ -684,7 +684,7 @@ can"*, on his subscription; *"the key to bind it to. I think forward and left"*.
   (zone → ISO through `/usr/share/zoneinfo/zone.tab`; Romania or no pick today → nothing). Its
   `clause` rides at the end of the question in `askQuick` and `googleQuestion` — every stage and
   the Google query read it — and the Google URL gains `hl=en&gl=<iso>` (Google's AI answer came
-  in Romanian, the account's language). Log `⚡ 🌍 workshop in <country> today …`.
+  in Portuguese, the account's language). Log `⚡ 🌍 workshop in <country> today …`.
   Checked with `claude -p` (Opus): *"Care e cota de TVA standard?"* + the clause → Portugal's 23 %, in English.
 
 - **What memory cannot know is not answered from memory: `Let me Google that…`** (2026-11-24, Victor:

@@ -63,7 +63,7 @@ SYSTEM = """You find speech-recognition mistakes in dictated prompts. The speake
 speaker who dictates prompts to coding agents in Portuguese and English, full of tool names, \
 product names, people's names and technical terms. For each numbered item you get DICTATION (the \
 recogniser's raw output), THOUGHT (the agent's own reasoning summary right after reading it — how \
-it understood the sentence), REPLY (what the agent answered next) and NEXT (Victor's next message), \
+it understood the sentence), REPLY (what the agent answered next) and NEXT (Carlos's next message), \
 when known.
 
 Find terms the recogniser wrote wrong: a name, product, tool, command, file, or technical/English \

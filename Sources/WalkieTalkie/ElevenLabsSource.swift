@@ -108,7 +108,7 @@ final class ElevenLabsSource: DictationSource {
 
     /// **The language is not pinned, on purpose.** Carlos dictates Portuguese with
     /// English technical words inside it — *"fac un commit pe branch-ul de
-    /// test"* — and `language_code: "ro"` tells the recogniser those words are
+    /// test"* — and `language_code: "pt"` tells the recogniser those words are
     /// Portuguese too. Auto-detection is what keeps `git rebase` spelled the way
     /// he said it. `WT_ELEVEN_LANG=pt` forces it back for a comparison run.
     static var language: String? {

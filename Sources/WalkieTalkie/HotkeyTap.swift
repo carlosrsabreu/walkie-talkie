@@ -4676,7 +4676,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
 
         // ⌃⌥P is not this app's (2026-09-29): it was the +1 shot, and it
         // swallowed the 🪂 that victor-mac types on the same chord.
-        // The shutter lives on the mouse's back button, which is where Victor
+        // The shutter lives on the mouse's back button, which is where Carlos
         // reaches for it.
         trace("passed", type, event)
         return Unmanaged.passUnretained(event)

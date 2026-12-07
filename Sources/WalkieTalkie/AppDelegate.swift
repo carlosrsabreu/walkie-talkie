@@ -162,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// Separate from `listening` because it is a different claim. `listening` is
     /// *the relay has a sentence in flight*; this is *a microphone is open in
-    /// another app*, which is true of every ⌘⌥ push-to-talk Victor makes with
+    /// another app*, which is true of every ⌘⌥ push-to-talk Carlos makes with
     /// the Engine on the local model — the commonest dictation of the day.
     private var wisprHearing = false
     /// **The sentence in flight is being heard by Wispr's microphone** (2026-09-22,
@@ -1208,7 +1208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// had."*
     ///
     /// `caretPrompt` — opened by the forward click (`startDictation(paste:)`):
-    /// the context frame at the press, `[Dictated in RO or EN]`, selections,
+    /// the context frame at the press, `[Dictated in PT or EN]`, selections,
     /// and pictures, i.e. the terminal's envelope pasted at the caret; and
     /// **submitted** when the caret is a Claude Code prompt
     /// (`TerminalBinding.frontClaudePromptTTY`).
@@ -3737,7 +3737,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // **And who macOS thinks is asking.** On 2026-09-21 the app went entirely
         // dead — no hotkey, no gesture — while the Accessibility checkbox beside a
         // row called "Walkie Talkie" was still ticked, and this line said only
-        // `trusted=false`, which reads as *Victor has not granted it yet*. The
+        // `trusted=false`, which reads as *Carlos has not granted it yet*. The
         // truth was that a bundle assembled by two concurrent builds had lost its
         // `Info.plist`, so the process had **no bundle identifier at all** and TCC
         // was attributing it to its executable path, as a second application with
@@ -10894,7 +10894,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         overlay.setSpawnDestination(nil)
     }
 
-    /// **The default, and nothing is inferred.** Victor's call, and the
+    /// **The default, and nothing is inferred.** Carlos's call, and the
     /// three reasons line up behind it: it is where he starts every session by
     /// hand, so it is the one folder Claude Code already trusts — a spawn into a
     /// sub-repo stops on the "do you trust this folder" question instead of
@@ -11309,7 +11309,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     ///
     /// **`full` is the forward click's caret *prompt*** (2026-09-23) — the whole
     /// terminal envelope, `terminalLine` itself: the context frame as picture
-    /// zero with its leading `auto` token, `[Dictated in RO or EN]`, the
+    /// zero with its leading `auto` token, `[Dictated in PT or EN]`, the
     /// highlights, the films. Victor: *"The forward click should be
     /// transcribing, basically prompting, at the carrot. There will be those
     /// metadata, the screenshot of the screen, the fact that is dictated, and
@@ -13518,7 +13518,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The words on the selection overlay. **English**, like every other string
     /// this app renders — the chip and everything near it go on a projector in
     /// front of an international room. Victor Mac draws the same overlay in
-    /// Romanian, which is exactly why the strings are a parameter of
+    /// Portuguese, which is exactly why the strings are a parameter of
     /// `CropSelectionStyle` rather than a constant inside the shared module.
     ///
     /// The hint itself is never shown here: it belongs to the flavour that waits

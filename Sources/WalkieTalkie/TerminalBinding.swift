@@ -2295,7 +2295,7 @@ final class TerminalBinding {
         // 0.5 s, not 0.12 (2026-09-28): Claude Code folds a key that arrives
         // within ~150 ms of a large chunk into the paste, and a Return inside a
         // paste is a newline. Both Returns became blank lines under the
-        // sentence, which sat unsent (Victor's screenshot).
+        // sentence, which sat unsent (Carlos's screenshot).
         let gap = 0.5 - Date().timeIntervalSince(typedAt)
         if gap > 0 { usleep(UInt32(gap * 1_000_000)) }
         let script = """

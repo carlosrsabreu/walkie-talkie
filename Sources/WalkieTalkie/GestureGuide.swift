@@ -417,7 +417,7 @@ enum GestureGuide {
             return "<section class=\"group\" id=\"\(s.id)\"><h2>\(esc(s.title))</h2><p class=\"lede\">\(esc(s.lede))</p><div class=\"grid\">\(items)</div></section>"
         }.joined()
         let about = """
-        <footer id="about"><b>Victor's Walkie Talkie</b> · built \(esc(StatusItem.buildStamp)) ·
+        <footer id="about"><b>Carlos's Walkie Talkie</b> · built \(esc(StatusItem.buildStamp)) ·
         <a href="https://github.com/victorrentea/walkie-talkie">github.com/victorrentea/walkie-talkie</a> ·
         <a href="walkie://permissions">Permissions</a></footer>
         """

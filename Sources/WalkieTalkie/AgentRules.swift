@@ -41,7 +41,7 @@ enum AgentRules {
     static let text = """
     ## Walkie Talkie dictation (walkie-talkie rules v\(version))
 
-    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in RO or EN \
+    A prompt whose footer has a `[dictated <engine> · <mic>]` row (older: `[Transcribed in PT or EN \
     by …]` or `[Transcribed in PT or EN by …]`) was dictated by \(DictationEditor.firstName) through Walkie Talkie: speech recognised in European Portuguese (Portugal) or English, \
     so expect misheard words. The bracketed rows under the words are metadata.
 

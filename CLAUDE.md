@@ -160,8 +160,3 @@ hooks (`overlay-chip.md`, `replace-wispr-and-halo.md`).
 - **The README's Features table carries the teaser's minute:second per feature**: a teaser recut or
   re-upload is not finished until the Pages copy is republished (`teaser/publish-pages.sh`) and the
   times and their `#t=` links are re-derived from the published file (`teaser/CLAUDE.md`).
-
-## Memoria lui Claude
-
-Memoria generală (cine e Victor, cum vrea să lucrezi) e în repo-ul privat `victorrentea/assistant`.
-Într-o sesiune din cloud, atașează-l la sesiune și urmează-i `CLAUDE.md`-ul. Pe Mac se încarcă singură.

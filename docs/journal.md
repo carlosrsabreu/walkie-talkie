@@ -13,6 +13,7 @@ code). Read those for *what*; come here for *why* and for the history behind a r
 
 ## Superseded on the way
 
+- *The spoken language is Romanian, with `ro,en` pins and Romanian diacritics as the foreign-letter test* (2026-09-19 to 2026-11-25) — superseded 2026-11-26: the language is European Portuguese (`pt,en`); *The fork is Carlos's, not Victor's* (2026-12-06): prompts, UI and docs address the Mac's user by first name (*Changes of 2026-12-06*)
 - *The `🎅 Hey Santa — listening` flash at a wake's hit* (2026-11-27, *👂 The wake word on battery, on the hit, and on a dead stream*) — superseded 2026-12-05: the chip's recording row reads `Hey Santa...` behind Santa Claude and fills while the decode decides (*🎅 "Hey Santa..." fills on the chip while the decode decides*)
 - *🔼 → / 🔼 ↑ mid-sentence make a ⚡ question a terminal / spawn prompt* (2026-10-15, `dropQuestion`) and *Only the bar* (2026-11-22, *A question's bar offers neither ✨ nor the terminal*) — superseded 2026-11-22: both flicks are swallowed over a question (*⚡ 🔼 ↑ and 🔼 → do nothing over a question*)
 - *🔽 ↑ after a wheel crop films that area alone* (2026-11-21, in `.claude/rules/screenshots-and-selection.md`) — superseded 2026-11-22: a box is filmed by 🔽 ↑ made **inside** its wheel drag, the film only; outside a live drag 🔽 ↑ films the whole display (*🎬 The box is filmed from inside its drag*)
@@ -17750,3 +17751,25 @@ column + 5 pt each side, the line's full height. Seen in `WT_SHOOT_RAISE_HOT=1`.
   greys (`ProjectIcons.grey`) at 0.5, 0.75 while the line is lit; colour, full opacity and the pill
   only with the hand on it. Before, the line's hover alone made it coloured and opaque — the same
   look as being on it.
+
+## Changes of 2026-12-06 — Portuguese, and the fork is Carlos's
+
+**The language.** The recognisers, the local model, the vocabulary prompt, the TranscriptGuard
+checks and the agents' rules all say European Portuguese (Portugal) and English: `pt,en`,
+`VOCABULARY_PT`, `scribeLanguage = "pt"`, `<language>European Portuguese (Portugal)</language>`.
+`AgentRules.version` is 5: the older footer is listed in both languages, since sessions started
+before v4 carry `[Transcribed in RO or EN by …]`. Measurements taken on Romanian clips (WER, the
+affect percentiles, the corpus counts) keep their Romanian labels: they describe the old data and
+are not re-run here. The Romanian shot-number words are gone from `ShotMarker`; Portuguese
+`um … dez` replace them.
+
+**The user.** This is a fork tailored to Carlos. `DictationEditor.firstName` (the Mac account's first
+name) is what the prompts, the voice and the agents call him; UI strings say Carlos. The bundle id
+`ro.victorrentea.wispr-relay`, the `Victor Addons` and `Victor Effects` apps and the `victorrentea`
+repos stay: they name what is on disk, not whom the app is for. Dated attributions
+(*"2026-10-22, Victor: …"*) keep his name; they record who asked for what. The private memory repo
+section was removed from `CLAUDE.md`.
+
+**Not re-run yet.** `evals/agent-rules/run.py` (rules v5) and the live engine evals on Portuguese
+speech. The affect thresholds fall back to defaults until `voice-affect.json` has a `pt` block.
+

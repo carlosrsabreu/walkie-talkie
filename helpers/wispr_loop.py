@@ -1450,7 +1450,7 @@ def close_other_documents(keep: str) -> list[str]:
 
     **Only victims** (2026-11-25, found by the Fable review): until then this
     emptied and closed *every* other TextEdit document, saving no — an unsaved
-    note of Victor's included, which an untitled document cannot come back from.
+    note of Carlos's included, which an untitled document cannot come back from.
     His documents are not this harness's mess, and keystrokes cannot land in them
     anyway: the victim is made key before anything is typed.
 
@@ -4523,7 +4523,7 @@ def main(argv):
 
     # **Everything after the unbind is inside one `finally`** (2026-11-25, found by
     # the Fable review): a scenario that raised — `resolve_device`'s SystemExit with
-    # no Loopback device, a SIGTERM through `_die_politely` — left Victor's relay
+    # no Loopback device, a SIGTERM through `_die_politely` — left Carlos's relay
     # unbound and the runner lock held, and an unbound relay refuses every 🔼 →.
     results = []
     try:
@@ -4547,7 +4547,7 @@ def main(argv):
                 if results[-1].contaminated:
                     break
     finally:
-        # **A binding the *run* created is not Victor's and must not be left behind.**
+        # **A binding the *run* created is not Carlos's and must not be left behind.**
         # `wrap-spawn` opens a session and the relay binds to it, so a suite that
         # ended on a spawn left the relay pointed at a scratch Terminal — which is
         # the isolation hazard this file exists to prevent, arriving by the back
@@ -4556,7 +4556,7 @@ def main(argv):
             ended_bound = current_binding(port)
             if ended_bound and ended_bound != victors_binding:
                 pf.post(port, "/unbind", {})
-                print("🔓 unbound from %r — a session this run created, not Victor's"
+                print("🔓 unbound from %r — a session this run created, not Carlos's"
                       % ended_bound, file=sys.stderr)
 
         if victors_binding and args.leave_unbound:

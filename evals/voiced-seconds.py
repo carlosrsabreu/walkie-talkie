@@ -58,7 +58,7 @@ def table(key, buckets, label):
         b = [r for r in rows if lo <= r[key] < hi]
         if not b: continue
         ne = [r for r in b if not r["empty"]]
-        foreign = sum(1 for r in ne if r["lang"] not in ("ro", "en", None))
+        foreign = sum(1 for r in ne if r["lang"] not in ("pt", "en", None))
         print(f"{lo:>4}-{hi:<5} {len(b):>5} {100*sum(r['empty'] for r in b)/len(b):>6.0f}% "
               f"{100*foreign/max(1,len(ne)):>8.0f}% "
               f"{np.median([r['dur'] for r in b]):>8.1f} {np.median([r['voiced'] for r in b]):>11.1f}")

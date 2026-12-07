@@ -32,7 +32,7 @@ that are right now in engine top level."*
   `Gestures: Logi + Custom`. **Custom is a tick, not a third radio row**: Logi or Wheel stays chosen under it.
   Ticking (`setCustomGestures`) turns `CustomGestures.shared.enabled` on and opens `CustomGesturesWindow`;
   unticking turns it off, closes the window and keeps the bindings (`customGesturesOn`,
-  `customGestureBindings` in the defaults). Off by default — for Victor nothing but the one row.
+  `customGestureBindings` in the defaults). Off by default — for Carlos nothing but the one row.
 - **The "Custom gestures" window** (`CustomGesturesWindow.swift`, 2026-11-22): a titled
   `.nonactivatingPanel` that can become key, brought up with `orderFrontRegardless` + `makeKey` — no
   `NSApp.activate`. One row per `CustomGestureAction` (the ten Logi chords + *Bind and prompt*), named as the
@@ -547,7 +547,7 @@ and source should be selectable via menu too. those unavailable disabled"* — a
   the row goes back to its bare name.
   → journal: *The menu says what the model costs*
 - **The build stamp is a `Version: <build>` row one above Quit (2026-09-13)** — formerly the
-  clickable About row `Victor's Walkie Talkie (<build>)`, before that `Quit — built Aug 28,
+  clickable About row `Carlos's Walkie Talkie (<build>)`, before that `Quit — built Aug 28,
   17:48`. Same plain readout in Victor Mac and Victor Effects. The stamp **is the executable's
   own mtime**, never a sed'ed constant.
   → journal: *The menu bar item*, *Version row and ⌘Q (2026-09-13)*

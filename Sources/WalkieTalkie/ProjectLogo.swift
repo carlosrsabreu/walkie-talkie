@@ -13,7 +13,7 @@ import AppKit
 ///
 /// Where the picture comes from, first hit wins:
 ///
-/// 1. `ProjectIcons`' coloured mark for that folder name — the marks Victor
+/// 1. `ProjectIcons`' coloured mark for that folder name — the marks Carlos
 ///    chose for the spawn menu (🐱 petclinic…), in their greys since 2026-11-26.
 /// 2. `ProjectIcons`' monochrome mark, white with the walkie's black rim
 ///    (training-assistant's mortarboard, walkie-talkie's walkie).

@@ -472,7 +472,7 @@ def checks(device_name: str | None = None, speaker: bool = False,
     rows.append(Row(hands_off is not None,
                     "🔒 hands-off at ~/bin/hands-off" if hands_off else "~/bin/hands-off is missing",
                     fatal=True, key="hands-off",
-                    remedy="The run posts keystrokes and steals focus. Without the locks Victor cannot\n"
+                    remedy="The run posts keystrokes and steals focus. Without the locks Carlos cannot\n"
                            "see that his Mac is busy. `victor-mac/hands-off.sh` → ~/bin/hands-off."))
 
     for route in (require_routes or []):

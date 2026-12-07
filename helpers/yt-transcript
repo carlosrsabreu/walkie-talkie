@@ -48,7 +48,7 @@ def search(query, n):
 def pick(info):
     """Subtitles a human wrote in the video's language, else the speech recognised as said
     (the -orig track — every other automatic one is a machine translation), else a human
-    English/Romanian track, else whatever automatic English/Romanian there is."""
+    English/Portuguese track, else whatever automatic English/Portuguese there is."""
     lang = (info.get("language") or "").split("-")[0]
     subs, auto = info.get("subtitles") or {}, info.get("automatic_captions") or {}
 
@@ -60,8 +60,8 @@ def pick(info):
 
     tries = [(subs, k) for k in subs if lang and base(k) == lang and k != "live_chat"]
     tries += [(auto, k) for k in auto if k == f"{lang}-orig"] + [(auto, k) for k in auto if k.endswith("-orig")]
-    tries += [(subs, k) for want in ("en", "ro") for k in subs if base(k) == want]
-    tries += [(auto, k) for k in (lang, "en", "ro") if k and k in auto]
+    tries += [(subs, k) for want in ("en", "pt") for k in subs if base(k) == want]
+    tries += [(auto, k) for k in (lang, "en", "pt") if k and k in auto]
     for pool, k in tries:
         url = json3(pool, k)
         if url:

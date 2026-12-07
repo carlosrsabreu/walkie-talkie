@@ -92,7 +92,7 @@ MODEL = os.environ.get("RELAY_WHISPER_MODEL", "mlx-community/whisper-large-v3-tu
 
 # The two languages Carlos speaks. Everything else in the model's 99 is a way to
 # be fluently wrong.
-SPOKEN = ("ro", "en")
+SPOKEN = ("pt", "en")
 
 # The vocabulary prompt, derived from the corpus and not from imagination —
 # `--vocab` prints the derivation, term by term, with the reference frequency

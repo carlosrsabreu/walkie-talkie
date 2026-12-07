@@ -166,7 +166,7 @@ def spec(src: dict):
                  and has(function(src, ad, "caretEnvelope"),
                          r"if full \{.*?screen: screen.*?Self\.terminalLine\(m\)")),
                 # 2026-11-12: `dictatedHint(m, short: rulesKnown)` — `[dictated 💻 · 🎤]` for an agent with the rules.
-                ("terminalLine carries [Transcribed in RO or EN by <engine>] (short for an agent that holds the rules)",
+                ("terminalLine carries [Transcribed in PT or EN by <engine>] (short for an agent that holds the rules)",
                  "AppDelegate `terminalLine`",
                  lambda: has(function(src, ad, "terminalLine"), r"dictatedHint\(m, short: rulesKnown\)")),
                 ("the prompt is delivered through the Claude Code check", "AppDelegate `deliver`",

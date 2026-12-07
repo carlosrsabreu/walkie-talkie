@@ -3,8 +3,8 @@
 # **Why this file exists.** Speechmatics real-time takes exactly ONE language per
 # session — there is no `["ro", "en"]`, no auto-detection outside batch, and the
 # seven bilingual packs it does have (ar_en, cmn_en, en_ms, en_ta, es+bilingual-en,
-# cmn_en_ms_ta, tl) do not include Romanian. So the session is Romanian, and the
-# English words inside Victor's Romanian are what the Romanian pack is least
+# cmn_en_ms_ta, tl) do not include Portuguese. So the session is Portuguese, and the
+# English words inside Carlos's Portuguese are what the Portuguese pack is least
 # likely to get right. This list is how it is told about them.
 #
 # Copy it to  ~/.walkie-talkie/speechmatics-vocab.txt  and edit there; the app
@@ -14,10 +14,10 @@
 # ## Format
 #
 #   term                       one entry, spelled the way you want it written
-#   term: sounds like, …       plus how it is said, in ROMANIAN spelling
+#   term: sounds like, …       plus how it is said, in PORTUGUESE spelling
 #
 # `sounds_like` must be written in the script of the session's language — these
-# are Romanian renderings of English words on purpose. `#` comments and blank
+# are Portuguese renderings of English words on purpose. `#` comments and blank
 # lines are ignored. Speechmatics rejects a job over 20,000 entries and
 # recommends staying under 1000; this file is ~70, and a short list aimed at real
 # mistakes beats a long one aimed at imagined ones.
@@ -25,7 +25,7 @@
 # ## Where the entries came from
 #
 # The 2,804 transcripts in ~/.walkie-talkie/voice-corpus (112k words), counted:
-# these are the English words that actually occur inside his Romanian, ranked by
+# these are the English words that actually occur inside his Portuguese, ranked by
 # how often. `screenshot` 191, `push` 179, `commit` 160, `skill` 158, `git` 116,
 # `prompt` 77, `github` 72, `java` 71, `markdown` 62, `copilot` 57, `token` 56,
 # `tooltip` 55, `repo` 50, `dictation` 38, `subagent` 37, `branch` 35, `pr` 31.
@@ -119,7 +119,7 @@ CSS: si es es
 Chrome: croum
 localhost: locălhost
 
-# ── the verbs that arrive in English inside a Romanian sentence ──
+# ── the verbs that arrive in English inside a Portuguese sentence ──
 deploy: diploi
 build: bild
 refactoring: refactoring

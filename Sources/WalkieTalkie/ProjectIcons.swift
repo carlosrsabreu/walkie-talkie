@@ -5,7 +5,7 @@ import AppKit
 /// from the menu bar. VictorNet should have the icon of the GSM thing. VS Code should
 /// have the icon of the VS Code thingy. Petclinic should have the face of a cat. Human
 /// review, the logo of the favicon in the browser. Gmail dark CSS … the Gmail logo.
-/// Insomnia should have the coffee icon … The rest remain with stars"*). Victor
+/// Insomnia should have the coffee icon … The rest remain with stars"*). Carlos
 /// Addons and Victor Effects joined the same evening, with their app icons;
 /// victor-chrome (Chrome's icon) replaced gmail-dark-css on 2026-11-20.
 ///
@@ -62,7 +62,7 @@ enum ProjectIcons {
                 return .template(ribbon)
             }
             return app("com.microsoft.VSCode")
-        // Victor's own two menu-bar apps wore their Dock icons for an hour, then
+        // Carlos's own two menu-bar apps wore their Dock icons for an hour, then
         // went bare and larger (2026-11-19, Victor: *"without the blue background
         // and larger to fit as much space as you can … the same with no background
         // behind"*): their menu-bar marks, drawn here in the row's ink and filling

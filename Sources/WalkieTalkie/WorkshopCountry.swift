@@ -33,7 +33,7 @@ struct WorkshopCountry: Equatable {
     }
 
     /// **The row the question carries**: write in English (his words are often
-    /// Romanian, the room is not), and the country is the place a question
+    /// Portuguese, the room is not), and the country is the place a question
     /// depends on (prices, laws, holidays, the hour) unless he names another.
     var clause: String {
         "[I am giving a workshop in \(name) today: write in English, whatever language I asked in, "
@@ -41,7 +41,7 @@ struct WorkshopCountry: Equatable {
     }
 
     /// Google's own knobs for the same thing: English page and AI answer
-    /// (`hl=en` — the account's Romanian won before), results from the country.
+    /// (`hl=en` — the account's Portuguese won before), results from the country.
     var googleItems: [URLQueryItem] {
         [URLQueryItem(name: "hl", value: "en"), URLQueryItem(name: "gl", value: iso.lowercased())]
     }

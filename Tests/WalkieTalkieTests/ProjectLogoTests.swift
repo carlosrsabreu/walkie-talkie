@@ -63,7 +63,7 @@ final class ProjectLogoTests: XCTestCase {
         XCTAssertEqual(rep.colorAt(x: rep.pixelsWide / 2, y: rep.pixelsHigh / 2)?.alphaComponent ?? 0, 1, accuracy: 0.05)
     }
 
-    /// Victor's own marks win over a file: petclinic is the cat, whatever favicon
+    /// Carlos's own marks win over a file: petclinic is the cat, whatever favicon
     /// its frontend ships — **in its greys since 2026-11-26** (every logo on the
     /// chip is monochrome).
     func testPetclinicIsItsCatInGrey() throws {

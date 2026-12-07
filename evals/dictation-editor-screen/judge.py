@@ -10,7 +10,7 @@ L, R = arm(os.environ.get("LEFT"), "A"), arm(os.environ.get("RIGHT"), "B")
 edits = [{"id": i, "A": L[i], "B": R[i]} for i in L if i in R]
 workers = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE_") or k == "CLAUDECODE")}
-ASK = """A speech recogniser wrote RAW from Victor's voice (Romanian and/or English, a software trainer).
+ASK = """A speech recogniser wrote RAW from Carlos's voice (Portuguese and/or English, a software trainer).
 Two editors cleaned it; the picture is his screen when he spoke. Judge each edit against what he most
 likely SAID and MEANT (the screen helps you tell what he meant; it is not something he said).
 For each edit count: fixes = recognition errors it corrected (misheard word/name/identifier, also fillers or
