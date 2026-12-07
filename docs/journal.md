@@ -17773,3 +17773,11 @@ section was removed from `CLAUDE.md`.
 **Not re-run yet.** `evals/agent-rules/run.py` (rules v5) and the live engine evals on Portuguese
 speech. The affect thresholds fall back to defaults until `voice-affect.json` has a `pt` block.
 
+
+## 2026-12-07 — ⌘⌃B binds again (Carlos's fork)
+
+Carlos asked for it back on his fork: *"add command control B to bind the terminal"*. The
+2026-12-05 change (`a365cdd0`, Victor: *"cmd-ctr-b să nu fie interceptat de walkie talkie"*) is
+reverted as a whole, so the handler, the reserved-key list, the freeze drop, the menu's Connect
+Window key and the tests are back as they were on 2026-12-04. Hold Left + Forward click and the
+menu's Bind Terminal still bind too. The revert is one commit, so it can be dropped again.
