@@ -338,6 +338,7 @@ final class CustomGestures {
         var all: Set<CustomTrigger> = [
             CustomTrigger(.key(0x0B), [.control, .command]),   // ⌘⌃B bind
             CustomTrigger(.key(0x07), [.control, .command]),   // ⌘⌃X the local model
+            CustomTrigger(.key(0x01), [.control, .command]),   // ⌘⌃S the plain dictation
             CustomTrigger(.key(0x23), [.control]),             // ⌃P the shutter
         ]
         for action in CustomGestureAction.allCases {

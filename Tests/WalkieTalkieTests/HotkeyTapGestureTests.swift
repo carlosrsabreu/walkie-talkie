@@ -189,4 +189,19 @@ final class HotkeyTapGestureTests: XCTestCase {
         wait()
         XCTAssertFalse(started)
     }
+
+    /// ⌘⌃S starts (or stops) the plain dictation, as right ⌘ ×2 does, and the key never
+    /// reaches the front app: the tap takes it, autorepeat included.
+    func testCommandControlSIsTakenByTheDictationToggle() {
+        let tap = HotkeyTap()
+        func commandControl(_ key: CGKeyCode, autorepeat: Bool = false) -> CGEvent {
+            let e = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true)!
+            e.flags = [.maskControl, .maskCommand]
+            e.setIntegerValueField(.keyboardEventAutorepeat, value: autorepeat ? 1 : 0)
+            e.timestamp = CGEventTimestamp(100 * 1_000_000_000)
+            return e
+        }
+        XCTAssertTrue(tap.takesForTesting(.keyDown, commandControl(0x01)), "⌘⌃S is taken, not passed on")
+        XCTAssertTrue(tap.takesForTesting(.keyDown, commandControl(0x01, autorepeat: true)), "autorepeat swallowed too")
+    }
 }

@@ -12,6 +12,7 @@ What `HotkeyTap` may and may not do with the two keyboard chords and with the mo
 |---|---|---|
 | **⌘⌃B** | `onBindHotkey` → `bindFrontmostTerminal` | was ⌘⌃D until 2026-09-01 |
 | **⌘⌃D** | `onLocalToggle` → `toggleLocalRecording` | **gone 2026-10-25 — the key passes through, starts and stops nothing** (Victor: *"ctr-cmd-d sa nu mai porneasca dictarea"*, then *no stop either*); supersedes every ⌘⌃D bullet below |
+| **⌘⌃S** | `plainToggle` (as right ⌘ ×2) | added 2026-12-14 for when the mouse is away; swallowed, autorepeat too |
 
 - **Swallow both unconditionally, autorepeat included.** A held ⌘⌃D would open the microphone and shut it again on the next repeat; a held ⌘⌃B would bind and then immediately stop the session it started. → journal: *⌘⌃B binds, ⌘⌃D dictates (since 2026-09-01)*
 - **⌘⌃D is ungated at the tap.** A key that sometimes falls through to macOS's "look up in dictionary" would be worse than one that never does; with nothing bound a bound prompt does not start and the chip says `📍 Nothing bound — ⌘⌃B binds the terminal in front` (2026-11-22; it was held for a bind from 2026-09-11). → journal: *⌘⌃B binds, ⌘⌃D dictates (since 2026-09-01)*

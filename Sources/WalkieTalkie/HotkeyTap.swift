@@ -2930,7 +2930,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
         let code = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
         if ctrl && opt && cmd { return Self.gestureNames[code] != nil }
         // ⌘⌃D left the list on 2026-10-25: at rest it is nobody's here any more.
-        return ctrl && cmd && !opt && (code == VK_B || code == VK_X)
+        return ctrl && cmd && !opt && (code == VK_B || code == VK_X || code == Self.VK_S)
     }
 
     /// **The freeze photographs itself.** The 17:12 one was only understood
@@ -3157,7 +3157,7 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             if isOwnChordWhileFrozen(type, event) {
                 chordsDroppedWhileOpen += 1
                 let code = CGKeyCode(event.getIntegerValueField(.keyboardEventKeycode))
-                Log.info("🧊 \(Self.gestureNames[code] ?? (code == VK_B ? "⌘⌃B" : code == VK_X ? "⌘⌃X" : "⌘⌃D")) dropped — the main thread is frozen; a gesture made now is not acted on, and never reaches the front app")
+                Log.info("🧊 \(Self.gestureNames[code] ?? (code == VK_B ? "⌘⌃B" : code == VK_X ? "⌘⌃X" : code == Self.VK_S ? "⌘⌃S" : "⌘⌃D")) dropped — the main thread is frozen; a gesture made now is not acted on, and never reaches the front app")
                 return nil
             }
             return Unmanaged.passUnretained(event)
@@ -4236,6 +4236,17 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             if event.getIntegerValueField(.keyboardEventAutorepeat) != 0 { return swallow("⌘⌃X (autorepeat)", type, event) }
             DispatchQueue.main.async { [weak self] in self?.onLocalNow?() }
             return swallow("⌘⌃X local now", type, event)
+        }
+
+        // ⌘⌃S — **the plain dictation's toggle, as right ⌘ ×2** (2026-12-14, Carlos:
+        // *"a bind for ⌘⌃S to start the dictation — no mouse with me"*). Same path as
+        // right ⌘ ×2: start, or stop the one open with a Return. Swallowed always, so
+        // the chord never reaches the front app; autorepeat swallowed and not acted on.
+        if keyCode == Self.VK_S && cmd && ctrl && !opt && !flags.contains(.maskShift) {
+            if event.getIntegerValueField(.keyboardEventAutorepeat) != 0 { return swallow("⌘⌃S (autorepeat)", type, event) }
+            Log.info("🎙️ ⌘⌃S — the plain dictation's toggle (as right ⌘ ×2)")
+            _ = plainToggle("⌘⌃S", type, event)
+            return swallow("⌘⌃S dictation toggle", type, event)
         }
 
         // (⌘⇧P, the re-paste, lived here until 2026-09-28 — Q17: the clipboard

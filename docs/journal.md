@@ -17781,3 +17781,11 @@ Carlos asked for it back on his fork: *"add command control B to bind the termin
 reverted as a whole, so the handler, the reserved-key list, the freeze drop, the menu's Connect
 Window key and the tests are back as they were on 2026-12-04. Hold Left + Forward click and the
 menu's Bind Terminal still bind too. The revert is one commit, so it can be dropped again.
+
+## 2026-12-14 — ⌘⌃S starts and stops the plain dictation (Carlos's fork)
+
+Carlos: *"a bind for ⌘⌃S to start the dictation — no mouse with me"*. ⌘⌃S runs the same
+`plainToggle` as right ⌘ ×2 (start, or stop with a Return), is taken by the tap so the key never
+reaches the front app, and autorepeat is swallowed and not acted on. It sits in the reserved-key
+list, so custom gestures cannot take it, and in the frozen-app drop list with ⌘⌃X. Test:
+`HotkeyTapGestureTests.testCommandControlSIsTakenByTheDictationToggle`.
