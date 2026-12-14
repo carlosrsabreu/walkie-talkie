@@ -4238,15 +4238,19 @@ private let VK_ESCAPE: CGKeyCode = 0x35        // esc
             return swallow("⌘⌃X local now", type, event)
         }
 
-        // ⌘⌃S — **the plain dictation's toggle, as right ⌘ ×2** (2026-12-14, Carlos:
-        // *"a bind for ⌘⌃S to start the dictation — no mouse with me"*). Same path as
-        // right ⌘ ×2: start, or stop the one open with a Return. Swallowed always, so
-        // the chord never reaches the front app; autorepeat swallowed and not acted on.
+        // ⌘⌃S — **the prompt to the bound terminal, from the keyboard** (2026-12-14, Carlos:
+        // *"what i want is to have the bound terminal connected to … command + control + s.
+        // plain dictation i already have with the double right command"*). The mouse's own
+        // chords, not a copy of their branches (`dispatchChord`, as the trackpad does): with
+        // no microphone open it is 🔼 → (F10, a bound prompt — nothing bound flashes so);
+        // with one open it is 🔼 (F7, the stop — the bound delivery presses its own Return).
+        // Swallowed always; autorepeat swallowed and not acted on.
         if keyCode == Self.VK_S && cmd && ctrl && !opt && !flags.contains(.maskShift) {
             if event.getIntegerValueField(.keyboardEventAutorepeat) != 0 { return swallow("⌘⌃S (autorepeat)", type, event) }
-            Log.info("🎙️ ⌘⌃S — the plain dictation's toggle (as right ⌘ ×2)")
-            _ = plainToggle("⌘⌃S", type, event)
-            return swallow("⌘⌃S dictation toggle", type, event)
+            let stop = ownMicOpen
+            Log.info(stop ? "🎙️ ⌘⌃S — the open sentence's stop (as 🔼)" : "🎙️ ⌘⌃S — a prompt to the bound terminal (as 🔼 →)")
+            dispatchChord(stop ? VK_F7 : VK_F10)
+            return swallow("⌘⌃S bound prompt", type, event)
         }
 
         // (⌘⇧P, the re-paste, lived here until 2026-09-28 — Q17: the clipboard

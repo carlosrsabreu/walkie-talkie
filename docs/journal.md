@@ -17789,3 +17789,12 @@ Carlos: *"a bind for ⌘⌃S to start the dictation — no mouse with me"*. ⌘�
 reaches the front app, and autorepeat is swallowed and not acted on. It sits in the reserved-key
 list, so custom gestures cannot take it, and in the frozen-app drop list with ⌘⌃X. Test:
 `HotkeyTapGestureTests.testCommandControlSIsTakenByTheDictationToggle`.
+
+**Same day, an hour later: ⌘⌃S is the bound prompt, not the plain dictation.** Carlos: *"what i
+want is to have the bound terminal connected to … command + control + s. plain dictation i already
+have with the double right command"*. ⌘⌃S now hands the tap the mouse's own chords
+(`dispatchChord`, as the trackpad does): ⌃⌥⌘F10 (🔼 →) with no microphone open — a prompt to the
+bound terminal, `📍 Nothing bound` when there is none — and ⌃⌥⌘F7 (🔼) with one open, the stop.
+The bound delivery presses its own Return; a caret prompt only submits where
+`frontClaudePromptTTY` sees a Claude Code prompt, which needs the `~/.claude/cwd/.last-<pid>`
+markers this Mac does not write yet.
